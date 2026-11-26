@@ -1,0 +1,2495 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>TableFamily</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">TableFamily</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  AccesoComponent</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/pages/acceso/acceso.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-acceso</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+</div>
+                </td>
+            </tr>
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./acceso.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../components/HeaderComponent.html" target="_self" >HeaderComponent</a></code>
+                                </li>
+                        </ul>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#campos" >campos</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#detectorCambios" >detectorCambios</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#fallo" >fallo</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#formularioLogin" >formularioLogin</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#formularioRecuperacion" >formularioRecuperacion</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#formularioRegistro" >formularioRegistro</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#mensaje" >mensaje</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#ocupado" >ocupado</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#reglas" >reglas</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#router" >router</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#tienda" >tienda</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#vista" >vista</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#borrarMensaje" >borrarMensaje</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#cambiar" >cambiar</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#campoVisible" >campoVisible</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#cumple" >cumple</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#demo" >demo</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#enviar" >enviar</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#error" >error</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#limpiar" >limpiar</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Inputs</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">I</span><a href="#modal" >modal</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Outputs</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">O</span><a href="#completado" >completado</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">O</span><a href="#tituloCambio" >tituloCambio</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Accessors</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#titulo" >titulo</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#formularioActual" >formularioActual</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#registroValido" >registroValido</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#contrasenasCoinciden" >contrasenasCoinciden</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+    <section data-compodoc="block-inputs">
+    <h3 id="inputs">Inputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="modal"></a>
+                        <b>modal</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="115" class="link-to-prism">src/app/pages/acceso/acceso.component.ts:115</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-outputs">
+    <h3 id="outputs">Outputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="completado"></a>
+                        <b>completado</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.dev/api/core/EventEmitter" target="_blank" >EventEmitter</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="118" class="link-to-prism">src/app/pages/acceso/acceso.component.ts:118</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="tituloCambio"></a>
+                        <b>tituloCambio</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.dev/api/core/EventEmitter" target="_blank" >EventEmitter</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="117" class="link-to-prism">src/app/pages/acceso/acceso.component.ts:117</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="borrarMensaje"></a>
+                    <span class="name">
+                        <span ><b>borrarMensaje</b></span>
+                        <a href="#borrarMensaje"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>borrarMensaje()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="401"
+                                    class="link-to-prism">src/app/pages/acceso/acceso.component.ts:401</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cambiar"></a>
+                    <span class="name">
+                        <span ><b>cambiar</b></span>
+                        <a href="#cambiar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cambiar(vista: <a href="../miscellaneous/typealiases.html#VistaAcceso" target="_self">VistaAcceso</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="406"
+                                    class="link-to-prism">src/app/pages/acceso/acceso.component.ts:406</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>vista</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#VistaAcceso" target="_self" >VistaAcceso</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="campoVisible"></a>
+                    <span class="name">
+                        <span ><b>campoVisible</b></span>
+                        <a href="#campoVisible"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>campoVisible(campo: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="322"
+                                    class="link-to-prism">src/app/pages/acceso/acceso.component.ts:322</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>campo</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cumple"></a>
+                    <span class="name">
+                        <span ><b>cumple</b></span>
+                        <a href="#cumple"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cumple(regla: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="334"
+                                    class="link-to-prism">src/app/pages/acceso/acceso.component.ts:334</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>regla</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="demo"></a>
+                    <span class="name">
+                        <span ><b>demo</b></span>
+                        <a href="#demo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>demo(tipo: "cliente" | "admin")</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="424"
+                                    class="link-to-prism">src/app/pages/acceso/acceso.component.ts:424</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>tipo</td>
+                                            <td>
+                                                        <code>&quot;cliente&quot; | &quot;admin&quot;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="enviar"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>enviar</b></span>
+                        <a href="#enviar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>enviar()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="437"
+                                    class="link-to-prism">src/app/pages/acceso/acceso.component.ts:437</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;void&gt;</code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="error"></a>
+                    <span class="name">
+                        <span ><b>error</b></span>
+                        <a href="#error"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>error(campo: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="356"
+                                    class="link-to-prism">src/app/pages/acceso/acceso.component.ts:356</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>campo</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="limpiar"></a>
+                    <span class="name">
+                        <span ><b>limpiar</b></span>
+                        <a href="#limpiar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>limpiar()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="416"
+                                    class="link-to-prism">src/app/pages/acceso/acceso.component.ts:416</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="campos"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>campos</b></span>
+                        <a href="#campos"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+        {
+        id: &#x27;nombre&#x27;,
+        label: &#x27;Nombre completo&#x27;,
+        tipo: &#x27;text&#x27;,
+        auto: &#x27;name&#x27;
+        },
+        {
+        id: &#x27;usuario&#x27;,
+        label: &#x27;Nombre de usuario&#x27;,
+        tipo: &#x27;text&#x27;,
+        auto: &#x27;username&#x27;
+        },
+        {
+        id: &#x27;correo&#x27;,
+        label: &#x27;Correo electrónico&#x27;,
+        tipo: &#x27;email&#x27;,
+        auto: &#x27;email&#x27;
+        },
+        {
+        id: &#x27;clave&#x27;,
+        label: &#x27;Contraseña&#x27;,
+        tipo: &#x27;password&#x27;,
+        auto: &#x27;new-password&#x27;
+        },
+        {
+        id: &#x27;confirmacion&#x27;,
+        label: &#x27;Repetir contraseña&#x27;,
+        tipo: &#x27;password&#x27;,
+        auto: &#x27;new-password&#x27;
+        },
+        {
+        id: &#x27;nacimiento&#x27;,
+        label: &#x27;Fecha de nacimiento&#x27;,
+        tipo: &#x27;date&#x27;,
+        auto: &#x27;bday&#x27;
+        },
+        {
+        id: &#x27;direccion&#x27;,
+        label: &#x27;Dirección de despacho (opcional)&#x27;,
+        tipo: &#x27;text&#x27;,
+        auto: &#x27;street-address&#x27;
+        }
+    ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="131" class="link-to-prism">src/app/pages/acceso/acceso.component.ts:131</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="detectorCambios"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>detectorCambios</b></span>
+                        <a href="#detectorCambios"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(ChangeDetectorRef)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="123" class="link-to-prism">src/app/pages/acceso/acceso.component.ts:123</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fallo"></a>
+                    <span class="name">
+                        <span ><b>fallo</b></span>
+                        <a href="#fallo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="128" class="link-to-prism">src/app/pages/acceso/acceso.component.ts:128</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formularioLogin"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>formularioLogin</b></span>
+                        <a href="#formularioLogin"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../miscellaneous/typealiases.html#FormularioAcceso" target="_self" >FormularioAcceso</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new FormGroup&lt;ControlesAcceso&gt;({
+        usuario: new FormControl(&#x27;&#x27;, {
+            nonNullable: true,
+            validators: [
+            Validators.required,
+            textoObligatorio
+            ]
+        }),
+        clave: new FormControl(&#x27;&#x27;, {
+            nonNullable: true,
+            validators: [
+            Validators.required,
+            textoObligatorio
+            ]
+        })
+        })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="196" class="link-to-prism">src/app/pages/acceso/acceso.component.ts:196</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formularioRecuperacion"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>formularioRecuperacion</b></span>
+                        <a href="#formularioRecuperacion"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../miscellaneous/typealiases.html#FormularioAcceso" target="_self" >FormularioAcceso</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new FormGroup&lt;ControlesAcceso&gt;({
+        correo: new FormControl(&#x27;&#x27;, {
+            nonNullable: true,
+            validators: [
+            Validators.required,
+            Validators.email
+            ]
+        })
+        })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="273" class="link-to-prism">src/app/pages/acceso/acceso.component.ts:273</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formularioRegistro"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>formularioRegistro</b></span>
+                        <a href="#formularioRegistro"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../miscellaneous/typealiases.html#FormularioAcceso" target="_self" >FormularioAcceso</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new FormGroup&lt;ControlesAcceso&gt;(
+        {
+            nombre: new FormControl(&#x27;&#x27;, {
+            nonNullable: true,
+            validators: [
+                Validators.required,
+                textoObligatorio
+            ]
+            }),
+            usuario: new FormControl(&#x27;&#x27;, {
+            nonNullable: true,
+            validators: [
+                Validators.required,
+                textoObligatorio
+            ]
+            }),
+            correo: new FormControl(&#x27;&#x27;, {
+            nonNullable: true,
+            validators: [
+                Validators.required,
+                Validators.email
+            ]
+            }),
+            clave: new FormControl(&#x27;&#x27;, {
+            nonNullable: true,
+            validators: [
+                Validators.required,
+                Validators.minLength(6),
+                Validators.maxLength(18),
+                Validators.pattern(/[A-Z]/),
+                Validators.pattern(/[a-z]/),
+                Validators.pattern(/[0-9]/)
+            ]
+            }),
+            confirmacion: new FormControl(&#x27;&#x27;, {
+            nonNullable: true,
+            validators: [
+                Validators.required
+            ]
+            }),
+            nacimiento: new FormControl(&#x27;&#x27;, {
+            nonNullable: true,
+            validators: [
+                Validators.required,
+                edadMinima
+            ]
+            }),
+            direccion: new FormControl(&#x27;&#x27;, {
+            nonNullable: true
+            })
+        },
+        {
+            validators: clavesCoincidentes
+        }
+        )</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="215" class="link-to-prism">src/app/pages/acceso/acceso.component.ts:215</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="mensaje"></a>
+                    <span class="name">
+                        <span ><b>mensaje</b></span>
+                        <a href="#mensaje"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="127" class="link-to-prism">src/app/pages/acceso/acceso.component.ts:127</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ocupado"></a>
+                    <span class="name">
+                        <span ><b>ocupado</b></span>
+                        <a href="#ocupado"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="129" class="link-to-prism">src/app/pages/acceso/acceso.component.ts:129</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="reglas"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>reglas</b></span>
+                        <a href="#reglas"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+        {
+        id: &#x27;longitud&#x27;,
+        texto: &#x27;Entre 6 y 18 caracteres&#x27;
+        },
+        {
+        id: &#x27;mayuscula&#x27;,
+        texto: &#x27;Al menos una letra mayúscula&#x27;
+        },
+        {
+        id: &#x27;minuscula&#x27;,
+        texto: &#x27;Al menos una letra minúscula&#x27;
+        },
+        {
+        id: &#x27;numero&#x27;,
+        texto: &#x27;Al menos un número&#x27;
+        }
+    ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="176" class="link-to-prism">src/app/pages/acceso/acceso.component.ts:176</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="router"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>router</b></span>
+                        <a href="#router"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Router)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="122" class="link-to-prism">src/app/pages/acceso/acceso.component.ts:122</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="tienda"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>tienda</b></span>
+                        <a href="#tienda"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(TiendaService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="120" class="link-to-prism">src/app/pages/acceso/acceso.component.ts:120</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="vista"></a>
+                    <span class="name">
+                        <span ><b>vista</b></span>
+                        <a href="#vista"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../miscellaneous/typealiases.html#VistaAcceso" target="_self" >VistaAcceso</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;login&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="125" class="link-to-prism">src/app/pages/acceso/acceso.component.ts:125</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="titulo"></a>
+                        <span class="name"><b>titulo</b><a href="#titulo"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>titulo()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="284" class="link-to-prism">src/app/pages/acceso/acceso.component.ts:284</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="formularioActual"></a>
+                        <span class="name"><b>formularioActual</b><a href="#formularioActual"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>formularioActual()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="296" class="link-to-prism">src/app/pages/acceso/acceso.component.ts:296</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="registroValido"></a>
+                        <span class="name"><b>registroValido</b><a href="#registroValido"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>registroValido()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="308" class="link-to-prism">src/app/pages/acceso/acceso.component.ts:308</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="contrasenasCoinciden"></a>
+                        <span class="name"><b>contrasenasCoinciden</b><a href="#contrasenasCoinciden"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>contrasenasCoinciden()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="312" class="link-to-prism">src/app/pages/acceso/acceso.component.ts:312</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+</section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {
+    ChangeDetectorRef,
+    Component,
+    EventEmitter,
+    Input,
+    Output,
+    inject
+    } from &#x27;@angular/core&#x27;;
+
+    import { CommonModule } from &#x27;@angular/common&#x27;;
+
+    import {
+    AbstractControl,
+    FormControl,
+    FormGroup,
+    ReactiveFormsModule,
+    ValidationErrors,
+    ValidatorFn,
+    Validators
+    } from &#x27;@angular/forms&#x27;;
+
+    import { Router } from &#x27;@angular/router&#x27;;
+
+    import { TiendaService } from &#x27;../../core/tienda.service&#x27;;
+
+    type VistaAcceso &#x3D; &#x27;login&#x27; | &#x27;registro&#x27; | &#x27;recuperacion&#x27;;
+
+    type ControlesAcceso &#x3D; Record&lt;string, FormControl&lt;string&gt;&gt;;
+
+    type FormularioAcceso &#x3D; FormGroup&lt;ControlesAcceso&gt;;
+
+    // No permite completar campos obligatorios solo con espacios.
+    const textoObligatorio: ValidatorFn &#x3D; (
+    control: AbstractControl
+    ): ValidationErrors | null &#x3D;&gt; {
+    const valor &#x3D; String(control.value ?? &#x27;&#x27;);
+
+    return valor.trim() ? null : { required: true };
+    };
+
+    // Valida la fecha de nacimiento y una edad mínima de 13 años.
+    const edadMinima: ValidatorFn &#x3D; (
+    control: AbstractControl
+    ): ValidationErrors | null &#x3D;&gt; {
+    const valor &#x3D; String(control.value ?? &#x27;&#x27;);
+
+    if (!valor) {
+        return null;
+    }
+
+    const partes &#x3D; /^(\d{4})-(\d{2})-(\d{2})$/.exec(valor);
+
+    if (!partes) {
+        return { fechaInvalida: true };
+    }
+
+    const anio &#x3D; Number(partes[1]);
+    const mes &#x3D; Number(partes[2]);
+    const dia &#x3D; Number(partes[3]);
+
+    const nacimiento &#x3D; new Date(anio, mes - 1, dia);
+
+    if (
+        nacimiento.getFullYear() !&#x3D;&#x3D; anio ||
+        nacimiento.getMonth() !&#x3D;&#x3D; mes - 1 ||
+        nacimiento.getDate() !&#x3D;&#x3D; dia
+    ) {
+        return { fechaInvalida: true };
+    }
+
+    const hoy &#x3D; new Date();
+
+    let edad &#x3D; hoy.getFullYear() - anio;
+
+    const aunNoCumple &#x3D;
+        hoy.getMonth() &lt; mes - 1 ||
+        (
+        hoy.getMonth() &#x3D;&#x3D;&#x3D; mes - 1 &amp;&amp;
+        hoy.getDate() &lt; dia
+        );
+
+    if (aunNoCumple) {
+        edad--;
+    }
+
+    return edad &gt;&#x3D; 13 ? null : { edadMinima: true };
+    };
+
+    // Comprueba que contraseña y confirmación sean iguales.
+    const clavesCoincidentes: ValidatorFn &#x3D; (
+    formulario: AbstractControl
+    ): ValidationErrors | null &#x3D;&gt; {
+    const clave &#x3D; formulario.get(&#x27;clave&#x27;)?.value;
+    const confirmacion &#x3D; formulario.get(&#x27;confirmacion&#x27;)?.value;
+
+    if (!clave || !confirmacion) {
+        return null;
+    }
+
+    return clave &#x3D;&#x3D;&#x3D; confirmacion
+        ? null
+        : { clavesNoCoinciden: true };
+    };
+
+    @Component({
+    selector: &#x27;app-acceso&#x27;,
+    standalone: true,
+    imports: [
+        CommonModule,
+        ReactiveFormsModule
+    ],
+    templateUrl: &#x27;./acceso.component.html&#x27;
+    })
+    export class AccesoComponent {
+    @Input() modal &#x3D; false;
+
+    @Output() tituloCambio &#x3D; new EventEmitter&lt;string&gt;();
+    @Output() completado &#x3D; new EventEmitter&lt;void&gt;();
+
+    readonly tienda &#x3D; inject(TiendaService);
+
+    private readonly router &#x3D; inject(Router);
+    private readonly detectorCambios &#x3D; inject(ChangeDetectorRef);
+
+    vista: VistaAcceso &#x3D; &#x27;login&#x27;;
+
+    mensaje &#x3D; &#x27;&#x27;;
+    fallo &#x3D; false;
+    ocupado &#x3D; false;
+
+    readonly campos &#x3D; [
+        {
+        id: &#x27;nombre&#x27;,
+        label: &#x27;Nombre completo&#x27;,
+        tipo: &#x27;text&#x27;,
+        auto: &#x27;name&#x27;
+        },
+        {
+        id: &#x27;usuario&#x27;,
+        label: &#x27;Nombre de usuario&#x27;,
+        tipo: &#x27;text&#x27;,
+        auto: &#x27;username&#x27;
+        },
+        {
+        id: &#x27;correo&#x27;,
+        label: &#x27;Correo electrónico&#x27;,
+        tipo: &#x27;email&#x27;,
+        auto: &#x27;email&#x27;
+        },
+        {
+        id: &#x27;clave&#x27;,
+        label: &#x27;Contraseña&#x27;,
+        tipo: &#x27;password&#x27;,
+        auto: &#x27;new-password&#x27;
+        },
+        {
+        id: &#x27;confirmacion&#x27;,
+        label: &#x27;Repetir contraseña&#x27;,
+        tipo: &#x27;password&#x27;,
+        auto: &#x27;new-password&#x27;
+        },
+        {
+        id: &#x27;nacimiento&#x27;,
+        label: &#x27;Fecha de nacimiento&#x27;,
+        tipo: &#x27;date&#x27;,
+        auto: &#x27;bday&#x27;
+        },
+        {
+        id: &#x27;direccion&#x27;,
+        label: &#x27;Dirección de despacho (opcional)&#x27;,
+        tipo: &#x27;text&#x27;,
+        auto: &#x27;street-address&#x27;
+        }
+    ];
+
+    readonly reglas &#x3D; [
+        {
+        id: &#x27;longitud&#x27;,
+        texto: &#x27;Entre 6 y 18 caracteres&#x27;
+        },
+        {
+        id: &#x27;mayuscula&#x27;,
+        texto: &#x27;Al menos una letra mayúscula&#x27;
+        },
+        {
+        id: &#x27;minuscula&#x27;,
+        texto: &#x27;Al menos una letra minúscula&#x27;
+        },
+        {
+        id: &#x27;numero&#x27;,
+        texto: &#x27;Al menos un número&#x27;
+        }
+    ];
+
+    // Formulario de inicio de sesión.
+    readonly formularioLogin: FormularioAcceso &#x3D;
+        new FormGroup&lt;ControlesAcceso&gt;({
+        usuario: new FormControl(&#x27;&#x27;, {
+            nonNullable: true,
+            validators: [
+            Validators.required,
+            textoObligatorio
+            ]
+        }),
+        clave: new FormControl(&#x27;&#x27;, {
+            nonNullable: true,
+            validators: [
+            Validators.required,
+            textoObligatorio
+            ]
+        })
+        });
+
+    // Formulario de registro.
+    readonly formularioRegistro: FormularioAcceso &#x3D;
+        new FormGroup&lt;ControlesAcceso&gt;(
+        {
+            nombre: new FormControl(&#x27;&#x27;, {
+            nonNullable: true,
+            validators: [
+                Validators.required,
+                textoObligatorio
+            ]
+            }),
+            usuario: new FormControl(&#x27;&#x27;, {
+            nonNullable: true,
+            validators: [
+                Validators.required,
+                textoObligatorio
+            ]
+            }),
+            correo: new FormControl(&#x27;&#x27;, {
+            nonNullable: true,
+            validators: [
+                Validators.required,
+                Validators.email
+            ]
+            }),
+            clave: new FormControl(&#x27;&#x27;, {
+            nonNullable: true,
+            validators: [
+                Validators.required,
+                Validators.minLength(6),
+                Validators.maxLength(18),
+                Validators.pattern(/[A-Z]/),
+                Validators.pattern(/[a-z]/),
+                Validators.pattern(/[0-9]/)
+            ]
+            }),
+            confirmacion: new FormControl(&#x27;&#x27;, {
+            nonNullable: true,
+            validators: [
+                Validators.required
+            ]
+            }),
+            nacimiento: new FormControl(&#x27;&#x27;, {
+            nonNullable: true,
+            validators: [
+                Validators.required,
+                edadMinima
+            ]
+            }),
+            direccion: new FormControl(&#x27;&#x27;, {
+            nonNullable: true
+            })
+        },
+        {
+            validators: clavesCoincidentes
+        }
+        );
+
+    // Formulario de recuperación de contraseña.
+    readonly formularioRecuperacion: FormularioAcceso &#x3D;
+        new FormGroup&lt;ControlesAcceso&gt;({
+        correo: new FormControl(&#x27;&#x27;, {
+            nonNullable: true,
+            validators: [
+            Validators.required,
+            Validators.email
+            ]
+        })
+        });
+
+    get titulo(): string {
+        if (this.vista &#x3D;&#x3D;&#x3D; &#x27;login&#x27;) {
+        return &#x27;Iniciar sesión&#x27;;
+        }
+
+        if (this.vista &#x3D;&#x3D;&#x3D; &#x27;registro&#x27;) {
+        return &#x27;Abrir cuenta&#x27;;
+        }
+
+        return &#x27;Recuperar contraseña&#x27;;
+    }
+
+    get formularioActual(): FormularioAcceso {
+        if (this.vista &#x3D;&#x3D;&#x3D; &#x27;login&#x27;) {
+        return this.formularioLogin;
+        }
+
+        if (this.vista &#x3D;&#x3D;&#x3D; &#x27;registro&#x27;) {
+        return this.formularioRegistro;
+        }
+
+        return this.formularioRecuperacion;
+    }
+
+    get registroValido(): boolean {
+        return this.formularioRegistro.valid;
+    }
+
+    get contrasenasCoinciden(): boolean {
+        const clave &#x3D;
+        this.formularioRegistro.controls[&#x27;clave&#x27;].value;
+
+        const confirmacion &#x3D;
+        this.formularioRegistro.controls[&#x27;confirmacion&#x27;].value;
+
+        return clave !&#x3D;&#x3D; &#x27;&#x27; &amp;&amp; clave &#x3D;&#x3D;&#x3D; confirmacion;
+    }
+
+    campoVisible(campo: string): boolean {
+        if (this.vista &#x3D;&#x3D;&#x3D; &#x27;registro&#x27;) {
+        return true;
+        }
+
+        if (this.vista &#x3D;&#x3D;&#x3D; &#x27;login&#x27;) {
+        return campo &#x3D;&#x3D;&#x3D; &#x27;usuario&#x27; || campo &#x3D;&#x3D;&#x3D; &#x27;clave&#x27;;
+        }
+
+        return campo &#x3D;&#x3D;&#x3D; &#x27;correo&#x27;;
+    }
+
+    cumple(regla: string): boolean {
+        const clave &#x3D;
+        this.formularioRegistro.controls[&#x27;clave&#x27;].value;
+
+        switch (regla) {
+        case &#x27;longitud&#x27;:
+            return clave.length &gt;&#x3D; 6 &amp;&amp; clave.length &lt;&#x3D; 18;
+
+        case &#x27;mayuscula&#x27;:
+            return /[A-Z]/.test(clave);
+
+        case &#x27;minuscula&#x27;:
+            return /[a-z]/.test(clave);
+
+        case &#x27;numero&#x27;:
+            return /[0-9]/.test(clave);
+
+        default:
+            return false;
+        }
+    }
+
+    error(campo: string): string {
+        const control &#x3D; this.formularioActual.get(campo);
+
+        if (!control || (!control.touched &amp;&amp; !control.dirty)) {
+        return &#x27;&#x27;;
+        }
+
+        if (control.hasError(&#x27;required&#x27;)) {
+        return &#x27;Este campo es obligatorio.&#x27;;
+        }
+
+        if (control.hasError(&#x27;email&#x27;)) {
+        return &#x27;Ingresa un correo electrónico válido.&#x27;;
+        }
+
+        if (
+        control.hasError(&#x27;minlength&#x27;) ||
+        control.hasError(&#x27;maxlength&#x27;)
+        ) {
+        return &#x27;La contraseña debe tener entre 6 y 18 caracteres.&#x27;;
+        }
+
+        if (control.hasError(&#x27;pattern&#x27;)) {
+        return &#x27;Incluye al menos una mayúscula, una minúscula y un número.&#x27;;
+        }
+
+        if (control.hasError(&#x27;fechaInvalida&#x27;)) {
+        return &#x27;Ingresa una fecha de nacimiento válida.&#x27;;
+        }
+
+        if (control.hasError(&#x27;edadMinima&#x27;)) {
+        return &#x27;Debes tener al menos 13 años cumplidos.&#x27;;
+        }
+
+        if (
+        this.vista &#x3D;&#x3D;&#x3D; &#x27;registro&#x27; &amp;&amp;
+        campo &#x3D;&#x3D;&#x3D; &#x27;confirmacion&#x27; &amp;&amp;
+        this.formularioRegistro.hasError(&#x27;clavesNoCoinciden&#x27;)
+        ) {
+        return &#x27;Las contraseñas no coinciden.&#x27;;
+        }
+
+        return &#x27;&#x27;;
+    }
+
+    borrarMensaje(): void {
+        this.mensaje &#x3D; &#x27;&#x27;;
+        this.fallo &#x3D; false;
+    }
+
+    cambiar(vista: VistaAcceso): void {
+        if (this.ocupado) {
+        return;
+        }
+
+        this.vista &#x3D; vista;
+        this.limpiar();
+        this.tituloCambio.emit(this.titulo);
+    }
+
+    limpiar(): void {
+        this.formularioLogin.reset();
+        this.formularioRegistro.reset();
+        this.formularioRecuperacion.reset();
+
+        this.borrarMensaje();
+    }
+
+    demo(tipo: &#x27;cliente&#x27; | &#x27;admin&#x27;): void {
+        if (this.ocupado) {
+        return;
+        }
+
+        this.cambiar(&#x27;login&#x27;);
+
+        this.formularioLogin.setValue({
+        usuario: tipo,
+        clave: tipo &#x3D;&#x3D;&#x3D; &#x27;admin&#x27; ? &#x27;Admin123&#x27; : &#x27;Cliente123&#x27;
+        });
+    }
+
+    async enviar(): Promise&lt;void&gt; {
+        if (this.ocupado) {
+        return;
+        }
+
+        this.borrarMensaje();
+
+        const formulario &#x3D; this.formularioActual;
+
+        formulario.markAllAsTouched();
+
+        if (formulario.invalid) {
+        this.fallo &#x3D; true;
+        this.mensaje &#x3D; &#x27;Revisa los campos indicados.&#x27;;
+        return;
+        }
+
+        this.ocupado &#x3D; true;
+
+        try {
+        if (this.vista &#x3D;&#x3D;&#x3D; &#x27;login&#x27;) {
+            const datos &#x3D; this.formularioLogin.getRawValue();
+
+            const usuario &#x3D; await this.tienda.login(
+            datos[&#x27;usuario&#x27;],
+            datos[&#x27;clave&#x27;]
+            );
+
+            this.completado.emit();
+
+            const regreso &#x3D; this.router.parseUrl(this.router.url)
+            .queryParams[&#x27;regreso&#x27;] as string | undefined;
+
+            const regresoSeguro &#x3D;
+            regreso?.startsWith(&#x27;/&#x27;) &amp;&amp;
+            !regreso.startsWith(&#x27;//&#x27;)
+                ? regreso
+                : &#x27;/&#x27;;
+
+            if (usuario.rol &#x3D;&#x3D;&#x3D; &#x27;administrador&#x27;) {
+            await this.router.navigateByUrl(&#x27;/administracion&#x27;);
+            } else if (
+            !this.modal ||
+            this.router.url.split(&#x27;?&#x27;)[0] &#x3D;&#x3D;&#x3D; &#x27;/acceso&#x27;
+            ) {
+            await this.router.navigateByUrl(regresoSeguro);
+            }
+        } else if (this.vista &#x3D;&#x3D;&#x3D; &#x27;registro&#x27;) {
+            const datos &#x3D; this.formularioRegistro.getRawValue();
+
+            await this.tienda.registrar({
+            nombre: datos[&#x27;nombre&#x27;],
+            usuario: datos[&#x27;usuario&#x27;],
+            correo: datos[&#x27;correo&#x27;],
+            nacimiento: datos[&#x27;nacimiento&#x27;],
+            direccion: datos[&#x27;direccion&#x27;],
+            clave: datos[&#x27;clave&#x27;],
+            confirmacion: datos[&#x27;confirmacion&#x27;]
+            });
+
+            const nombreUsuario &#x3D; datos[&#x27;usuario&#x27;];
+
+            this.vista &#x3D; &#x27;login&#x27;;
+            this.limpiar();
+            this.tituloCambio.emit(this.titulo);
+
+            this.formularioLogin.patchValue({
+            usuario: nombreUsuario
+            });
+
+            this.mensaje &#x3D;
+            &#x27;Cuenta creada. Ya puedes iniciar sesión.&#x27;;
+        } else {
+            this.mensaje &#x3D;
+            &#x27;Si el correo está registrado, recibirías las instrucciones &#x27; +
+            &#x27;para recuperar tu contraseña. Esta recuperación es simulada.&#x27;;
+        }
+        } catch (error) {
+        this.fallo &#x3D; true;
+
+        this.mensaje &#x3D;
+            error instanceof Error
+            ? error.message
+            : &#x27;No se pudo completar la operación.&#x27;;
+        } finally {
+        this.ocupado &#x3D; false;
+        this.detectorCambios.markForCheck();
+        }
+    }
+    }</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">    &lt;div
+    [class.container]&#x3D;&quot;!modal&quot;
+    [class.pagina-angular]&#x3D;&quot;!modal&quot;
+    &gt;
+    &lt;section
+        class&#x3D;&quot;acceso-contenido&quot;
+        [class.form-demo]&#x3D;&quot;!modal&quot;
+    &gt;
+        &lt;p
+        *ngIf&#x3D;&quot;!modal&quot;
+        class&#x3D;&quot;acceso-etiqueta&quot;
+        &gt;
+        Bienvenido a TableFamily
+        &lt;/p&gt;
+
+        &lt;h1 *ngIf&#x3D;&quot;!modal&quot;&gt;
+        {{ titulo }}
+        &lt;/h1&gt;
+
+        &lt;p class&#x3D;&quot;acceso-introduccion&quot;&gt;
+        Un lugar para quienes disfrutan compartir una buena partida.
+        &lt;/p&gt;
+
+        &lt;div
+        class&#x3D;&quot;acceso-opciones d-flex gap-2&quot;
+        role&#x3D;&quot;group&quot;
+        aria-label&#x3D;&quot;Tipo de formulario&quot;
+        &gt;
+        &lt;button
+            class&#x3D;&quot;btn opcion-acceso flex-fill&quot;
+            type&#x3D;&quot;button&quot;
+            [class.seleccionada]&#x3D;&quot;vista &#x3D;&#x3D;&#x3D; &#x27;login&#x27;&quot;
+            [attr.aria-pressed]&#x3D;&quot;vista &#x3D;&#x3D;&#x3D; &#x27;login&#x27;&quot;
+            [disabled]&#x3D;&quot;ocupado&quot;
+            (click)&#x3D;&quot;cambiar(&#x27;login&#x27;)&quot;
+        &gt;
+            Iniciar sesión
+        &lt;/button&gt;
+
+        &lt;button
+            class&#x3D;&quot;btn opcion-acceso flex-fill&quot;
+            type&#x3D;&quot;button&quot;
+            [class.seleccionada]&#x3D;&quot;vista &#x3D;&#x3D;&#x3D; &#x27;registro&#x27;&quot;
+            [attr.aria-pressed]&#x3D;&quot;vista &#x3D;&#x3D;&#x3D; &#x27;registro&#x27;&quot;
+            [disabled]&#x3D;&quot;ocupado&quot;
+            (click)&#x3D;&quot;cambiar(&#x27;registro&#x27;)&quot;
+        &gt;
+            Abrir cuenta
+        &lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;form
+        class&#x3D;&quot;form-acceso row g-3&quot;
+        [id]&#x3D;&quot;&#x27;form-&#x27; + vista&quot;
+        [formGroup]&#x3D;&quot;formularioActual&quot;
+        (ngSubmit)&#x3D;&quot;enviar()&quot;
+        novalidate
+        &gt;
+        &lt;ng-container *ngFor&#x3D;&quot;let c of campos&quot;&gt;
+            &lt;div
+            *ngIf&#x3D;&quot;campoVisible(c.id)&quot;
+            class&#x3D;&quot;campo-acceso col-12&quot;
+            [class.col-md-6]&#x3D;&quot;
+                vista &#x3D;&#x3D;&#x3D; &#x27;registro&#x27; &amp;&amp;
+                [&#x27;nombre&#x27;, &#x27;usuario&#x27;, &#x27;clave&#x27;, &#x27;confirmacion&#x27;].includes(c.id)
+            &quot;
+            &gt;
+            &lt;label
+                class&#x3D;&quot;form-label&quot;
+                [for]&#x3D;&quot;vista + &#x27;-&#x27; + c.id&quot;
+            &gt;
+                {{ c.label }}
+            &lt;/label&gt;
+
+            &lt;input
+                class&#x3D;&quot;form-control&quot;
+                [id]&#x3D;&quot;vista + &#x27;-&#x27; + c.id&quot;
+                [name]&#x3D;&quot;c.id&quot;
+                [type]&#x3D;&quot;c.tipo&quot;
+                [formControlName]&#x3D;&quot;c.id&quot;
+                [autocomplete]&#x3D;&quot;
+                vista &#x3D;&#x3D;&#x3D; &#x27;login&#x27; &amp;&amp; c.id &#x3D;&#x3D;&#x3D; &#x27;clave&#x27;
+                    ? &#x27;current-password&#x27;
+                    : c.auto
+                &quot;
+                [class.is-invalid]&#x3D;&quot;!!error(c.id)&quot;
+                [attr.aria-invalid]&#x3D;&quot;!!error(c.id)&quot;
+                [attr.aria-describedby]&#x3D;&quot;&#x27;error-&#x27; + vista + &#x27;-&#x27; + c.id&quot;
+                (input)&#x3D;&quot;borrarMensaje()&quot;
+            &gt;
+
+            &lt;div
+                class&#x3D;&quot;invalid-feedback&quot;
+                [id]&#x3D;&quot;&#x27;error-&#x27; + vista + &#x27;-&#x27; + c.id&quot;
+            &gt;
+                {{ error(c.id) }}
+            &lt;/div&gt;
+
+            &lt;small
+                *ngIf&#x3D;&quot;vista &#x3D;&#x3D;&#x3D; &#x27;registro&#x27; &amp;&amp; c.id &#x3D;&#x3D;&#x3D; &#x27;nacimiento&#x27;&quot;
+                class&#x3D;&quot;form-text&quot;
+            &gt;
+                Debes tener al menos 13 años cumplidos.
+            &lt;/small&gt;
+
+            &lt;ul
+                *ngIf&#x3D;&quot;vista &#x3D;&#x3D;&#x3D; &#x27;registro&#x27; &amp;&amp; c.id &#x3D;&#x3D;&#x3D; &#x27;clave&#x27;&quot;
+                class&#x3D;&quot;reglas-clave&quot;
+            &gt;
+                &lt;li
+                *ngFor&#x3D;&quot;let regla of reglas&quot;
+                [class.cumplida]&#x3D;&quot;cumple(regla.id)&quot;
+                &gt;
+                &lt;span
+                    class&#x3D;&quot;regla-icono&quot;
+                    aria-hidden&#x3D;&quot;true&quot;
+                &gt;
+                    ○
+                &lt;/span&gt;
+
+                {{ regla.texto }}
+                &lt;/li&gt;
+            &lt;/ul&gt;
+
+            &lt;p
+                *ngIf&#x3D;&quot;vista &#x3D;&#x3D;&#x3D; &#x27;registro&#x27; &amp;&amp; c.id &#x3D;&#x3D;&#x3D; &#x27;confirmacion&#x27;&quot;
+                class&#x3D;&quot;regla-confirmacion&quot;
+                [class.cumplida]&#x3D;&quot;contrasenasCoinciden&quot;
+            &gt;
+                &lt;span
+                class&#x3D;&quot;regla-icono&quot;
+                aria-hidden&#x3D;&quot;true&quot;
+                &gt;
+                ○
+                &lt;/span&gt;
+
+                Las contraseñas deben coincidir
+            &lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/ng-container&gt;
+
+        &lt;div
+            class&#x3D;&quot;col-12 acceso-acciones d-flex flex-wrap gap-2 mt-4&quot;
+        &gt;
+            &lt;button
+            class&#x3D;&quot;btn acceso-enviar&quot;
+            type&#x3D;&quot;submit&quot;
+            [id]&#x3D;&quot;
+                vista &#x3D;&#x3D;&#x3D; &#x27;registro&#x27;
+                ? &#x27;boton-validar-registro&#x27;
+                : &#x27;boton-acceso-enviar&#x27;
+            &quot;
+            [disabled]&#x3D;&quot;
+                ocupado ||
+                (vista &#x3D;&#x3D;&#x3D; &#x27;registro&#x27; &amp;&amp; !registroValido)
+            &quot;
+            &gt;
+            {{
+                ocupado
+                ? &#x27;Procesando…&#x27;
+                : vista &#x3D;&#x3D;&#x3D; &#x27;registro&#x27;
+                    ? &#x27;Validar registro&#x27;
+                    : titulo
+            }}
+            &lt;/button&gt;
+
+            &lt;button
+            class&#x3D;&quot;btn acceso-limpiar&quot;
+            type&#x3D;&quot;button&quot;
+            [disabled]&#x3D;&quot;ocupado&quot;
+            (click)&#x3D;&quot;limpiar()&quot;
+            &gt;
+            Limpiar
+            &lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;col-12&quot;&gt;
+            &lt;p
+            class&#x3D;&quot;acceso-resultado&quot;
+            role&#x3D;&quot;status&quot;
+            aria-live&#x3D;&quot;polite&quot;
+            [class.text-danger]&#x3D;&quot;fallo&quot;
+            &gt;
+            {{ mensaje }}
+            &lt;/p&gt;
+        &lt;/div&gt;
+        &lt;/form&gt;
+
+        &lt;button
+        *ngIf&#x3D;&quot;vista &#x3D;&#x3D;&#x3D; &#x27;login&#x27;&quot;
+        class&#x3D;&quot;btn enlace-recuperacion&quot;
+        type&#x3D;&quot;button&quot;
+        [disabled]&#x3D;&quot;ocupado&quot;
+        (click)&#x3D;&quot;cambiar(&#x27;recuperacion&#x27;)&quot;
+        &gt;
+        ¿Olvidaste tu contraseña?
+        &lt;/button&gt;
+
+        &lt;button
+        *ngIf&#x3D;&quot;vista &#x3D;&#x3D;&#x3D; &#x27;recuperacion&#x27;&quot;
+        class&#x3D;&quot;btn enlace-recuperacion&quot;
+        type&#x3D;&quot;button&quot;
+        [disabled]&#x3D;&quot;ocupado&quot;
+        (click)&#x3D;&quot;cambiar(&#x27;login&#x27;)&quot;
+        &gt;
+        Volver a iniciar sesión
+        &lt;/button&gt;
+
+        &lt;details
+        *ngIf&#x3D;&quot;vista &#x3D;&#x3D;&#x3D; &#x27;login&#x27;&quot;
+        class&#x3D;&quot;cuentas-demo&quot;
+        &gt;
+        &lt;summary&gt;Cuentas de prueba&lt;/summary&gt;
+
+        &lt;p&gt;
+            Cliente: cliente / Cliente123
+            &lt;br&gt;
+            Administrador: admin / Admin123
+        &lt;/p&gt;
+
+        &lt;div class&#x3D;&quot;d-flex gap-2 flex-wrap&quot;&gt;
+            &lt;button
+            class&#x3D;&quot;btn acceso-limpiar&quot;
+            type&#x3D;&quot;button&quot;
+            [disabled]&#x3D;&quot;ocupado&quot;
+            (click)&#x3D;&quot;demo(&#x27;cliente&#x27;)&quot;
+            &gt;
+            Usar cliente
+            &lt;/button&gt;
+
+            &lt;button
+            class&#x3D;&quot;btn acceso-limpiar&quot;
+            type&#x3D;&quot;button&quot;
+            [disabled]&#x3D;&quot;ocupado&quot;
+            (click)&#x3D;&quot;demo(&#x27;admin&#x27;)&quot;
+            &gt;
+            Usar administrador
+            &lt;/button&gt;
+        &lt;/div&gt;
+        &lt;/details&gt;
+    &lt;/section&gt;
+    &lt;/div&gt;</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div>    <div    [class.container]="!modal"    [class.pagina-angular]="!modal"    >    <section        class="acceso-contenido"        [class.form-demo]="!modal"    >        <p        *ngIf="!modal"        class="acceso-etiqueta"        >        Bienvenido a TableFamily        </p>        <h1 *ngIf="!modal">        {{ titulo }}        </h1>        <p class="acceso-introduccion">        Un lugar para quienes disfrutan compartir una buena partida.        </p>        <div        class="acceso-opciones d-flex gap-2"        role="group"        aria-label="Tipo de formulario"        >        <button            class="btn opcion-acceso flex-fill"            type="button"            [class.seleccionada]="vista === \'login\'"            [attr.aria-pressed]="vista === \'login\'"            [disabled]="ocupado"            (click)="cambiar(\'login\')"        >            Iniciar sesión        </button>        <button            class="btn opcion-acceso flex-fill"            type="button"            [class.seleccionada]="vista === \'registro\'"            [attr.aria-pressed]="vista === \'registro\'"            [disabled]="ocupado"            (click)="cambiar(\'registro\')"        >            Abrir cuenta        </button>        </div>        <form        class="form-acceso row g-3"        [id]="\'form-\' + vista"        [formGroup]="formularioActual"        (ngSubmit)="enviar()"        novalidate        >        <ng-container *ngFor="let c of campos">            <div            *ngIf="campoVisible(c.id)"            class="campo-acceso col-12"            [class.col-md-6]="                vista === \'registro\' &&                [\'nombre\', \'usuario\', \'clave\', \'confirmacion\'].includes(c.id)            "            >            <label                class="form-label"                [for]="vista + \'-\' + c.id"            >                {{ c.label }}            </label>            <input                class="form-control"                [id]="vista + \'-\' + c.id"                [name]="c.id"                [type]="c.tipo"                [formControlName]="c.id"                [autocomplete]="                vista === \'login\' && c.id === \'clave\'                    ? \'current-password\'                    : c.auto                "                [class.is-invalid]="!!error(c.id)"                [attr.aria-invalid]="!!error(c.id)"                [attr.aria-describedby]="\'error-\' + vista + \'-\' + c.id"                (input)="borrarMensaje()"            >            <div                class="invalid-feedback"                [id]="\'error-\' + vista + \'-\' + c.id"            >                {{ error(c.id) }}            </div>            <small                *ngIf="vista === \'registro\' && c.id === \'nacimiento\'"                class="form-text"            >                Debes tener al menos 13 años cumplidos.            </small>            <ul                *ngIf="vista === \'registro\' && c.id === \'clave\'"                class="reglas-clave"            >                <li                *ngFor="let regla of reglas"                [class.cumplida]="cumple(regla.id)"                >                <span                    class="regla-icono"                    aria-hidden="true"                >                    ○                </span>                {{ regla.texto }}                </li>            </ul>            <p                *ngIf="vista === \'registro\' && c.id === \'confirmacion\'"                class="regla-confirmacion"                [class.cumplida]="contrasenasCoinciden"            >                <span                class="regla-icono"                aria-hidden="true"                >                ○                </span>                Las contraseñas deben coincidir            </p>            </div>        </ng-container>        <div            class="col-12 acceso-acciones d-flex flex-wrap gap-2 mt-4"        >            <button            class="btn acceso-enviar"            type="submit"            [id]="                vista === \'registro\'                ? \'boton-validar-registro\'                : \'boton-acceso-enviar\'            "            [disabled]="                ocupado ||                (vista === \'registro\' && !registroValido)            "            >            {{                ocupado                ? \'Procesando…\'                : vista === \'registro\'                    ? \'Validar registro\'                    : titulo            }}            </button>            <button            class="btn acceso-limpiar"            type="button"            [disabled]="ocupado"            (click)="limpiar()"            >            Limpiar            </button>        </div>        <div class="col-12">            <p            class="acceso-resultado"            role="status"            aria-live="polite"            [class.text-danger]="fallo"            >            {{ mensaje }}            </p>        </div>        </form>        <button        *ngIf="vista === \'login\'"        class="btn enlace-recuperacion"        type="button"        [disabled]="ocupado"        (click)="cambiar(\'recuperacion\')"        >        ¿Olvidaste tu contraseña?        </button>        <button        *ngIf="vista === \'recuperacion\'"        class="btn enlace-recuperacion"        type="button"        [disabled]="ocupado"        (click)="cambiar(\'login\')"        >        Volver a iniciar sesión        </button>        <details        *ngIf="vista === \'login\'"        class="cuentas-demo"        >        <summary>Cuentas de prueba</summary>        <p>            Cliente: cliente / Cliente123            <br>            Administrador: admin / Admin123        </p>        <div class="d-flex gap-2 flex-wrap">            <button            class="btn acceso-limpiar"            type="button"            [disabled]="ocupado"            (click)="demo(\'cliente\')"            >            Usar cliente            </button>            <button            class="btn acceso-limpiar"            type="button"            [disabled]="ocupado"            (click)="demo(\'admin\')"            >            Usar administrador            </button>        </div>        </details>    </section>    </div></div>'
+    var COMPONENTS = [{'name': 'AccesoComponent', 'selector': 'app-acceso'},{'name': 'AccesoRutaComponent', 'selector': 'app-acceso-ruta'},{'name': 'AdministracionComponent', 'selector': 'app-administracion'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'CarritoComponent', 'selector': 'app-carrito'},{'name': 'CatalogoComponent', 'selector': 'app-catalogo'},{'name': 'ComprasComponent', 'selector': 'app-compras'},{'name': 'DetalleComponent', 'selector': 'app-detalle'},{'name': 'FooterComponent', 'selector': 'app-footer'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'InicioComponent', 'selector': 'app-inicio'},{'name': 'ModalComponent', 'selector': 'app-modal'},{'name': 'NoEncontradoComponent', 'selector': 'app-no-encontrado'},{'name': 'PedidoCardComponent', 'selector': 'app-pedido-card'},{'name': 'PerfilComponent', 'selector': 'app-perfil'},{'name': 'ProductoCardComponent', 'selector': 'app-producto-card'},{'name': 'TemplatePlaygroundComponent', 'selector': 'template-playground-root'}];
+    var DIRECTIVES = [{'name': 'TransicionCategoriaDirective', 'selector': '[appTransicionCategoria]'}];
+    var ACTUAL_COMPONENT = {'name': 'AccesoComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'AccesoComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

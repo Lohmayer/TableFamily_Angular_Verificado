@@ -1,0 +1,407 @@
+    <div class="contenedor container pagina-cuenta">
+    <p class="etiqueta">
+        Tu próxima partida
+    </p>
+
+    <h1>Carrito de compras</h1>
+
+    <p class="aviso-cuenta">
+        Revisa tus juegos y confirma las cantidades antes de comprar.
+    </p>
+
+    <ng-container
+        *ngIf="tienda.usuario?.rol !== 'administrador'; else admin"
+    >
+        <p
+        class="mensaje-carrito"
+        role="status"
+        aria-live="polite"
+        [class.text-danger]="error"
+        >
+        {{ mensaje }}
+        </p>
+
+        <section
+        *ngIf="!tienda.carrito.lineas.length"
+        class="panel-cuenta text-center"
+        >
+        <h2>Tu carrito está vacío</h2>
+
+        <p>
+            Explora las categorías y elige tu próximo juego.
+        </p>
+
+        <a
+            class="btn boton-acceso"
+            routerLink="/"
+            fragment="categorias"
+        >
+            Explorar juegos
+        </a>
+        </section>
+
+        <div
+        *ngIf="tienda.carrito.lineas.length"
+        class="row g-4"
+        >
+        <div class="col-12 col-lg-8">
+            <article
+            *ngFor="let l of tienda.carrito.lineas"
+            class="panel-cuenta linea-carrito mb-3"
+            >
+            <div class="row g-3 align-items-center">
+                <div
+                class="col-12 col-md-6 d-flex gap-3 align-items-center"
+                >
+                <img
+                    class="imagen-carrito"
+                    [src]="l.imagen"
+                    [alt]="l.nombre"
+                >
+
+                <div class="info-linea">
+                    <h2>{{ l.nombre }}</h2>
+
+                    <p class="precio-unitario mb-1">
+                    {{ tienda.moneda(l.precioUnitario) }} por unidad
+                    </p>
+
+                    <button
+                    class="btn quitar-carrito"
+                    type="button"
+                    [attr.aria-label]="'Quitar ' + l.nombre"
+                    (click)="quitar(l.productoId)"
+                    >
+                    Quitar
+                    </button>
+                </div>
+                </div>
+
+                <div class="col-8 col-md-4">
+                <div class="control-cantidad">
+                    <button
+                    class="cantidad-boton"
+                    type="button"
+                    [disabled]="l.cantidad <= 1"
+                    [attr.aria-label]="'Disminuir ' + l.nombre"
+                    (click)="cambiar(l.productoId, l.cantidad - 1)"
+                    >
+                    −
+                    </button>
+
+                    <input
+                    class="form-control cantidad-input"
+                    type="number"
+                    min="1"
+                    step="1"
+                    [max]="l.stock"
+                    [value]="l.cantidad"
+                    [attr.aria-label]="'Cantidad de ' + l.nombre"
+                    (change)="entrada(l.productoId, $event)"
+                    >
+
+                    <button
+                    class="cantidad-boton"
+                    type="button"
+                    [disabled]="l.cantidad >= l.stock"
+                    [attr.aria-label]="'Aumentar ' + l.nombre"
+                    (click)="cambiar(l.productoId, l.cantidad + 1)"
+                    >
+                    +
+                    </button>
+                </div>
+                </div>
+
+                <strong class="col-4 col-md-2 subtotal-carrito">
+                {{ tienda.moneda(l.subtotal) }}
+                </strong>
+
+                <p
+                *ngIf="l.error"
+                class="col-12 text-danger mb-0"
+                role="alert"
+                >
+                {{ l.error }}
+                </p>
+            </div>
+            </article>
+
+            <div class="d-flex gap-2 flex-wrap mt-3">
+            <a
+                class="btn acceso-limpiar"
+                routerLink="/"
+                fragment="categorias"
+            >
+                Seguir comprando
+            </a>
+
+            <button
+                class="btn acceso-limpiar"
+                type="button"
+                (click)="vaciar()"
+            >
+                Vaciar carrito
+            </button>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+            <section class="panel-cuenta resumen-carrito">
+            <h2>Resumen de compra</h2>
+
+            <dl class="totales-carrito">
+                <div>
+                <dt>Precio normal</dt>
+
+                <dd>
+                    {{ tienda.moneda(tienda.carrito.totalNormal) }}
+                </dd>
+                </div>
+
+                <div>
+                <dt>Descuentos</dt>
+
+                <dd>
+                    −{{ tienda.moneda(tienda.carrito.ahorro) }}
+                </dd>
+                </div>
+
+                <div class="total-final">
+                <dt>Total</dt>
+
+                <dd>
+                    {{ tienda.moneda(tienda.carrito.total) }}
+                </dd>
+                </div>
+            </dl>
+
+            <button
+                class="btn acceso-enviar w-100"
+                type="button"
+                [disabled]="!tienda.carrito.valido"
+                (click)="abrir()"
+            >
+                {{
+                tienda.usuario
+                    ? 'Continuar compra'
+                    : 'Iniciar sesión para comprar'
+                }}
+            </button>
+
+            <p class="aviso-cuenta mt-3 mb-0">
+                Compra de demostración. No se realizarán cobros.
+            </p>
+            </section>
+        </div>
+        </div>
+    </ng-container>
+
+    <ng-template #admin>
+        <section class="panel-cuenta">
+        <p>
+            Para comprar utiliza una cuenta de cliente.
+        </p>
+
+        <a
+            class="btn acceso-limpiar"
+            routerLink="/administracion"
+        >
+            Ir a administración
+        </a>
+        </section>
+    </ng-template>
+    </div>
+
+    <app-modal
+    *ngIf="abierto"
+    titulo="Confirmar compra simulada"
+    (cerrar)="cerrar()"
+    >
+    <form
+        class="row g-3"
+        [formGroup]="formulario"
+        (ngSubmit)="confirmar()"
+        novalidate
+    >
+        <div class="col-12">
+        <label
+            class="form-label"
+            for="entrega"
+        >
+            Forma de entrega
+        </label>
+
+        <select
+            id="entrega"
+            class="form-select"
+            formControlName="entrega"
+            [class.is-invalid]="!!errorCampo('entrega')"
+            [attr.aria-invalid]="!!errorCampo('entrega')"
+            aria-describedby="error-compra-entrega"
+            (change)="borrarResultado()"
+        >
+            <option value="retiro">
+            Retiro en tienda
+            </option>
+
+            <option value="despacho">
+            Despacho
+            </option>
+        </select>
+
+        <div
+            id="error-compra-entrega"
+            class="invalid-feedback"
+        >
+            {{ errorCampo('entrega') }}
+        </div>
+        </div>
+
+        <div
+        *ngIf="requiereDireccion"
+        class="col-12"
+        >
+        <label
+            class="form-label"
+            for="direccion-compra"
+        >
+            Dirección de despacho
+        </label>
+
+        <input
+            id="direccion-compra"
+            class="form-control"
+            type="text"
+            autocomplete="street-address"
+            formControlName="direccion"
+            maxlength="200"
+            [class.is-invalid]="!!errorCampo('direccion')"
+            [attr.aria-invalid]="!!errorCampo('direccion')"
+            aria-describedby="error-compra-direccion"
+            (input)="borrarResultado()"
+        >
+
+        <div
+            id="error-compra-direccion"
+            class="invalid-feedback"
+        >
+            {{ errorCampo('direccion') }}
+        </div>
+        </div>
+
+        <div class="col-12">
+        <label
+            class="form-label"
+            for="pago"
+        >
+            Medio de pago
+        </label>
+
+        <select
+            id="pago"
+            class="form-select"
+            formControlName="metodoPago"
+            [class.is-invalid]="!!errorCampo('metodoPago')"
+            [attr.aria-invalid]="!!errorCampo('metodoPago')"
+            aria-describedby="error-compra-pago"
+            (change)="borrarResultado()"
+        >
+            <option value="">
+            Seleccionar medio de pago
+            </option>
+
+            <option value="tarjeta-demo">
+            Tarjeta (simulada)
+            </option>
+
+            <option value="transferencia-demo">
+            Transferencia (simulada)
+            </option>
+        </select>
+
+        <div
+            id="error-compra-pago"
+            class="invalid-feedback"
+        >
+            {{ errorCampo('metodoPago') }}
+        </div>
+        </div>
+
+        <div class="col-12">
+        <label
+            class="d-flex gap-2 align-items-start"
+            for="acepto-compra"
+        >
+            <input
+            id="acepto-compra"
+            class="form-check-input"
+            type="checkbox"
+            formControlName="acepto"
+            [class.is-invalid]="!!errorCampo('acepto')"
+            [attr.aria-invalid]="!!errorCampo('acepto')"
+            aria-describedby="error-compra-acepto"
+            (change)="borrarResultado()"
+            >
+
+            <span>
+            Entiendo que esta compra es simulada
+            y no se cobrará dinero.
+            </span>
+        </label>
+
+        <p
+            id="error-compra-acepto"
+            class="text-danger mb-0"
+        >
+            {{ errorCampo('acepto') }}
+        </p>
+        </div>
+
+        <p class="col-12 total-modal">
+        Total:
+        <strong>
+            {{ tienda.moneda(tienda.carrito.total) }}
+        </strong>
+        </p>
+
+        <div class="col-12 d-flex flex-wrap gap-2">
+        <button
+            class="btn acceso-enviar"
+            type="submit"
+            [disabled]="procesando || !valido"
+        >
+            {{
+            procesando
+                ? 'Procesando…'
+                : 'Confirmar compra simulada'
+            }}
+        </button>
+
+        <button
+            class="btn acceso-limpiar"
+            type="button"
+            [disabled]="procesando"
+            (click)="limpiar()"
+        >
+            Limpiar
+        </button>
+
+        <button
+            class="btn acceso-limpiar"
+            type="button"
+            [disabled]="procesando"
+            (click)="cerrar()"
+        >
+            Cancelar
+        </button>
+        </div>
+
+        <p
+        class="col-12 text-danger"
+        role="status"
+        aria-live="polite"
+        >
+        {{ resultado }}
+        </p>
+    </form>
+    </app-modal>

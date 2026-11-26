@@ -1,0 +1,9 @@
+import { Component, inject, Input } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { TiendaService } from '../../core/tienda.service';
+import { Pedido } from '../../models/cuenta';
+@Component({selector:'app-pedido-card',standalone:true,imports:[CommonModule],template:`
+<article class="panel-cuenta tarjeta-pedido mb-3" [class.pedido-confirmado]="destacado"><div class="d-flex flex-wrap gap-2 align-items-center justify-content-between"><h2>Pedido {{pedido.codigo}}</h2><strong class="subtotal-carrito">{{tienda.moneda(pedido.total)}}</strong></div>
+<p class="aviso-cuenta">{{pedido.fecha | date:'dd/MM/yyyy HH:mm'}} · {{pedido.estado}}</p><p *ngIf="administrador">Cliente: {{pedido.cliente.nombre}} · {{pedido.cliente.correo}}</p>
+<details [open]="destacado"><summary>Ver detalle de la compra</summary><div class="table-responsive mt-3" tabindex="0" role="region" [attr.aria-label]="'Detalle del pedido '+pedido.codigo"><table class="table tabla-panel"><caption>Valores registrados al momento de confirmar la compra.</caption><thead><tr><th scope="col">Juego</th><th scope="col">Cantidad</th><th scope="col">Precio unitario</th><th scope="col">Subtotal</th></tr></thead><tbody><tr *ngFor="let l of pedido.lineas"><td>{{l.nombre}}</td><td>{{l.cantidad}}</td><td>{{tienda.moneda(l.precioUnitario)}}</td><td>{{tienda.moneda(l.subtotal)}}</td></tr></tbody></table></div><p class="mt-3 mb-1">{{pedido.entrega==='despacho'?'Despacho a: '+pedido.direccion:'Retiro en tienda'}}</p><p class="mb-0">Medio de pago: {{pedido.metodoPago==='tarjeta-demo'?'Tarjeta (simulada)':'Transferencia (simulada)'}}</p></details></article>`})
+export class PedidoCardComponent {@Input({required:true}) pedido!:Pedido;@Input() administrador=false;@Input() destacado=false;readonly tienda=inject(TiendaService);}

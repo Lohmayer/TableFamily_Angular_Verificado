@@ -1,0 +1,1 @@
+export interface Producto { id:string; nombre:string; categoria:string; descripcion:string; imagen:string; precio:number; descuento:number; stock:number; activo:boolean; }

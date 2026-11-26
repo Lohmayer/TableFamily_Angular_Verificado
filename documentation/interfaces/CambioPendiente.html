@@ -1,0 +1,1220 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>TableFamily</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">TableFamily</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  CambioPendiente</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/pages/administracion/administracion.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+            </div>
+
+    <div class="tab-pane fade " id="api"><section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Properties</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                                <a href="#activo" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">activo</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#id" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">id</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#nombre" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">nombre</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#tipo" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">tipo</span>
+                                </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+
+    <section data-compodoc="block-properties">
+        <h3 id="inputs">Properties</h3>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="activo"></a>
+                                <span class="name "><b>activo</b>
+                                    <a href="#activo">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>activo:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="106" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:106</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="id"></a>
+                                <span class="name "><b>id</b>
+                                    <a href="#id">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>id:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="105" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:105</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="nombre"></a>
+                                <span class="name "><b>nombre</b>
+                                    <a href="#nombre">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>nombre:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="107" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:107</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="tipo"></a>
+                                <span class="name "><b>tipo</b>
+                                    <a href="#tipo">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>tipo:     <code>&quot;producto&quot; | &quot;usuario&quot;</code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>    <code>&quot;producto&quot; | &quot;usuario&quot;</code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="104" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:104</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+    </section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {
+    ChangeDetectorRef,
+    Component,
+    inject
+    } from &#x27;@angular/core&#x27;;
+
+    import { CommonModule } from &#x27;@angular/common&#x27;;
+
+    import {
+    AbstractControl,
+    FormBuilder,
+    FormsModule,
+    ReactiveFormsModule,
+    ValidationErrors,
+    ValidatorFn,
+    Validators
+    } from &#x27;@angular/forms&#x27;;
+
+    import { TiendaService } from &#x27;../../core/tienda.service&#x27;;
+    import { Producto } from &#x27;../../models/producto&#x27;;
+    import { Cuenta } from &#x27;../../models/cuenta&#x27;;
+    import { CATEGORIAS } from &#x27;../../data/categorias&#x27;;
+
+    import { ModalComponent } from &#x27;../../shared/modal/modal.component&#x27;;
+
+    import {
+    PedidoCardComponent
+    } from &#x27;../../shared/pedido-card/pedido-card.component&#x27;;
+
+    import {
+    imagenProductoValida
+    } from &#x27;../../mock/validaciones/productos.js&#x27;;
+
+    import {
+    cumpleEdad
+    } from &#x27;../../mock/validaciones/formularios.js&#x27;;
+
+    /**
+     * Comprueba que un valor numérico sea un entero seguro.
+     *
+     * Los campos vacíos se controlan con Validators.required.
+     */
+    const numeroEntero: ValidatorFn &#x3D; (
+    control: AbstractControl
+    ): ValidationErrors | null &#x3D;&gt; {
+    const valor &#x3D; control.value;
+
+    if (valor &#x3D;&#x3D;&#x3D; null || valor &#x3D;&#x3D;&#x3D; undefined || valor &#x3D;&#x3D;&#x3D; &#x27;&#x27;) {
+        return null;
+    }
+
+    return typeof valor &#x3D;&#x3D;&#x3D; &#x27;number&#x27; &amp;&amp; Number.isSafeInteger(valor)
+        ? null
+        : { entero: true };
+    };
+
+    /**
+     * Adapta la comprobación de imágenes del proyecto
+     * al sistema de validadores reactivos de Angular.
+     */
+    const imagenValida: ValidatorFn &#x3D; (
+    control: AbstractControl
+    ): ValidationErrors | null &#x3D;&gt; {
+    if (!control.value) {
+        return null;
+    }
+
+    return imagenProductoValida(control.value)
+        ? null
+        : { imagenInvalida: true };
+    };
+
+    /**
+     * Comprueba una fecha válida y una edad mínima de 13 años.
+     */
+    const edadValida: ValidatorFn &#x3D; (
+    control: AbstractControl
+    ): ValidationErrors | null &#x3D;&gt; {
+    if (!control.value) {
+        return null;
+    }
+
+    return cumpleEdad(String(control.value))
+        ? null
+        : { edadMinima: true };
+    };
+
+    /**
+     * Comprueba que la categoría exista en el catálogo.
+     */
+    const categoriaValida: ValidatorFn &#x3D; (
+    control: AbstractControl
+    ): ValidationErrors | null &#x3D;&gt; {
+    if (!control.value) {
+        return null;
+    }
+
+    return CATEGORIAS.some(categoria &#x3D;&gt; categoria.id &#x3D;&#x3D;&#x3D; control.value)
+        ? null
+        : { categoriaInvalida: true };
+    };
+
+    interface CambioPendiente {
+    tipo: &#x27;producto&#x27; | &#x27;usuario&#x27;;
+    id: string;
+    activo: boolean;
+    nombre: string;
+    }
+
+    /**
+     * Administra el inventario, los clientes y los informes de ventas.
+     *
+     * Los datos se consultan y modifican mediante TiendaService.
+     */
+    @Component({
+    selector: &#x27;app-administracion&#x27;,
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        ReactiveFormsModule,
+        ModalComponent,
+        PedidoCardComponent
+    ],
+    templateUrl: &#x27;./administracion.component.html&#x27;
+    })
+    export class AdministracionComponent {
+    readonly tienda &#x3D; inject(TiendaService);
+    readonly categorias &#x3D; CATEGORIAS;
+
+    private readonly fb &#x3D; inject(FormBuilder);
+    private readonly detectorCambios &#x3D; inject(ChangeDetectorRef);
+
+    secciones &#x3D; [
+        &#x27;Productos&#x27;,
+        &#x27;Usuarios&#x27;,
+        &#x27;Pedidos&#x27;,
+        &#x27;Informes&#x27;
+    ];
+
+    seccion &#x3D; &#x27;Productos&#x27;;
+    busqueda &#x3D; &#x27;&#x27;;
+    categoria &#x3D; &#x27;&#x27;;
+    estado &#x3D; &#x27;todos&#x27;;
+
+    mensaje &#x3D; &#x27;&#x27;;
+    fallo &#x3D; false;
+
+    editor &#x3D; false;
+    id: string | null &#x3D; null;
+    resultado &#x3D; &#x27;&#x27;;
+
+    fotoPendiente &#x3D; false;
+    fotoEstado &#x3D; &#x27;&#x27;;
+
+    private fotoVersion &#x3D; 0;
+
+    cliente: Cuenta | null &#x3D; null;
+    mensajeCliente &#x3D; &#x27;&#x27;;
+
+    pendiente: CambioPendiente | null &#x3D; null;
+
+    mes &#x3D; this.mesLocal(new Date());
+
+    readonly camposCliente &#x3D; [
+        {
+        id: &#x27;nombre&#x27;,
+        label: &#x27;Nombre completo&#x27;,
+        tipo: &#x27;text&#x27;
+        },
+        {
+        id: &#x27;usuario&#x27;,
+        label: &#x27;Nombre de usuario&#x27;,
+        tipo: &#x27;text&#x27;
+        },
+        {
+        id: &#x27;correo&#x27;,
+        label: &#x27;Correo electrónico&#x27;,
+        tipo: &#x27;email&#x27;
+        },
+        {
+        id: &#x27;nacimiento&#x27;,
+        label: &#x27;Fecha de nacimiento&#x27;,
+        tipo: &#x27;date&#x27;
+        },
+        {
+        id: &#x27;direccion&#x27;,
+        label: &#x27;Dirección (opcional)&#x27;,
+        tipo: &#x27;text&#x27;
+        }
+    ] as const;
+
+    readonly formularioProducto &#x3D; this.fb.nonNullable.group({
+        id: [&#x27;&#x27;],
+        nombre: [
+        &#x27;&#x27;,
+        [
+            Validators.required,
+            Validators.pattern(/\S/),
+            Validators.maxLength(100)
+        ]
+        ],
+        categoria: [
+        &#x27;estrategia&#x27;,
+        [
+            Validators.required,
+            categoriaValida
+        ]
+        ],
+        descripcion: [
+        &#x27;&#x27;,
+        [
+            Validators.required,
+            Validators.pattern(/\S/),
+            Validators.maxLength(1000)
+        ]
+        ],
+        imagen: [
+        &#x27;&#x27;,
+        [
+            Validators.required,
+            imagenValida
+        ]
+        ],
+        precio: [
+        1,
+        [
+            Validators.required,
+            numeroEntero,
+            Validators.min(1),
+            Validators.max(1_000_000_000)
+        ]
+        ],
+        descuento: [
+        0,
+        [
+            Validators.required,
+            numeroEntero,
+            Validators.min(0),
+            Validators.max(100)
+        ]
+        ],
+        stock: [
+        0,
+        [
+            Validators.required,
+            numeroEntero,
+            Validators.min(0),
+            Validators.max(1_000_000)
+        ]
+        ],
+        activo: [true]
+    });
+
+    readonly formularioCliente &#x3D; this.fb.nonNullable.group({
+        nombre: [
+        &#x27;&#x27;,
+        [
+            Validators.required,
+            Validators.pattern(/\S/)
+        ]
+        ],
+        usuario: [
+        &#x27;&#x27;,
+        [
+            Validators.required,
+            Validators.pattern(/\S/)
+        ]
+        ],
+        correo: [
+        &#x27;&#x27;,
+        [
+            Validators.required,
+            Validators.email
+        ]
+        ],
+        nacimiento: [
+        &#x27;&#x27;,
+        [
+            Validators.required,
+            edadValida
+        ]
+        ],
+        direccion: [&#x27;&#x27;]
+    });
+
+    /**
+     * Obtiene los valores actuales del editor como un producto.
+     */
+    get edicion(): Producto {
+        return this.formularioProducto.getRawValue();
+    }
+
+    get imagenes() {
+        const imagenes &#x3D; this.tienda.inventario
+        .filter(producto &#x3D;&gt; !producto.imagen.startsWith(&#x27;data:&#x27;))
+        .map(producto &#x3D;&gt; [
+            producto.imagen,
+            {
+            nombre: producto.nombre,
+            ruta: producto.imagen
+            }
+        ] as const);
+
+        return [...new Map(imagenes).values()];
+    }
+
+    get productos() {
+        const busqueda &#x3D; this.busqueda.trim().toLocaleLowerCase();
+
+        return this.tienda.inventario.filter(producto &#x3D;&gt; {
+        const coincideNombre &#x3D; producto.nombre
+            .toLocaleLowerCase()
+            .includes(busqueda);
+
+        const coincideCategoria &#x3D;
+            !this.categoria ||
+            producto.categoria &#x3D;&#x3D;&#x3D; this.categoria;
+
+        const coincideEstado &#x3D;
+            this.estado &#x3D;&#x3D;&#x3D; &#x27;todos&#x27; ||
+            (
+            this.estado &#x3D;&#x3D;&#x3D; &#x27;publicados&#x27;
+                ? producto.activo
+                : !producto.activo
+            );
+
+        return coincideNombre &amp;&amp; coincideCategoria &amp;&amp; coincideEstado;
+        });
+    }
+
+    get activos(): number {
+        return this.tienda.inventario.filter(
+        producto &#x3D;&gt; producto.activo
+        ).length;
+    }
+
+    mesLocal(fecha: Date): string {
+        const anio &#x3D; fecha.getFullYear();
+        const mes &#x3D; String(fecha.getMonth() + 1).padStart(2, &#x27;0&#x27;);
+
+        return &#x60;${anio}-${mes}&#x60;;
+    }
+
+    get pedidosMes() {
+        return this.tienda.pedidos.filter(pedido &#x3D;&gt; {
+        return (
+            !this.mes ||
+            this.mesLocal(new Date(pedido.fecha)) &#x3D;&#x3D;&#x3D; this.mes
+        );
+        });
+    }
+
+    get ventas(): number {
+        return this.pedidosMes.reduce(
+        (total, pedido) &#x3D;&gt; total + pedido.total,
+        0
+        );
+    }
+
+    get unidades(): number {
+        return this.pedidosMes.reduce(
+        (total, pedido) &#x3D;&gt; {
+            return total + pedido.lineas.reduce(
+            (cantidad, linea) &#x3D;&gt; cantidad + linea.cantidad,
+            0
+            );
+        },
+        0
+        );
+    }
+
+    /**
+     * Agrupa las ventas por producto y las ordena por unidades.
+     */
+    get masVendidos() {
+        const productos &#x3D; new Map&lt;
+        string,
+        {
+            nombre: string;
+            cantidad: number;
+            total: number;
+        }
+        &gt;();
+
+        for (const pedido of this.pedidosMes) {
+        for (const linea of pedido.lineas) {
+            const acumulado &#x3D; productos.get(linea.productoId) ?? {
+            nombre: linea.nombre,
+            cantidad: 0,
+            total: 0
+            };
+
+            acumulado.cantidad +&#x3D; linea.cantidad;
+            acumulado.total +&#x3D; linea.subtotal;
+
+            productos.set(linea.productoId, acumulado);
+        }
+        }
+
+        return [...productos.values()].sort(
+        (primero, segundo) &#x3D;&gt; segundo.cantidad - primero.cantidad
+        );
+    }
+
+    nuevo(): Producto {
+        return {
+        id: &#x27;&#x27;,
+        nombre: &#x27;&#x27;,
+        categoria: &#x27;estrategia&#x27;,
+        descripcion: &#x27;&#x27;,
+        imagen: &#x27;&#x27;,
+        precio: 1,
+        descuento: 0,
+        stock: 0,
+        activo: true
+        };
+    }
+
+    /**
+     * Abre el editor con un producto existente o uno nuevo.
+     *
+     * @param producto Producto que se desea editar, si corresponde.
+     */
+    abrir(producto?: Producto): void {
+        this.fotoVersion++;
+
+        this.id &#x3D; producto?.id ?? null;
+
+        this.formularioProducto.reset(
+        producto ? { ...producto } : this.nuevo()
+        );
+
+        this.resultado &#x3D; &#x27;&#x27;;
+        this.fotoEstado &#x3D; &#x27;&#x27;;
+        this.fotoPendiente &#x3D; false;
+        this.editor &#x3D; true;
+    }
+
+    cerrarEditor(): void {
+        this.fotoVersion++;
+
+        this.editor &#x3D; false;
+        this.fotoPendiente &#x3D; false;
+    }
+
+    limpiarProducto(): void {
+        const activo &#x3D; this.formularioProducto.controls.activo.value;
+
+        // Invalida cualquier preparación de imagen anterior.
+        this.fotoVersion++;
+
+        this.formularioProducto.reset({
+        ...this.nuevo(),
+        id: this.id ?? &#x27;&#x27;,
+        activo
+        });
+
+        this.resultado &#x3D; &#x27;&#x27;;
+        this.fotoEstado &#x3D; &#x27;&#x27;;
+        this.fotoPendiente &#x3D; false;
+    }
+
+    borrarResultadoProducto(): void {
+        this.resultado &#x3D; &#x27;&#x27;;
+    }
+
+    errorProducto(campo: string): string {
+        const control &#x3D; this.formularioProducto.get(campo);
+
+        if (!control || (!control.touched &amp;&amp; !control.dirty)) {
+        return &#x27;&#x27;;
+        }
+
+        if (
+        control.hasError(&#x27;required&#x27;) ||
+        control.hasError(&#x27;pattern&#x27;)
+        ) {
+        return &#x27;Completa este campo con un valor válido.&#x27;;
+        }
+
+        if (control.hasError(&#x27;maxlength&#x27;)) {
+        const limite &#x3D; control.getError(&#x27;maxlength&#x27;).requiredLength;
+
+        return &#x60;No puede superar los ${limite} caracteres.&#x60;;
+        }
+
+        if (control.hasError(&#x27;categoriaInvalida&#x27;)) {
+        return &#x27;Selecciona una categoría válida.&#x27;;
+        }
+
+        if (control.hasError(&#x27;imagenInvalida&#x27;)) {
+        return &#x27;Selecciona una imagen del proyecto o sube una foto válida.&#x27;;
+        }
+
+        if (
+        control.hasError(&#x27;entero&#x27;) ||
+        control.hasError(&#x27;min&#x27;) ||
+        control.hasError(&#x27;max&#x27;)
+        ) {
+        switch (campo) {
+            case &#x27;precio&#x27;:
+            return &#x27;Ingresa un precio entero entre $1 y $1.000.000.000.&#x27;;
+
+            case &#x27;descuento&#x27;:
+            return &#x27;Ingresa un descuento entero entre 0 y 100 %.&#x27;;
+
+            case &#x27;stock&#x27;:
+            return &#x27;Ingresa un stock entero entre 0 y 1.000.000.&#x27;;
+        }
+        }
+
+        return &#x27;&#x27;;
+    }
+
+    /**
+     * Guarda un juego cuando todos sus controles son válidos.
+     */
+    guardar(): void {
+        if (this.fotoPendiente) {
+        return;
+        }
+
+        this.resultado &#x3D; &#x27;&#x27;;
+        this.formularioProducto.markAllAsTouched();
+
+        if (this.formularioProducto.invalid) {
+        this.resultado &#x3D; &#x27;Revisa los campos indicados.&#x27;;
+        return;
+        }
+
+        try {
+        const producto &#x3D; this.edicion;
+
+        this.tienda.guardarProducto(producto, this.id);
+
+        this.mensaje &#x3D; &#x60;“${producto.nombre}” se guardó correctamente.&#x60;;
+        this.fallo &#x3D; false;
+
+        this.cerrarEditor();
+        } catch (error) {
+        this.resultado &#x3D;
+            error instanceof Error
+            ? error.message
+            : &#x27;No se pudo guardar el juego.&#x27;;
+        }
+    }
+
+    /**
+     * Prepara una imagen seleccionada desde el computador.
+     *
+     * Una respuesta antigua se descarta si el editor fue cerrado,
+     * limpiado o se seleccionó otra imagen.
+     *
+     * @param evento Cambio del campo de archivo.
+     */
+    async subir(evento: Event): Promise&lt;void&gt; {
+        const entrada &#x3D; evento.target as HTMLInputElement;
+        const archivo &#x3D; entrada.files?.[0];
+
+        // Permite volver a seleccionar el mismo archivo.
+        entrada.value &#x3D; &#x27;&#x27;;
+
+        if (!archivo) {
+        return;
+        }
+
+        const version &#x3D; ++this.fotoVersion;
+
+        this.fotoPendiente &#x3D; true;
+        this.fotoEstado &#x3D; &#x27;Preparando foto…&#x27;;
+        this.resultado &#x3D; &#x27;&#x27;;
+
+        try {
+        const foto &#x3D; await this.tienda.foto(archivo);
+
+        if (version !&#x3D;&#x3D; this.fotoVersion) {
+            return;
+        }
+
+        const control &#x3D; this.formularioProducto.controls.imagen;
+
+        control.setValue(foto);
+        control.markAsDirty();
+        control.markAsTouched();
+
+        this.fotoEstado &#x3D;
+            &#x27;Foto lista. Presiona Guardar juego para conservarla.&#x27;;
+        } catch (error) {
+        if (version &#x3D;&#x3D;&#x3D; this.fotoVersion) {
+            this.fotoEstado &#x3D;
+            error instanceof Error
+                ? error.message
+                : &#x27;No se pudo preparar la foto.&#x27;;
+        }
+        } finally {
+        if (version &#x3D;&#x3D;&#x3D; this.fotoVersion) {
+            this.fotoPendiente &#x3D; false;
+        }
+
+        this.detectorCambios.markForCheck();
+        }
+    }
+
+    editarCliente(usuario: Cuenta): void {
+        this.cliente &#x3D; usuario;
+
+        this.formularioCliente.reset({
+        nombre: usuario.nombre,
+        usuario: usuario.usuario,
+        correo: usuario.correo,
+        nacimiento: usuario.nacimiento,
+        direccion: usuario.direccion
+        });
+
+        this.mensajeCliente &#x3D; &#x27;&#x27;;
+    }
+
+    limpiarCliente(): void {
+        this.formularioCliente.reset();
+        this.mensajeCliente &#x3D; &#x27;&#x27;;
+    }
+
+    borrarMensajeCliente(): void {
+        this.mensajeCliente &#x3D; &#x27;&#x27;;
+    }
+
+    errorCliente(campo: string): string {
+        const control &#x3D; this.formularioCliente.get(campo);
+
+        if (!control || (!control.touched &amp;&amp; !control.dirty)) {
+        return &#x27;&#x27;;
+        }
+
+        if (
+        control.hasError(&#x27;required&#x27;) ||
+        control.hasError(&#x27;pattern&#x27;)
+        ) {
+        return &#x27;Este campo es obligatorio y no puede contener solo espacios.&#x27;;
+        }
+
+        if (control.hasError(&#x27;email&#x27;)) {
+        return &#x27;Ingresa un correo electrónico válido.&#x27;;
+        }
+
+        if (control.hasError(&#x27;edadMinima&#x27;)) {
+        return &#x27;Ingresa una fecha válida y una edad mínima de 13 años.&#x27;;
+        }
+
+        return &#x27;&#x27;;
+    }
+
+    /**
+     * Actualiza los datos válidos del cliente seleccionado.
+     */
+    guardarCliente(): void {
+        if (!this.cliente) {
+        return;
+        }
+
+        this.mensajeCliente &#x3D; &#x27;&#x27;;
+        this.formularioCliente.markAllAsTouched();
+
+        if (this.formularioCliente.invalid) {
+        this.mensajeCliente &#x3D; &#x27;Revisa los campos indicados.&#x27;;
+        return;
+        }
+
+        try {
+        this.tienda.guardarCliente(
+            this.cliente.id,
+            this.formularioCliente.getRawValue()
+        );
+
+        this.mensaje &#x3D; &#x27;Datos del cliente actualizados.&#x27;;
+        this.fallo &#x3D; false;
+        this.cliente &#x3D; null;
+        } catch (error) {
+        this.mensajeCliente &#x3D;
+            error instanceof Error
+            ? error.message
+            : &#x27;No se pudieron actualizar los datos del cliente.&#x27;;
+        }
+    }
+
+    confirmarEstado(): void {
+        if (!this.pendiente) {
+        return;
+        }
+
+        try {
+        const cambio &#x3D; this.pendiente;
+
+        if (cambio.tipo &#x3D;&#x3D;&#x3D; &#x27;producto&#x27;) {
+            this.tienda.publicar(cambio.id, cambio.activo);
+        } else {
+            this.tienda.activarCliente(cambio.id, cambio.activo);
+        }
+
+        this.mensaje &#x3D; &#x27;Estado actualizado correctamente.&#x27;;
+        this.fallo &#x3D; false;
+        } catch (error) {
+        this.mensaje &#x3D;
+            error instanceof Error
+            ? error.message
+            : &#x27;No se pudo actualizar el estado.&#x27;;
+
+        this.fallo &#x3D; true;
+        } finally {
+        this.pendiente &#x3D; null;
+        }
+    }
+
+    /**
+     * Descarga los pedidos del período seleccionado como archivo CSV.
+     */
+    exportar(): void {
+        const filas &#x3D; [
+        [&#x27;Pedido&#x27;, &#x27;Fecha&#x27;, &#x27;Cliente&#x27;, &#x27;Total&#x27;],
+        ...this.pedidosMes.map(pedido &#x3D;&gt; [
+            pedido.codigo,
+            new Date(pedido.fecha).toLocaleString(&#x27;es-CL&#x27;),
+            pedido.cliente.nombre,
+            pedido.total
+        ])
+        ];
+
+        const texto &#x3D; &#x27;\uFEFF&#x27; + filas
+        .map(fila &#x3D;&gt; {
+            return fila
+            .map(celda &#x3D;&gt; {
+                return &#x27;&quot;&#x27; + String(celda).replaceAll(&#x27;&quot;&#x27;, &#x27;&quot;&quot;&#x27;) + &#x27;&quot;&#x27;;
+            })
+            .join(&#x27;;&#x27;);
+        })
+        .join(&#x27;\r\n&#x27;);
+
+        const archivo &#x3D; new Blob(
+        [texto],
+        {
+            type: &#x27;text/csv;charset&#x3D;utf-8&#x27;
+        }
+        );
+
+        const url &#x3D; URL.createObjectURL(archivo);
+
+        const enlace &#x3D; document.createElement(&#x27;a&#x27;);
+
+        enlace.href &#x3D; url;
+        enlace.download &#x3D;
+        &#x60;ventas-tablefamily-${this.mes || &#x27;todos&#x27;}.csv&#x60;;
+
+        enlace.click();
+
+        setTimeout(() &#x3D;&gt; {
+        URL.revokeObjectURL(url);
+        }, 1000);
+    }
+    }</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'CambioPendiente.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

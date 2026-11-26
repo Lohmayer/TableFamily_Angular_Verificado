@@ -1,0 +1,11 @@
+<article class="producto h-100">
+ <a class="producto-foto" [routerLink]="['/producto', producto.id]" [attr.aria-label]="'Ver '+producto.nombre">
+ <span *ngIf="producto.descuento > 0; else sinOferta" class="distintivo descuento">{{producto.descuento}} % de descuento</span>
+ <ng-template #sinOferta><span class="distintivo sin-descuento">Sin descuento</span></ng-template>
+ <img [src]="producto.imagen" [alt]="producto.nombre" width="600" height="450" loading="lazy"></a>
+ <div class="producto-contenido"><p class="producto-categoria">{{producto.categoria}}</p>
+ <h3><a [routerLink]="['/producto',producto.id]">{{producto.nombre}}</a></h3><p class="producto-descripcion">{{producto.descripcion}}</p>
+ <p class="stock-producto" [class.stock-agotado]="producto.stock===0">{{producto.stock===0?'Agotado':producto.stock+' unidades disponibles'}}</p><div class="producto-precios"><p *ngIf="producto.descuento > 0" class="precio-anterior">Precio normal: <del>{{catalogo.moneda(producto.precio)}}</del></p>
+ <p class="precio-venta"><span>Precio de venta</span><strong>{{catalogo.moneda(catalogo.precioFinal(producto))}}</strong></p>
+ <p *ngIf="producto.descuento > 0" class="ahorro">Ahorras {{catalogo.moneda(producto.precio-catalogo.precioFinal(producto))}}</p></div>
+ <a *ngIf="tienda.usuario?.rol==='administrador';else comprar" class="btn acceso-limpiar w-100 mt-3" routerLink="/administracion">Gestionar inventario</a><ng-template #comprar><button class="btn acceso-enviar w-100 mt-3" type="button" [disabled]="producto.stock===0" (click)="agregar()" [attr.aria-label]="'Agregar '+producto.nombre+' al carrito'">{{producto.stock===0?'Agotado':'Agregar al carrito'}}</button></ng-template><p class="mensaje-carrito mt-2" [class.text-danger]="error" role="status">{{mensaje}}</p></div></article>

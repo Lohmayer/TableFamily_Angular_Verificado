@@ -1,0 +1,1086 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>TableFamily</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">TableFamily</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content miscellaneous-variables">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Miscellaneous</li>
+  <li class="breadcrumb-item">Variables</li>
+</ol>
+
+<section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <ul class="index-list">
+                        <li>
+                            <a href="#CATEGORIAS" title="src/app/data/categorias.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>CATEGORIAS</b>&nbsp;&nbsp;&nbsp;(src/.../categorias.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#categoriaValida" title="src/app/pages/administracion/administracion.component.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>categoriaValida</b>&nbsp;&nbsp;&nbsp;(src/.../administracion.component.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#clavesCoincidentes" title="src/app/pages/acceso/acceso.component.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>clavesCoincidentes</b>&nbsp;&nbsp;&nbsp;(src/.../acceso.component.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#direccionSegunEntrega" title="src/app/pages/carrito/carrito.component.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>direccionSegunEntrega</b>&nbsp;&nbsp;&nbsp;(src/.../carrito.component.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#edadMinima" title="src/app/pages/acceso/acceso.component.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>edadMinima</b>&nbsp;&nbsp;&nbsp;(src/.../acceso.component.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#edadMinima" title="src/app/pages/perfil/perfil.component.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>edadMinima</b>&nbsp;&nbsp;&nbsp;(src/.../perfil.component.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#edadValida" title="src/app/pages/administracion/administracion.component.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>edadValida</b>&nbsp;&nbsp;&nbsp;(src/.../administracion.component.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#Handlebars" title="documentation/template-playground/hbs-render.service.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>Handlebars</b>&nbsp;&nbsp;&nbsp;(documentation/.../hbs-render.service.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#imagenValida" title="src/app/pages/administracion/administracion.component.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>imagenValida</b>&nbsp;&nbsp;&nbsp;(src/.../administracion.component.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#JSZip" title="documentation/template-playground/zip-export.service.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>JSZip</b>&nbsp;&nbsp;&nbsp;(documentation/.../zip-export.service.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#monaco" title="documentation/template-playground/template-editor.service.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>monaco</b>&nbsp;&nbsp;&nbsp;(documentation/.../template-editor.service.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#numeroEntero" title="src/app/pages/administracion/administracion.component.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>numeroEntero</b>&nbsp;&nbsp;&nbsp;(src/.../administracion.component.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#PRODUCTOS" title="src/app/data/productos.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>PRODUCTOS</b>&nbsp;&nbsp;&nbsp;(src/.../productos.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#routes" title="src/app/app.routes.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>routes</b>&nbsp;&nbsp;&nbsp;(src/.../app.routes.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#siguienteModalId" title="src/app/shared/modal/modal.component.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>siguienteModalId</b>&nbsp;&nbsp;&nbsp;(src/.../modal.component.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#textoObligatorio" title="src/app/pages/acceso/acceso.component.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>textoObligatorio</b>&nbsp;&nbsp;&nbsp;(src/.../acceso.component.ts)</span></a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <h3>src/app/data/categorias.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="CATEGORIAS"></a>
+                    <span class="name">
+                        <span ><b>CATEGORIAS</b></span>
+                        <a href="#CATEGORIAS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+  {
+    &quot;id&quot;: &quot;estrategia&quot;,
+    &quot;nombre&quot;: &quot;Estrategia&quot;,
+    &quot;titulo&quot;: &quot;Juegos de estrategia&quot;,
+    &quot;etiqueta&quot;: &quot;Planea tu próxima victoria&quot;,
+    &quot;descripcion&quot;: &quot;Cada decisión cuenta. Descubre juegos para\n                    planificar, competir y poner a prueba tus habilidades.&quot;
+  },
+  {
+    &quot;id&quot;: &quot;familiares&quot;,
+    &quot;nombre&quot;: &quot;Familiares&quot;,
+    &quot;titulo&quot;: &quot;Juegos familiares&quot;,
+    &quot;etiqueta&quot;: &quot;Diversión para compartir&quot;,
+    &quot;descripcion&quot;: &quot;Reúnanse alrededor de la mesa y disfruten\n                    partidas llenas de risas, sorpresas y buenos momentos.&quot;
+  },
+  {
+    &quot;id&quot;: &quot;cartas&quot;,
+    &quot;nombre&quot;: &quot;Cartas&quot;,
+    &quot;titulo&quot;: &quot;Juegos de cartas&quot;,
+    &quot;etiqueta&quot;: &quot;Una buena partida está en tus manos&quot;,
+    &quot;descripcion&quot;: &quot;Combina estrategia, rapidez y un poco de suerte.\n                    Descubre juegos para llevar la diversión a cualquier mesa.&quot;
+  },
+  {
+    &quot;id&quot;: &quot;cooperativos&quot;,
+    &quot;nombre&quot;: &quot;Cooperativos&quot;,
+    &quot;titulo&quot;: &quot;Juegos cooperativos&quot;,
+    &quot;etiqueta&quot;: &quot;Juntos llegamos más lejos&quot;,
+    &quot;descripcion&quot;: &quot;Compartan ideas, unan sus habilidades y superen\n                    desafíos en equipo. Aquí la victoria se celebra juntos.&quot;
+  }
+]</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/pages/administracion/administracion.component.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="categoriaValida"></a>
+                    <span class="name">
+                        <span ><b>categoriaValida</b></span>
+                        <a href="#categoriaValida"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.dev/api/forms/ValidatorFn" target="_blank" >ValidatorFn</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>(
+    control: AbstractControl
+    ): ValidationErrors | null &#x3D;&gt; {
+    if (!control.value) {
+        return null;
+    }
+
+    return CATEGORIAS.some(categoria &#x3D;&gt; categoria.id &#x3D;&#x3D;&#x3D; control.value)
+        ? null
+        : { categoriaInvalida: true };
+    }</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Comprueba que la categoría exista en el catálogo.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="edadValida"></a>
+                    <span class="name">
+                        <span ><b>edadValida</b></span>
+                        <a href="#edadValida"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.dev/api/forms/ValidatorFn" target="_blank" >ValidatorFn</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>(
+    control: AbstractControl
+    ): ValidationErrors | null &#x3D;&gt; {
+    if (!control.value) {
+        return null;
+    }
+
+    return cumpleEdad(String(control.value))
+        ? null
+        : { edadMinima: true };
+    }</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Comprueba una fecha válida y una edad mínima de 13 años.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="imagenValida"></a>
+                    <span class="name">
+                        <span ><b>imagenValida</b></span>
+                        <a href="#imagenValida"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.dev/api/forms/ValidatorFn" target="_blank" >ValidatorFn</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>(
+    control: AbstractControl
+    ): ValidationErrors | null &#x3D;&gt; {
+    if (!control.value) {
+        return null;
+    }
+
+    return imagenProductoValida(control.value)
+        ? null
+        : { imagenInvalida: true };
+    }</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Adapta la comprobación de imágenes del proyecto
+al sistema de validadores reactivos de Angular.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="numeroEntero"></a>
+                    <span class="name">
+                        <span ><b>numeroEntero</b></span>
+                        <a href="#numeroEntero"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.dev/api/forms/ValidatorFn" target="_blank" >ValidatorFn</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>(
+    control: AbstractControl
+    ): ValidationErrors | null &#x3D;&gt; {
+    const valor &#x3D; control.value;
+
+    if (valor &#x3D;&#x3D;&#x3D; null || valor &#x3D;&#x3D;&#x3D; undefined || valor &#x3D;&#x3D;&#x3D; &#x27;&#x27;) {
+        return null;
+    }
+
+    return typeof valor &#x3D;&#x3D;&#x3D; &#x27;number&#x27; &amp;&amp; Number.isSafeInteger(valor)
+        ? null
+        : { entero: true };
+    }</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Comprueba que un valor numérico sea un entero seguro.</p>
+<p>Los campos vacíos se controlan con Validators.required.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/pages/acceso/acceso.component.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="clavesCoincidentes"></a>
+                    <span class="name">
+                        <span ><b>clavesCoincidentes</b></span>
+                        <a href="#clavesCoincidentes"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.dev/api/forms/ValidatorFn" target="_blank" >ValidatorFn</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>(
+    formulario: AbstractControl
+    ): ValidationErrors | null &#x3D;&gt; {
+    const clave &#x3D; formulario.get(&#x27;clave&#x27;)?.value;
+    const confirmacion &#x3D; formulario.get(&#x27;confirmacion&#x27;)?.value;
+
+    if (!clave || !confirmacion) {
+        return null;
+    }
+
+    return clave &#x3D;&#x3D;&#x3D; confirmacion
+        ? null
+        : { clavesNoCoinciden: true };
+    }</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="edadMinima"></a>
+                    <span class="name">
+                        <span ><b>edadMinima</b></span>
+                        <a href="#edadMinima"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.dev/api/forms/ValidatorFn" target="_blank" >ValidatorFn</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>(
+    control: AbstractControl
+    ): ValidationErrors | null &#x3D;&gt; {
+    const valor &#x3D; String(control.value ?? &#x27;&#x27;);
+
+    if (!valor) {
+        return null;
+    }
+
+    const partes &#x3D; /^(\d{4})-(\d{2})-(\d{2})$/.exec(valor);
+
+    if (!partes) {
+        return { fechaInvalida: true };
+    }
+
+    const anio &#x3D; Number(partes[1]);
+    const mes &#x3D; Number(partes[2]);
+    const dia &#x3D; Number(partes[3]);
+
+    const nacimiento &#x3D; new Date(anio, mes - 1, dia);
+
+    if (
+        nacimiento.getFullYear() !&#x3D;&#x3D; anio ||
+        nacimiento.getMonth() !&#x3D;&#x3D; mes - 1 ||
+        nacimiento.getDate() !&#x3D;&#x3D; dia
+    ) {
+        return { fechaInvalida: true };
+    }
+
+    const hoy &#x3D; new Date();
+
+    let edad &#x3D; hoy.getFullYear() - anio;
+
+    const aunNoCumple &#x3D;
+        hoy.getMonth() &lt; mes - 1 ||
+        (
+        hoy.getMonth() &#x3D;&#x3D;&#x3D; mes - 1 &amp;&amp;
+        hoy.getDate() &lt; dia
+        );
+
+    if (aunNoCumple) {
+        edad--;
+    }
+
+    return edad &gt;&#x3D; 13 ? null : { edadMinima: true };
+    }</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="textoObligatorio"></a>
+                    <span class="name">
+                        <span ><b>textoObligatorio</b></span>
+                        <a href="#textoObligatorio"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.dev/api/forms/ValidatorFn" target="_blank" >ValidatorFn</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>(
+    control: AbstractControl
+    ): ValidationErrors | null &#x3D;&gt; {
+    const valor &#x3D; String(control.value ?? &#x27;&#x27;);
+
+    return valor.trim() ? null : { required: true };
+    }</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/pages/carrito/carrito.component.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="direccionSegunEntrega"></a>
+                    <span class="name">
+                        <span ><b>direccionSegunEntrega</b></span>
+                        <a href="#direccionSegunEntrega"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.dev/api/forms/ValidatorFn" target="_blank" >ValidatorFn</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>(
+    formulario: AbstractControl
+    ): ValidationErrors | null &#x3D;&gt; {
+    const entrega &#x3D; formulario.get(&#x27;entrega&#x27;)?.value;
+    const direccion &#x3D; String(
+        formulario.get(&#x27;direccion&#x27;)?.value ?? &#x27;&#x27;
+    ).trim();
+
+    if (entrega &#x3D;&#x3D;&#x3D; &#x27;despacho&#x27; &amp;&amp; !direccion) {
+        return { direccionObligatoria: true };
+    }
+
+    return null;
+    }</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Exige una dirección cuando se selecciona despacho.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/pages/perfil/perfil.component.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="edadMinima"></a>
+                    <span class="name">
+                        <span ><b>edadMinima</b></span>
+                        <a href="#edadMinima"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.dev/api/forms/ValidatorFn" target="_blank" >ValidatorFn</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>(
+    control: AbstractControl
+    ): ValidationErrors | null &#x3D;&gt; {
+    const valor &#x3D; String(control.value ?? &#x27;&#x27;);
+
+    // El campo vacío se controla con Validators.required.
+    if (!valor) {
+        return null;
+    }
+
+    const partes &#x3D; /^(\d{4})-(\d{2})-(\d{2})$/.exec(valor);
+
+    if (!partes) {
+        return { fechaInvalida: true };
+    }
+
+    const anio &#x3D; Number(partes[1]);
+    const mes &#x3D; Number(partes[2]);
+    const dia &#x3D; Number(partes[3]);
+
+    const nacimiento &#x3D; new Date(anio, mes - 1, dia);
+
+    if (
+        nacimiento.getFullYear() !&#x3D;&#x3D; anio ||
+        nacimiento.getMonth() !&#x3D;&#x3D; mes - 1 ||
+        nacimiento.getDate() !&#x3D;&#x3D; dia
+    ) {
+        return { fechaInvalida: true };
+    }
+
+    const hoy &#x3D; new Date();
+
+    let edad &#x3D; hoy.getFullYear() - anio;
+
+    const aunNoCumple &#x3D;
+        hoy.getMonth() &lt; mes - 1 ||
+        (
+        hoy.getMonth() &#x3D;&#x3D;&#x3D; mes - 1 &amp;&amp;
+        hoy.getDate() &lt; dia
+        );
+
+    if (aunNoCumple) {
+        edad--;
+    }
+
+    return edad &gt;&#x3D; 13 ? null : { edadMinima: true };
+    }</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>documentation/template-playground/hbs-render.service.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="Handlebars"></a>
+                    <span class="name">
+                        <span ><b>Handlebars</b></span>
+                        <a href="#Handlebars"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>documentation/template-playground/zip-export.service.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="JSZip"></a>
+                    <span class="name">
+                        <span ><b>JSZip</b></span>
+                        <a href="#JSZip"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>documentation/template-playground/template-editor.service.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="monaco"></a>
+                    <span class="name">
+                        <span ><b>monaco</b></span>
+                        <a href="#monaco"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/data/productos.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="PRODUCTOS"></a>
+                    <span class="name">
+                        <span ><b>PRODUCTOS</b></span>
+                        <a href="#PRODUCTOS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/Producto.html" target="_self" >Producto[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+  {
+    &quot;id&quot;: &quot;uno&quot;,
+    &quot;nombre&quot;: &quot;UNO&quot;,
+    &quot;categoria&quot;: &quot;cartas&quot;,
+    &quot;descripcion&quot;: &quot;Combina colores o números para descartar tus cartas. Usa las cartas especiales y recuerda decir UNO cuando te quede una.&quot;,
+    &quot;imagen&quot;: &quot;img/juego-uno.png&quot;,
+    &quot;precio&quot;: 10000,
+    &quot;descuento&quot;: 20,
+    &quot;stock&quot;: 10,
+    &quot;activo&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;baraja&quot;,
+    &quot;nombre&quot;: &quot;Baraja española&quot;,
+    &quot;categoria&quot;: &quot;cartas&quot;,
+    &quot;descripcion&quot;: &quot;Comparte juegos tradicionales como la brisca o la escoba. Una baraja para disfrutar distintas partidas con familiares y amigos.&quot;,
+    &quot;imagen&quot;: &quot;img/juego-baraja.png&quot;,
+    &quot;precio&quot;: 5990,
+    &quot;descuento&quot;: 0,
+    &quot;stock&quot;: 10,
+    &quot;activo&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;sushi&quot;,
+    &quot;nombre&quot;: &quot;Sushi Go!&quot;,
+    &quot;categoria&quot;: &quot;cartas&quot;,
+    &quot;descripcion&quot;: &quot;Elige una carta y pasa las demás. Reúne combinaciones de platos de sushi para sumar puntos durante la partida.&quot;,
+    &quot;imagen&quot;: &quot;img/juego-sushi-go.png&quot;,
+    &quot;precio&quot;: 20000,
+    &quot;descuento&quot;: 25,
+    &quot;stock&quot;: 10,
+    &quot;activo&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;pandemic&quot;,
+    &quot;nombre&quot;: &quot;Pandemic&quot;,
+    &quot;categoria&quot;: &quot;cooperativos&quot;,
+    &quot;descripcion&quot;: &quot;Formen un equipo para combatir enfermedades alrededor del mundo. Coordinen sus acciones y encuentren las curas antes de que sea tarde.&quot;,
+    &quot;imagen&quot;: &quot;img/juego-pandemic.png&quot;,
+    &quot;precio&quot;: 40000,
+    &quot;descuento&quot;: 20,
+    &quot;stock&quot;: 10,
+    &quot;activo&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;isla&quot;,
+    &quot;nombre&quot;: &quot;La Isla Prohibida&quot;,
+    &quot;categoria&quot;: &quot;cooperativos&quot;,
+    &quot;descripcion&quot;: &quot;Exploren una isla que comienza a hundirse. Recuperen sus tesoros y ayúdense para escapar juntos antes de que desaparezca.&quot;,
+    &quot;imagen&quot;: &quot;img/juego-isla-prohibida.png&quot;,
+    &quot;precio&quot;: 24990,
+    &quot;descuento&quot;: 0,
+    &quot;stock&quot;: 10,
+    &quot;activo&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;hanabi&quot;,
+    &quot;nombre&quot;: &quot;Hanabi&quot;,
+    &quot;categoria&quot;: &quot;cooperativos&quot;,
+    &quot;descripcion&quot;: &quot;Preparen un espectáculo de fuegos artificiales dando pistas a sus compañeros. Cada jugador ve las cartas de los demás, pero no las propias.&quot;,
+    &quot;imagen&quot;: &quot;img/juego-hanabi.png&quot;,
+    &quot;precio&quot;: 20000,
+    &quot;descuento&quot;: 25,
+    &quot;stock&quot;: 10,
+    &quot;activo&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;catan&quot;,
+    &quot;nombre&quot;: &quot;Catan&quot;,
+    &quot;categoria&quot;: &quot;estrategia&quot;,
+    &quot;descripcion&quot;: &quot;Construye poblados, consigue recursos e intercambia con otros jugadores para expandir tu territorio.&quot;,
+    &quot;imagen&quot;: &quot;img/juego-catan.png&quot;,
+    &quot;precio&quot;: 40000,
+    &quot;descuento&quot;: 20,
+    &quot;stock&quot;: 10,
+    &quot;activo&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;ajedrez&quot;,
+    &quot;nombre&quot;: &quot;Ajedrez&quot;,
+    &quot;categoria&quot;: &quot;estrategia&quot;,
+    &quot;descripcion&quot;: &quot;Anticipa los movimientos de tu rival, protege a tu rey y prepara la jugada que te permita alcanzar el jaque mate.&quot;,
+    &quot;imagen&quot;: &quot;img/juego-ajedrez.png&quot;,
+    &quot;precio&quot;: 24990,
+    &quot;descuento&quot;: 0,
+    &quot;stock&quot;: 10,
+    &quot;activo&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;risk&quot;,
+    &quot;nombre&quot;: &quot;Risk&quot;,
+    &quot;categoria&quot;: &quot;estrategia&quot;,
+    &quot;descripcion&quot;: &quot;Organiza tus tropas, defiende tus territorios y planifica tus avances para conquistar el mapa.&quot;,
+    &quot;imagen&quot;: &quot;img/juego-risk.png&quot;,
+    &quot;precio&quot;: 50000,
+    &quot;descuento&quot;: 25,
+    &quot;stock&quot;: 10,
+    &quot;activo&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;monopoly&quot;,
+    &quot;nombre&quot;: &quot;Monopoly&quot;,
+    &quot;categoria&quot;: &quot;familiares&quot;,
+    &quot;descripcion&quot;: &quot;Compra propiedades, negocia con los demás jugadores y administra tu dinero mientras recorres el tablero.&quot;,
+    &quot;imagen&quot;: &quot;img/juego-monopoly.png&quot;,
+    &quot;precio&quot;: 30000,
+    &quot;descuento&quot;: 20,
+    &quot;stock&quot;: 10,
+    &quot;activo&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;jenga&quot;,
+    &quot;nombre&quot;: &quot;Jenga&quot;,
+    &quot;categoria&quot;: &quot;familiares&quot;,
+    &quot;descripcion&quot;: &quot;Retira un bloque y colócalo en la parte superior de la torre. Pon a prueba tu pulso y evita que se derrumbe.&quot;,
+    &quot;imagen&quot;: &quot;img/juego-jenga.png&quot;,
+    &quot;precio&quot;: 18990,
+    &quot;descuento&quot;: 0,
+    &quot;stock&quot;: 10,
+    &quot;activo&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;dobble&quot;,
+    &quot;nombre&quot;: &quot;Dobble&quot;,
+    &quot;categoria&quot;: &quot;familiares&quot;,
+    &quot;descripcion&quot;: &quot;Observa las cartas y encuentra el símbolo que tienen en común antes que los demás. Un desafío de atención y rapidez.&quot;,
+    &quot;imagen&quot;: &quot;img/juego-dobble.png&quot;,
+    &quot;precio&quot;: 20000,
+    &quot;descuento&quot;: 25,
+    &quot;stock&quot;: 10,
+    &quot;activo&quot;: true
+  }
+]</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/app.routes.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="routes"></a>
+                    <span class="name">
+                        <span ><b>routes</b></span>
+                        <a href="#routes"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.dev/api/router/Routes" target="_blank" >Routes</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+{path:&#x27;&#x27;,component:InicioComponent},
+{path:&#x27;categoria/:categoria&#x27;,component:CatalogoComponent},
+{path:&#x27;producto/:id&#x27;,component:DetalleComponent},
+{path:&#x27;acceso&#x27;,component:AccesoRutaComponent},
+{path:&#x27;perfil&#x27;,canActivate:[cuentaGuard],component:PerfilComponent},
+{path:&#x27;carrito&#x27;,component:CarritoComponent},
+{path:&#x27;compras&#x27;,canActivate:[clienteGuard],component:ComprasComponent},
+{path:&#x27;administracion&#x27;,canActivate:[adminGuard],component:AdministracionComponent},
+{path:&#x27;**&#x27;,component:NoEncontradoComponent}]</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/shared/modal/modal.component.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="siguienteModalId"></a>
+                    <span class="name">
+                        <span ><b>siguienteModalId</b></span>
+                        <a href="#siguienteModalId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'miscellaneous-variables';
+            var COMPODOC_CURRENT_PAGE_URL = 'variables.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

@@ -1,0 +1,139 @@
+    <header class="encabezado">
+    <div
+        class="contenedor container encabezado-contenido row mx-auto align-items-center gy-3"
+    >
+        <div
+        class="col-12 col-lg-4 d-none d-lg-block"
+        aria-hidden="true"
+        ></div>
+
+        <div class="col-12 col-lg-4 d-flex justify-content-center">
+        <a
+            class="marca"
+            routerLink="/"
+            aria-label="TableFamily, página de inicio"
+        >
+            <img
+            src="img/Logo.png"
+            class="img-fluid"
+            alt="TableFamily"
+            width="280"
+            >
+        </a>
+        </div>
+
+        <div
+        class="col-12 col-lg-4 d-flex justify-content-center justify-content-lg-end flex-wrap gap-2"
+        >
+        <button
+            *ngIf="!tienda.usuario"
+            class="btn boton-acceso"
+            type="button"
+            aria-haspopup="dialog"
+            (click)="abrirAcceso()"
+        >
+            <span
+            class="acceso-dados"
+            aria-hidden="true"
+            >
+            <span>⚄</span>
+            <span>⚂</span>
+            </span>
+
+            <span>Iniciar sesión</span>
+        </button>
+
+        <div
+            *ngIf="tienda.usuario as u"
+            class="sesion-activa d-flex flex-wrap justify-content-center justify-content-lg-end align-items-center gap-2"
+        >
+            <span class="saludo-sesion">
+            Hola, {{ u.usuario }}
+            </span>
+
+            <a
+            class="btn acceso-limpiar"
+            routerLink="/perfil"
+            >
+            Mi cuenta
+            </a>
+
+            <a
+            *ngIf="u.rol === 'cliente'"
+            class="btn acceso-limpiar"
+            routerLink="/compras"
+            >
+            Mis compras
+            </a>
+
+            <a
+            *ngIf="u.rol === 'administrador'"
+            class="btn acceso-limpiar"
+            routerLink="/administracion"
+            >
+            Administración
+            </a>
+
+            <button
+            class="btn acceso-limpiar"
+            type="button"
+            (click)="salir()"
+            >
+            Salir
+            </button>
+        </div>
+
+        <a
+            *ngIf="tienda.usuario?.rol !== 'administrador'"
+            class="btn acceso-limpiar enlace-carrito"
+            routerLink="/carrito"
+            aria-label="Ver carrito de compras"
+        >
+            Carrito
+
+            <span class="badge rounded-pill contador-carrito">
+            {{ tienda.cantidad }}
+            </span>
+        </a>
+        </div>
+
+        <div class="col-12 d-flex justify-content-center">
+        <nav
+            class="menu d-flex flex-wrap justify-content-center"
+            aria-label="Navegación principal"
+        >
+            <a
+            class="menu-enlace"
+            routerLink="/"
+            [class.activo]="router.url === '/'"
+            [attr.aria-current]="router.url === '/' ? 'page' : null"
+            >
+            Inicio
+            </a>
+
+            <a
+            class="menu-enlace"
+            routerLink="/"
+            fragment="categorias"
+            [class.activo]="router.url.includes('categoria')"
+            >
+            Categorías
+            </a>
+        </nav>
+        </div>
+    </div>
+    </header>
+
+    <app-modal
+    *ngIf="tienda.accesoAbierto()"
+    id="modal-acceso"
+    [titulo]="tituloAcceso"
+    etiqueta="Bienvenido a TableFamily"
+    (cerrar)="cerrarAcceso()"
+    >
+    <app-acceso
+        [modal]="true"
+        (tituloCambio)="tituloAcceso = $event"
+        (completado)="completarAcceso()"
+    ></app-acceso>
+    </app-modal>

@@ -1,0 +1,2389 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>TableFamily</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">TableFamily</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  CarritoComponent</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/pages/carrito/carrito.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Presenta el carrito y permite confirmar una compra simulada.</p>
+<p>Las operaciones de productos, stock y pedidos se delegan
+a TiendaService.</p>
+
+    </p>
+
+
+
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-carrito</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+</div>
+                        <div>        <code><a href="../components/ModalComponent.html" target="_self" >ModalComponent</a></code>
+</div>
+                </td>
+            </tr>
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./carrito.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/ModalComponent.html" target="_self" >ModalComponent</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#abierto" >abierto</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#cotizacion" >cotizacion</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#detectorCambios" >detectorCambios</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#error" >error</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#fb" >fb</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#formulario" >formulario</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#mensaje" >mensaje</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#procesando" >procesando</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#resultado" >resultado</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#router" >router</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#solicitud" >solicitud</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#tienda" >tienda</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#abrir" >abrir</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#borrarResultado" >borrarResultado</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#cambiar" >cambiar</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#cerrar" >cerrar</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#confirmar" >confirmar</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ejecutar" >ejecutar</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#entrada" >entrada</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#errorCampo" >errorCampo</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#limpiar" >limpiar</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#quitar" >quitar</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#vaciar" >vaciar</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Accessors</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#valido" >valido</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#requiereDireccion" >requiereDireccion</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="abrir"></a>
+                    <span class="name">
+                        <span ><b>abrir</b></span>
+                        <a href="#abrir"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>abrir()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="184"
+                                    class="link-to-prism">src/app/pages/carrito/carrito.component.ts:184</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Abre la confirmación y conserva la cotización actual.</p>
+<p>Si no existe una sesión, abre el modal de acceso.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="borrarResultado"></a>
+                    <span class="name">
+                        <span ><b>borrarResultado</b></span>
+                        <a href="#borrarResultado"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>borrarResultado()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="226"
+                                    class="link-to-prism">src/app/pages/carrito/carrito.component.ts:226</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cambiar"></a>
+                    <span class="name">
+                        <span ><b>cambiar</b></span>
+                        <a href="#cambiar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cambiar(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, cantidad: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="149"
+                                    class="link-to-prism">src/app/pages/carrito/carrito.component.ts:149</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Actualiza la cantidad de un producto.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identificador del producto.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>cantidad</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Nueva cantidad solicitada.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cerrar"></a>
+                    <span class="name">
+                        <span ><b>cerrar</b></span>
+                        <a href="#cerrar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cerrar()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="211"
+                                    class="link-to-prism">src/app/pages/carrito/carrito.component.ts:211</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="confirmar"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>confirmar</b></span>
+                        <a href="#confirmar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>confirmar()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="277"
+                                    class="link-to-prism">src/app/pages/carrito/carrito.component.ts:277</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Confirma una compra válida mediante el servicio de la tienda.</p>
+<p>Conserva la cotización y el identificador de solicitud para
+las comprobaciones que realiza el servicio.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;void&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Promesa que termina al procesar la compra y su navegación.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ejecutar"></a>
+                    <span class="name">
+                        <span ><b>ejecutar</b></span>
+                        <a href="#ejecutar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ejecutar(accion: () => void)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="127"
+                                    class="link-to-prism">src/app/pages/carrito/carrito.component.ts:127</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Ejecuta una modificación del carrito y comunica su resultado.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>accion</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/function" target="_blank" >function</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Operación que debe realizar TiendaService.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="entrada"></a>
+                    <span class="name">
+                        <span ><b>entrada</b></span>
+                        <a href="#entrada"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>entrada(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, evento: <a href="https://angular.dev/api/router/Event" target="_blank">Event</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="155"
+                                    class="link-to-prism">src/app/pages/carrito/carrito.component.ts:155</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>evento</td>
+                                            <td>
+                                                            <code><a href="https://angular.dev/api/router/Event" target="_blank" >Event</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="errorCampo"></a>
+                    <span class="name">
+                        <span ><b>errorCampo</b></span>
+                        <a href="#errorCampo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>errorCampo(campo: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="236"
+                                    class="link-to-prism">src/app/pages/carrito/carrito.component.ts:236</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Obtiene el mensaje visible de un campo utilizado.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>campo</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Nombre del control.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Mensaje de error o una cadena vacía.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="limpiar"></a>
+                    <span class="name">
+                        <span ><b>limpiar</b></span>
+                        <a href="#limpiar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>limpiar()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="217"
+                                    class="link-to-prism">src/app/pages/carrito/carrito.component.ts:217</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="quitar"></a>
+                    <span class="name">
+                        <span ><b>quitar</b></span>
+                        <a href="#quitar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>quitar(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="167"
+                                    class="link-to-prism">src/app/pages/carrito/carrito.component.ts:167</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="vaciar"></a>
+                    <span class="name">
+                        <span ><b>vaciar</b></span>
+                        <a href="#vaciar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>vaciar()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="173"
+                                    class="link-to-prism">src/app/pages/carrito/carrito.component.ts:173</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="abierto"></a>
+                    <span class="name">
+                        <span ><b>abierto</b></span>
+                        <a href="#abierto"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="73" class="link-to-prism">src/app/pages/carrito/carrito.component.ts:73</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cotizacion"></a>
+                    <span class="name">
+                        <span ><b>cotizacion</b></span>
+                        <a href="#cotizacion"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="77" class="link-to-prism">src/app/pages/carrito/carrito.component.ts:77</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="detectorCambios"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>detectorCambios</b></span>
+                        <a href="#detectorCambios"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(ChangeDetectorRef)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="69" class="link-to-prism">src/app/pages/carrito/carrito.component.ts:69</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="error"></a>
+                    <span class="name">
+                        <span ><b>error</b></span>
+                        <a href="#error"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="72" class="link-to-prism">src/app/pages/carrito/carrito.component.ts:72</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fb"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>fb</b></span>
+                        <a href="#fb"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(FormBuilder)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="68" class="link-to-prism">src/app/pages/carrito/carrito.component.ts:68</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formulario"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>formulario</b></span>
+                        <a href="#formulario"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this.fb.nonNullable.group(
+        {
+        entrega: [
+            &#x27;retiro&#x27;,
+            [
+            Validators.required,
+            Validators.pattern(/^(retiro|despacho)$/)
+            ]
+        ],
+        direccion: [
+            &#x27;&#x27;,
+            [
+            Validators.maxLength(200)
+            ]
+        ],
+        metodoPago: [
+            &#x27;&#x27;,
+            [
+            Validators.required,
+            Validators.pattern(/^(tarjeta-demo|transferencia-demo)$/)
+            ]
+        ],
+        acepto: [
+            false,
+            [
+            Validators.requiredTrue
+            ]
+        ]
+        },
+        {
+        validators: direccionSegunEntrega
+        }
+    )</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="80" class="link-to-prism">src/app/pages/carrito/carrito.component.ts:80</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="mensaje"></a>
+                    <span class="name">
+                        <span ><b>mensaje</b></span>
+                        <a href="#mensaje"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="71" class="link-to-prism">src/app/pages/carrito/carrito.component.ts:71</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="procesando"></a>
+                    <span class="name">
+                        <span ><b>procesando</b></span>
+                        <a href="#procesando"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="74" class="link-to-prism">src/app/pages/carrito/carrito.component.ts:74</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="resultado"></a>
+                    <span class="name">
+                        <span ><b>resultado</b></span>
+                        <a href="#resultado"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="75" class="link-to-prism">src/app/pages/carrito/carrito.component.ts:75</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="router"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>router</b></span>
+                        <a href="#router"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Router)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="67" class="link-to-prism">src/app/pages/carrito/carrito.component.ts:67</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="solicitud"></a>
+                    <span class="name">
+                        <span ><b>solicitud</b></span>
+                        <a href="#solicitud"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="78" class="link-to-prism">src/app/pages/carrito/carrito.component.ts:78</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="tienda"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>tienda</b></span>
+                        <a href="#tienda"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(TiendaService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="65" class="link-to-prism">src/app/pages/carrito/carrito.component.ts:65</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="valido"></a>
+                        <span class="name"><b>valido</b><a href="#valido"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>valido()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="114" class="link-to-prism">src/app/pages/carrito/carrito.component.ts:114</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="requiereDireccion"></a>
+                        <span class="name"><b>requiereDireccion</b><a href="#requiereDireccion"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>requiereDireccion()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="118" class="link-to-prism">src/app/pages/carrito/carrito.component.ts:118</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+</section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {
+    ChangeDetectorRef,
+    Component,
+    inject
+    } from &#x27;@angular/core&#x27;;
+
+    import { CommonModule } from &#x27;@angular/common&#x27;;
+
+    import {
+    AbstractControl,
+    FormBuilder,
+    ReactiveFormsModule,
+    ValidationErrors,
+    ValidatorFn,
+    Validators
+    } from &#x27;@angular/forms&#x27;;
+
+    import {
+    Router,
+    RouterLink
+    } from &#x27;@angular/router&#x27;;
+
+    import { TiendaService } from &#x27;../../core/tienda.service&#x27;;
+    import { ModalComponent } from &#x27;../../shared/modal/modal.component&#x27;;
+
+    /**
+     * Exige una dirección cuando se selecciona despacho.
+     *
+     * @param formulario Formulario de confirmación de compra.
+     * @returns Error si falta la dirección de despacho; null en otro caso.
+     */
+    const direccionSegunEntrega: ValidatorFn &#x3D; (
+    formulario: AbstractControl
+    ): ValidationErrors | null &#x3D;&gt; {
+    const entrega &#x3D; formulario.get(&#x27;entrega&#x27;)?.value;
+    const direccion &#x3D; String(
+        formulario.get(&#x27;direccion&#x27;)?.value ?? &#x27;&#x27;
+    ).trim();
+
+    if (entrega &#x3D;&#x3D;&#x3D; &#x27;despacho&#x27; &amp;&amp; !direccion) {
+        return { direccionObligatoria: true };
+    }
+
+    return null;
+    };
+
+    /**
+     * Presenta el carrito y permite confirmar una compra simulada.
+     *
+     * Las operaciones de productos, stock y pedidos se delegan
+     * a TiendaService.
+     */
+    @Component({
+    selector: &#x27;app-carrito&#x27;,
+    standalone: true,
+    imports: [
+        CommonModule,
+        ReactiveFormsModule,
+        RouterLink,
+        ModalComponent
+    ],
+    templateUrl: &#x27;./carrito.component.html&#x27;
+    })
+    export class CarritoComponent {
+    readonly tienda &#x3D; inject(TiendaService);
+
+    private readonly router &#x3D; inject(Router);
+    private readonly fb &#x3D; inject(FormBuilder);
+    private readonly detectorCambios &#x3D; inject(ChangeDetectorRef);
+
+    mensaje &#x3D; &#x27;&#x27;;
+    error &#x3D; false;
+    abierto &#x3D; false;
+    procesando &#x3D; false;
+    resultado &#x3D; &#x27;&#x27;;
+
+    cotizacion &#x3D; &#x27;&#x27;;
+    solicitud &#x3D; &#x27;&#x27;;
+
+    readonly formulario &#x3D; this.fb.nonNullable.group(
+        {
+        entrega: [
+            &#x27;retiro&#x27;,
+            [
+            Validators.required,
+            Validators.pattern(/^(retiro|despacho)$/)
+            ]
+        ],
+        direccion: [
+            &#x27;&#x27;,
+            [
+            Validators.maxLength(200)
+            ]
+        ],
+        metodoPago: [
+            &#x27;&#x27;,
+            [
+            Validators.required,
+            Validators.pattern(/^(tarjeta-demo|transferencia-demo)$/)
+            ]
+        ],
+        acepto: [
+            false,
+            [
+            Validators.requiredTrue
+            ]
+        ]
+        },
+        {
+        validators: direccionSegunEntrega
+        }
+    );
+
+    get valido(): boolean {
+        return this.formulario.valid;
+    }
+
+    get requiereDireccion(): boolean {
+        return this.formulario.controls.entrega.value &#x3D;&#x3D;&#x3D; &#x27;despacho&#x27;;
+    }
+
+    /**
+     * Ejecuta una modificación del carrito y comunica su resultado.
+     *
+     * @param accion Operación que debe realizar TiendaService.
+     */
+    ejecutar(accion: () &#x3D;&gt; void): void {
+        try {
+        accion();
+
+        this.error &#x3D; false;
+        this.mensaje &#x3D; &#x27;Carrito actualizado.&#x27;;
+        } catch (error) {
+        this.error &#x3D; true;
+
+        this.mensaje &#x3D;
+            error instanceof Error
+            ? error.message
+            : &#x27;No se pudo actualizar el carrito.&#x27;;
+        }
+    }
+
+    /**
+     * Actualiza la cantidad de un producto.
+     *
+     * @param id Identificador del producto.
+     * @param cantidad Nueva cantidad solicitada.
+     */
+    cambiar(id: string, cantidad: number): void {
+        this.ejecutar(() &#x3D;&gt; {
+        this.tienda.cantidadProducto(id, cantidad);
+        });
+    }
+
+    entrada(id: string, evento: Event): void {
+        const entrada &#x3D; evento.target as HTMLInputElement;
+
+        this.cambiar(id, Number(entrada.value));
+
+        const linea &#x3D; this.tienda.carrito.lineas.find(
+        producto &#x3D;&gt; producto.productoId &#x3D;&#x3D;&#x3D; id
+        );
+
+        entrada.value &#x3D; String(linea?.cantidad ?? 1);
+    }
+
+    quitar(id: string): void {
+        this.ejecutar(() &#x3D;&gt; {
+        this.tienda.quitar(id);
+        });
+    }
+
+    vaciar(): void {
+        this.ejecutar(() &#x3D;&gt; {
+        this.tienda.vaciar();
+        });
+    }
+
+    /**
+     * Abre la confirmación y conserva la cotización actual.
+     *
+     * Si no existe una sesión, abre el modal de acceso.
+     */
+    abrir(): void {
+        if (!this.tienda.usuario) {
+        this.tienda.accesoAbierto.set(true);
+        return;
+        }
+
+        if (
+        this.tienda.usuario.rol &#x3D;&#x3D;&#x3D; &#x27;administrador&#x27; ||
+        !this.tienda.carrito.valido
+        ) {
+        return;
+        }
+
+        this.formulario.reset({
+        entrega: &#x27;retiro&#x27;,
+        direccion: this.tienda.usuario.direccion ?? &#x27;&#x27;,
+        metodoPago: &#x27;&#x27;,
+        acepto: false
+        });
+
+        this.cotizacion &#x3D; this.tienda.carrito.cotizacion;
+        this.solicitud &#x3D; crypto.randomUUID();
+
+        this.resultado &#x3D; &#x27;&#x27;;
+        this.abierto &#x3D; true;
+    }
+
+    cerrar(): void {
+        if (!this.procesando) {
+        this.abierto &#x3D; false;
+        }
+    }
+
+    limpiar(): void {
+        if (this.procesando) {
+        return;
+        }
+
+        this.formulario.reset();
+        this.resultado &#x3D; &#x27;&#x27;;
+    }
+
+    borrarResultado(): void {
+        this.resultado &#x3D; &#x27;&#x27;;
+    }
+
+    /**
+     * Obtiene el mensaje visible de un campo utilizado.
+     *
+     * @param campo Nombre del control.
+     * @returns Mensaje de error o una cadena vacía.
+     */
+    errorCampo(campo: string): string {
+        const control &#x3D; this.formulario.get(campo);
+
+        if (!control || (!control.touched &amp;&amp; !control.dirty)) {
+        return &#x27;&#x27;;
+        }
+
+        if (
+        campo &#x3D;&#x3D;&#x3D; &#x27;direccion&#x27; &amp;&amp;
+        this.formulario.hasError(&#x27;direccionObligatoria&#x27;)
+        ) {
+        return &#x27;Ingresa una dirección para el despacho.&#x27;;
+        }
+
+        if (control.hasError(&#x27;maxlength&#x27;)) {
+        return &#x27;La dirección no puede superar los 200 caracteres.&#x27;;
+        }
+
+        if (campo &#x3D;&#x3D;&#x3D; &#x27;acepto&#x27; &amp;&amp; control.hasError(&#x27;required&#x27;)) {
+        return &#x27;Debes aceptar que la compra es simulada.&#x27;;
+        }
+
+        if (control.hasError(&#x27;required&#x27;)) {
+        return &#x27;Selecciona una opción.&#x27;;
+        }
+
+        if (control.hasError(&#x27;pattern&#x27;)) {
+        return &#x27;Selecciona una opción válida.&#x27;;
+        }
+
+        return &#x27;&#x27;;
+    }
+
+    /**
+     * Confirma una compra válida mediante el servicio de la tienda.
+     *
+     * Conserva la cotización y el identificador de solicitud para
+     * las comprobaciones que realiza el servicio.
+     *
+     * @returns Promesa que termina al procesar la compra y su navegación.
+     */
+    async confirmar(): Promise&lt;void&gt; {
+        if (this.procesando) {
+        return;
+        }
+
+        this.resultado &#x3D; &#x27;&#x27;;
+        this.formulario.markAllAsTouched();
+
+        if (this.formulario.invalid) {
+        this.resultado &#x3D; &#x27;Revisa los campos indicados.&#x27;;
+        return;
+        }
+
+        this.procesando &#x3D; true;
+
+        try {
+        const datos &#x3D; this.formulario.getRawValue();
+
+        const pedido &#x3D; await this.tienda.confirmar(
+            datos,
+            this.cotizacion,
+            this.solicitud
+        );
+
+        this.abierto &#x3D; false;
+
+        await this.router.navigate(
+            [&#x27;/compras&#x27;],
+            {
+            queryParams: {
+                pedido: pedido.id
+            }
+            }
+        );
+        } catch (error) {
+        this.resultado &#x3D;
+            error instanceof Error
+            ? error.message
+            : &#x27;No se pudo completar la compra.&#x27;;
+        } finally {
+        this.procesando &#x3D; false;
+        this.detectorCambios.markForCheck();
+        }
+    }
+    }</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">    &lt;div class&#x3D;&quot;contenedor container pagina-cuenta&quot;&gt;
+    &lt;p class&#x3D;&quot;etiqueta&quot;&gt;
+        Tu próxima partida
+    &lt;/p&gt;
+
+    &lt;h1&gt;Carrito de compras&lt;/h1&gt;
+
+    &lt;p class&#x3D;&quot;aviso-cuenta&quot;&gt;
+        Revisa tus juegos y confirma las cantidades antes de comprar.
+    &lt;/p&gt;
+
+    &lt;ng-container
+        *ngIf&#x3D;&quot;tienda.usuario?.rol !&#x3D;&#x3D; &#x27;administrador&#x27;; else admin&quot;
+    &gt;
+        &lt;p
+        class&#x3D;&quot;mensaje-carrito&quot;
+        role&#x3D;&quot;status&quot;
+        aria-live&#x3D;&quot;polite&quot;
+        [class.text-danger]&#x3D;&quot;error&quot;
+        &gt;
+        {{ mensaje }}
+        &lt;/p&gt;
+
+        &lt;section
+        *ngIf&#x3D;&quot;!tienda.carrito.lineas.length&quot;
+        class&#x3D;&quot;panel-cuenta text-center&quot;
+        &gt;
+        &lt;h2&gt;Tu carrito está vacío&lt;/h2&gt;
+
+        &lt;p&gt;
+            Explora las categorías y elige tu próximo juego.
+        &lt;/p&gt;
+
+        &lt;a
+            class&#x3D;&quot;btn boton-acceso&quot;
+            routerLink&#x3D;&quot;/&quot;
+            fragment&#x3D;&quot;categorias&quot;
+        &gt;
+            Explorar juegos
+        &lt;/a&gt;
+        &lt;/section&gt;
+
+        &lt;div
+        *ngIf&#x3D;&quot;tienda.carrito.lineas.length&quot;
+        class&#x3D;&quot;row g-4&quot;
+        &gt;
+        &lt;div class&#x3D;&quot;col-12 col-lg-8&quot;&gt;
+            &lt;article
+            *ngFor&#x3D;&quot;let l of tienda.carrito.lineas&quot;
+            class&#x3D;&quot;panel-cuenta linea-carrito mb-3&quot;
+            &gt;
+            &lt;div class&#x3D;&quot;row g-3 align-items-center&quot;&gt;
+                &lt;div
+                class&#x3D;&quot;col-12 col-md-6 d-flex gap-3 align-items-center&quot;
+                &gt;
+                &lt;img
+                    class&#x3D;&quot;imagen-carrito&quot;
+                    [src]&#x3D;&quot;l.imagen&quot;
+                    [alt]&#x3D;&quot;l.nombre&quot;
+                &gt;
+
+                &lt;div class&#x3D;&quot;info-linea&quot;&gt;
+                    &lt;h2&gt;{{ l.nombre }}&lt;/h2&gt;
+
+                    &lt;p class&#x3D;&quot;precio-unitario mb-1&quot;&gt;
+                    {{ tienda.moneda(l.precioUnitario) }} por unidad
+                    &lt;/p&gt;
+
+                    &lt;button
+                    class&#x3D;&quot;btn quitar-carrito&quot;
+                    type&#x3D;&quot;button&quot;
+                    [attr.aria-label]&#x3D;&quot;&#x27;Quitar &#x27; + l.nombre&quot;
+                    (click)&#x3D;&quot;quitar(l.productoId)&quot;
+                    &gt;
+                    Quitar
+                    &lt;/button&gt;
+                &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;div class&#x3D;&quot;col-8 col-md-4&quot;&gt;
+                &lt;div class&#x3D;&quot;control-cantidad&quot;&gt;
+                    &lt;button
+                    class&#x3D;&quot;cantidad-boton&quot;
+                    type&#x3D;&quot;button&quot;
+                    [disabled]&#x3D;&quot;l.cantidad &lt;&#x3D; 1&quot;
+                    [attr.aria-label]&#x3D;&quot;&#x27;Disminuir &#x27; + l.nombre&quot;
+                    (click)&#x3D;&quot;cambiar(l.productoId, l.cantidad - 1)&quot;
+                    &gt;
+                    −
+                    &lt;/button&gt;
+
+                    &lt;input
+                    class&#x3D;&quot;form-control cantidad-input&quot;
+                    type&#x3D;&quot;number&quot;
+                    min&#x3D;&quot;1&quot;
+                    step&#x3D;&quot;1&quot;
+                    [max]&#x3D;&quot;l.stock&quot;
+                    [value]&#x3D;&quot;l.cantidad&quot;
+                    [attr.aria-label]&#x3D;&quot;&#x27;Cantidad de &#x27; + l.nombre&quot;
+                    (change)&#x3D;&quot;entrada(l.productoId, $event)&quot;
+                    &gt;
+
+                    &lt;button
+                    class&#x3D;&quot;cantidad-boton&quot;
+                    type&#x3D;&quot;button&quot;
+                    [disabled]&#x3D;&quot;l.cantidad &gt;&#x3D; l.stock&quot;
+                    [attr.aria-label]&#x3D;&quot;&#x27;Aumentar &#x27; + l.nombre&quot;
+                    (click)&#x3D;&quot;cambiar(l.productoId, l.cantidad + 1)&quot;
+                    &gt;
+                    +
+                    &lt;/button&gt;
+                &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;strong class&#x3D;&quot;col-4 col-md-2 subtotal-carrito&quot;&gt;
+                {{ tienda.moneda(l.subtotal) }}
+                &lt;/strong&gt;
+
+                &lt;p
+                *ngIf&#x3D;&quot;l.error&quot;
+                class&#x3D;&quot;col-12 text-danger mb-0&quot;
+                role&#x3D;&quot;alert&quot;
+                &gt;
+                {{ l.error }}
+                &lt;/p&gt;
+            &lt;/div&gt;
+            &lt;/article&gt;
+
+            &lt;div class&#x3D;&quot;d-flex gap-2 flex-wrap mt-3&quot;&gt;
+            &lt;a
+                class&#x3D;&quot;btn acceso-limpiar&quot;
+                routerLink&#x3D;&quot;/&quot;
+                fragment&#x3D;&quot;categorias&quot;
+            &gt;
+                Seguir comprando
+            &lt;/a&gt;
+
+            &lt;button
+                class&#x3D;&quot;btn acceso-limpiar&quot;
+                type&#x3D;&quot;button&quot;
+                (click)&#x3D;&quot;vaciar()&quot;
+            &gt;
+                Vaciar carrito
+            &lt;/button&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;col-12 col-lg-4&quot;&gt;
+            &lt;section class&#x3D;&quot;panel-cuenta resumen-carrito&quot;&gt;
+            &lt;h2&gt;Resumen de compra&lt;/h2&gt;
+
+            &lt;dl class&#x3D;&quot;totales-carrito&quot;&gt;
+                &lt;div&gt;
+                &lt;dt&gt;Precio normal&lt;/dt&gt;
+
+                &lt;dd&gt;
+                    {{ tienda.moneda(tienda.carrito.totalNormal) }}
+                &lt;/dd&gt;
+                &lt;/div&gt;
+
+                &lt;div&gt;
+                &lt;dt&gt;Descuentos&lt;/dt&gt;
+
+                &lt;dd&gt;
+                    −{{ tienda.moneda(tienda.carrito.ahorro) }}
+                &lt;/dd&gt;
+                &lt;/div&gt;
+
+                &lt;div class&#x3D;&quot;total-final&quot;&gt;
+                &lt;dt&gt;Total&lt;/dt&gt;
+
+                &lt;dd&gt;
+                    {{ tienda.moneda(tienda.carrito.total) }}
+                &lt;/dd&gt;
+                &lt;/div&gt;
+            &lt;/dl&gt;
+
+            &lt;button
+                class&#x3D;&quot;btn acceso-enviar w-100&quot;
+                type&#x3D;&quot;button&quot;
+                [disabled]&#x3D;&quot;!tienda.carrito.valido&quot;
+                (click)&#x3D;&quot;abrir()&quot;
+            &gt;
+                {{
+                tienda.usuario
+                    ? &#x27;Continuar compra&#x27;
+                    : &#x27;Iniciar sesión para comprar&#x27;
+                }}
+            &lt;/button&gt;
+
+            &lt;p class&#x3D;&quot;aviso-cuenta mt-3 mb-0&quot;&gt;
+                Compra de demostración. No se realizarán cobros.
+            &lt;/p&gt;
+            &lt;/section&gt;
+        &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/ng-container&gt;
+
+    &lt;ng-template #admin&gt;
+        &lt;section class&#x3D;&quot;panel-cuenta&quot;&gt;
+        &lt;p&gt;
+            Para comprar utiliza una cuenta de cliente.
+        &lt;/p&gt;
+
+        &lt;a
+            class&#x3D;&quot;btn acceso-limpiar&quot;
+            routerLink&#x3D;&quot;/administracion&quot;
+        &gt;
+            Ir a administración
+        &lt;/a&gt;
+        &lt;/section&gt;
+    &lt;/ng-template&gt;
+    &lt;/div&gt;
+
+    &lt;app-modal
+    *ngIf&#x3D;&quot;abierto&quot;
+    titulo&#x3D;&quot;Confirmar compra simulada&quot;
+    (cerrar)&#x3D;&quot;cerrar()&quot;
+    &gt;
+    &lt;form
+        class&#x3D;&quot;row g-3&quot;
+        [formGroup]&#x3D;&quot;formulario&quot;
+        (ngSubmit)&#x3D;&quot;confirmar()&quot;
+        novalidate
+    &gt;
+        &lt;div class&#x3D;&quot;col-12&quot;&gt;
+        &lt;label
+            class&#x3D;&quot;form-label&quot;
+            for&#x3D;&quot;entrega&quot;
+        &gt;
+            Forma de entrega
+        &lt;/label&gt;
+
+        &lt;select
+            id&#x3D;&quot;entrega&quot;
+            class&#x3D;&quot;form-select&quot;
+            formControlName&#x3D;&quot;entrega&quot;
+            [class.is-invalid]&#x3D;&quot;!!errorCampo(&#x27;entrega&#x27;)&quot;
+            [attr.aria-invalid]&#x3D;&quot;!!errorCampo(&#x27;entrega&#x27;)&quot;
+            aria-describedby&#x3D;&quot;error-compra-entrega&quot;
+            (change)&#x3D;&quot;borrarResultado()&quot;
+        &gt;
+            &lt;option value&#x3D;&quot;retiro&quot;&gt;
+            Retiro en tienda
+            &lt;/option&gt;
+
+            &lt;option value&#x3D;&quot;despacho&quot;&gt;
+            Despacho
+            &lt;/option&gt;
+        &lt;/select&gt;
+
+        &lt;div
+            id&#x3D;&quot;error-compra-entrega&quot;
+            class&#x3D;&quot;invalid-feedback&quot;
+        &gt;
+            {{ errorCampo(&#x27;entrega&#x27;) }}
+        &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div
+        *ngIf&#x3D;&quot;requiereDireccion&quot;
+        class&#x3D;&quot;col-12&quot;
+        &gt;
+        &lt;label
+            class&#x3D;&quot;form-label&quot;
+            for&#x3D;&quot;direccion-compra&quot;
+        &gt;
+            Dirección de despacho
+        &lt;/label&gt;
+
+        &lt;input
+            id&#x3D;&quot;direccion-compra&quot;
+            class&#x3D;&quot;form-control&quot;
+            type&#x3D;&quot;text&quot;
+            autocomplete&#x3D;&quot;street-address&quot;
+            formControlName&#x3D;&quot;direccion&quot;
+            maxlength&#x3D;&quot;200&quot;
+            [class.is-invalid]&#x3D;&quot;!!errorCampo(&#x27;direccion&#x27;)&quot;
+            [attr.aria-invalid]&#x3D;&quot;!!errorCampo(&#x27;direccion&#x27;)&quot;
+            aria-describedby&#x3D;&quot;error-compra-direccion&quot;
+            (input)&#x3D;&quot;borrarResultado()&quot;
+        &gt;
+
+        &lt;div
+            id&#x3D;&quot;error-compra-direccion&quot;
+            class&#x3D;&quot;invalid-feedback&quot;
+        &gt;
+            {{ errorCampo(&#x27;direccion&#x27;) }}
+        &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;col-12&quot;&gt;
+        &lt;label
+            class&#x3D;&quot;form-label&quot;
+            for&#x3D;&quot;pago&quot;
+        &gt;
+            Medio de pago
+        &lt;/label&gt;
+
+        &lt;select
+            id&#x3D;&quot;pago&quot;
+            class&#x3D;&quot;form-select&quot;
+            formControlName&#x3D;&quot;metodoPago&quot;
+            [class.is-invalid]&#x3D;&quot;!!errorCampo(&#x27;metodoPago&#x27;)&quot;
+            [attr.aria-invalid]&#x3D;&quot;!!errorCampo(&#x27;metodoPago&#x27;)&quot;
+            aria-describedby&#x3D;&quot;error-compra-pago&quot;
+            (change)&#x3D;&quot;borrarResultado()&quot;
+        &gt;
+            &lt;option value&#x3D;&quot;&quot;&gt;
+            Seleccionar medio de pago
+            &lt;/option&gt;
+
+            &lt;option value&#x3D;&quot;tarjeta-demo&quot;&gt;
+            Tarjeta (simulada)
+            &lt;/option&gt;
+
+            &lt;option value&#x3D;&quot;transferencia-demo&quot;&gt;
+            Transferencia (simulada)
+            &lt;/option&gt;
+        &lt;/select&gt;
+
+        &lt;div
+            id&#x3D;&quot;error-compra-pago&quot;
+            class&#x3D;&quot;invalid-feedback&quot;
+        &gt;
+            {{ errorCampo(&#x27;metodoPago&#x27;) }}
+        &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;col-12&quot;&gt;
+        &lt;label
+            class&#x3D;&quot;d-flex gap-2 align-items-start&quot;
+            for&#x3D;&quot;acepto-compra&quot;
+        &gt;
+            &lt;input
+            id&#x3D;&quot;acepto-compra&quot;
+            class&#x3D;&quot;form-check-input&quot;
+            type&#x3D;&quot;checkbox&quot;
+            formControlName&#x3D;&quot;acepto&quot;
+            [class.is-invalid]&#x3D;&quot;!!errorCampo(&#x27;acepto&#x27;)&quot;
+            [attr.aria-invalid]&#x3D;&quot;!!errorCampo(&#x27;acepto&#x27;)&quot;
+            aria-describedby&#x3D;&quot;error-compra-acepto&quot;
+            (change)&#x3D;&quot;borrarResultado()&quot;
+            &gt;
+
+            &lt;span&gt;
+            Entiendo que esta compra es simulada
+            y no se cobrará dinero.
+            &lt;/span&gt;
+        &lt;/label&gt;
+
+        &lt;p
+            id&#x3D;&quot;error-compra-acepto&quot;
+            class&#x3D;&quot;text-danger mb-0&quot;
+        &gt;
+            {{ errorCampo(&#x27;acepto&#x27;) }}
+        &lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;p class&#x3D;&quot;col-12 total-modal&quot;&gt;
+        Total:
+        &lt;strong&gt;
+            {{ tienda.moneda(tienda.carrito.total) }}
+        &lt;/strong&gt;
+        &lt;/p&gt;
+
+        &lt;div class&#x3D;&quot;col-12 d-flex flex-wrap gap-2&quot;&gt;
+        &lt;button
+            class&#x3D;&quot;btn acceso-enviar&quot;
+            type&#x3D;&quot;submit&quot;
+            [disabled]&#x3D;&quot;procesando || !valido&quot;
+        &gt;
+            {{
+            procesando
+                ? &#x27;Procesando…&#x27;
+                : &#x27;Confirmar compra simulada&#x27;
+            }}
+        &lt;/button&gt;
+
+        &lt;button
+            class&#x3D;&quot;btn acceso-limpiar&quot;
+            type&#x3D;&quot;button&quot;
+            [disabled]&#x3D;&quot;procesando&quot;
+            (click)&#x3D;&quot;limpiar()&quot;
+        &gt;
+            Limpiar
+        &lt;/button&gt;
+
+        &lt;button
+            class&#x3D;&quot;btn acceso-limpiar&quot;
+            type&#x3D;&quot;button&quot;
+            [disabled]&#x3D;&quot;procesando&quot;
+            (click)&#x3D;&quot;cerrar()&quot;
+        &gt;
+            Cancelar
+        &lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;p
+        class&#x3D;&quot;col-12 text-danger&quot;
+        role&#x3D;&quot;status&quot;
+        aria-live&#x3D;&quot;polite&quot;
+        &gt;
+        {{ resultado }}
+        &lt;/p&gt;
+    &lt;/form&gt;
+    &lt;/app-modal&gt;</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div>    <div class="contenedor container pagina-cuenta">    <p class="etiqueta">        Tu próxima partida    </p>    <h1>Carrito de compras</h1>    <p class="aviso-cuenta">        Revisa tus juegos y confirma las cantidades antes de comprar.    </p>    <ng-container        *ngIf="tienda.usuario?.rol !== \'administrador\'; else admin"    >        <p        class="mensaje-carrito"        role="status"        aria-live="polite"        [class.text-danger]="error"        >        {{ mensaje }}        </p>        <section        *ngIf="!tienda.carrito.lineas.length"        class="panel-cuenta text-center"        >        <h2>Tu carrito está vacío</h2>        <p>            Explora las categorías y elige tu próximo juego.        </p>        <a            class="btn boton-acceso"            routerLink="/"            fragment="categorias"        >            Explorar juegos        </a>        </section>        <div        *ngIf="tienda.carrito.lineas.length"        class="row g-4"        >        <div class="col-12 col-lg-8">            <article            *ngFor="let l of tienda.carrito.lineas"            class="panel-cuenta linea-carrito mb-3"            >            <div class="row g-3 align-items-center">                <div                class="col-12 col-md-6 d-flex gap-3 align-items-center"                >                <img                    class="imagen-carrito"                    [src]="l.imagen"                    [alt]="l.nombre"                >                <div class="info-linea">                    <h2>{{ l.nombre }}</h2>                    <p class="precio-unitario mb-1">                    {{ tienda.moneda(l.precioUnitario) }} por unidad                    </p>                    <button                    class="btn quitar-carrito"                    type="button"                    [attr.aria-label]="\'Quitar \' + l.nombre"                    (click)="quitar(l.productoId)"                    >                    Quitar                    </button>                </div>                </div>                <div class="col-8 col-md-4">                <div class="control-cantidad">                    <button                    class="cantidad-boton"                    type="button"                    [disabled]="l.cantidad <= 1"                    [attr.aria-label]="\'Disminuir \' + l.nombre"                    (click)="cambiar(l.productoId, l.cantidad - 1)"                    >                    −                    </button>                    <input                    class="form-control cantidad-input"                    type="number"                    min="1"                    step="1"                    [max]="l.stock"                    [value]="l.cantidad"                    [attr.aria-label]="\'Cantidad de \' + l.nombre"                    (change)="entrada(l.productoId, $event)"                    >                    <button                    class="cantidad-boton"                    type="button"                    [disabled]="l.cantidad >= l.stock"                    [attr.aria-label]="\'Aumentar \' + l.nombre"                    (click)="cambiar(l.productoId, l.cantidad + 1)"                    >                    +                    </button>                </div>                </div>                <strong class="col-4 col-md-2 subtotal-carrito">                {{ tienda.moneda(l.subtotal) }}                </strong>                <p                *ngIf="l.error"                class="col-12 text-danger mb-0"                role="alert"                >                {{ l.error }}                </p>            </div>            </article>            <div class="d-flex gap-2 flex-wrap mt-3">            <a                class="btn acceso-limpiar"                routerLink="/"                fragment="categorias"            >                Seguir comprando            </a>            <button                class="btn acceso-limpiar"                type="button"                (click)="vaciar()"            >                Vaciar carrito            </button>            </div>        </div>        <div class="col-12 col-lg-4">            <section class="panel-cuenta resumen-carrito">            <h2>Resumen de compra</h2>            <dl class="totales-carrito">                <div>                <dt>Precio normal</dt>                <dd>                    {{ tienda.moneda(tienda.carrito.totalNormal) }}                </dd>                </div>                <div>                <dt>Descuentos</dt>                <dd>                    −{{ tienda.moneda(tienda.carrito.ahorro) }}                </dd>                </div>                <div class="total-final">                <dt>Total</dt>                <dd>                    {{ tienda.moneda(tienda.carrito.total) }}                </dd>                </div>            </dl>            <button                class="btn acceso-enviar w-100"                type="button"                [disabled]="!tienda.carrito.valido"                (click)="abrir()"            >                {{                tienda.usuario                    ? \'Continuar compra\'                    : \'Iniciar sesión para comprar\'                }}            </button>            <p class="aviso-cuenta mt-3 mb-0">                Compra de demostración. No se realizarán cobros.            </p>            </section>        </div>        </div>    </ng-container>    <ng-template #admin>        <section class="panel-cuenta">        <p>            Para comprar utiliza una cuenta de cliente.        </p>        <a            class="btn acceso-limpiar"            routerLink="/administracion"        >            Ir a administración        </a>        </section>    </ng-template>    </div>    <app-modal    *ngIf="abierto"    titulo="Confirmar compra simulada"    (cerrar)="cerrar()"    >    <form        class="row g-3"        [formGroup]="formulario"        (ngSubmit)="confirmar()"        novalidate    >        <div class="col-12">        <label            class="form-label"            for="entrega"        >            Forma de entrega        </label>        <select            id="entrega"            class="form-select"            formControlName="entrega"            [class.is-invalid]="!!errorCampo(\'entrega\')"            [attr.aria-invalid]="!!errorCampo(\'entrega\')"            aria-describedby="error-compra-entrega"            (change)="borrarResultado()"        >            <option value="retiro">            Retiro en tienda            </option>            <option value="despacho">            Despacho            </option>        </select>        <div            id="error-compra-entrega"            class="invalid-feedback"        >            {{ errorCampo(\'entrega\') }}        </div>        </div>        <div        *ngIf="requiereDireccion"        class="col-12"        >        <label            class="form-label"            for="direccion-compra"        >            Dirección de despacho        </label>        <input            id="direccion-compra"            class="form-control"            type="text"            autocomplete="street-address"            formControlName="direccion"            maxlength="200"            [class.is-invalid]="!!errorCampo(\'direccion\')"            [attr.aria-invalid]="!!errorCampo(\'direccion\')"            aria-describedby="error-compra-direccion"            (input)="borrarResultado()"        >        <div            id="error-compra-direccion"            class="invalid-feedback"        >            {{ errorCampo(\'direccion\') }}        </div>        </div>        <div class="col-12">        <label            class="form-label"            for="pago"        >            Medio de pago        </label>        <select            id="pago"            class="form-select"            formControlName="metodoPago"            [class.is-invalid]="!!errorCampo(\'metodoPago\')"            [attr.aria-invalid]="!!errorCampo(\'metodoPago\')"            aria-describedby="error-compra-pago"            (change)="borrarResultado()"        >            <option value="">            Seleccionar medio de pago            </option>            <option value="tarjeta-demo">            Tarjeta (simulada)            </option>            <option value="transferencia-demo">            Transferencia (simulada)            </option>        </select>        <div            id="error-compra-pago"            class="invalid-feedback"        >            {{ errorCampo(\'metodoPago\') }}        </div>        </div>        <div class="col-12">        <label            class="d-flex gap-2 align-items-start"            for="acepto-compra"        >            <input            id="acepto-compra"            class="form-check-input"            type="checkbox"            formControlName="acepto"            [class.is-invalid]="!!errorCampo(\'acepto\')"            [attr.aria-invalid]="!!errorCampo(\'acepto\')"            aria-describedby="error-compra-acepto"            (change)="borrarResultado()"            >            <span>            Entiendo que esta compra es simulada            y no se cobrará dinero.            </span>        </label>        <p            id="error-compra-acepto"            class="text-danger mb-0"        >            {{ errorCampo(\'acepto\') }}        </p>        </div>        <p class="col-12 total-modal">        Total:        <strong>            {{ tienda.moneda(tienda.carrito.total) }}        </strong>        </p>        <div class="col-12 d-flex flex-wrap gap-2">        <button            class="btn acceso-enviar"            type="submit"            [disabled]="procesando || !valido"        >            {{            procesando                ? \'Procesando…\'                : \'Confirmar compra simulada\'            }}        </button>        <button            class="btn acceso-limpiar"            type="button"            [disabled]="procesando"            (click)="limpiar()"        >            Limpiar        </button>        <button            class="btn acceso-limpiar"            type="button"            [disabled]="procesando"            (click)="cerrar()"        >            Cancelar        </button>        </div>        <p        class="col-12 text-danger"        role="status"        aria-live="polite"        >        {{ resultado }}        </p>    </form>    </app-modal></div>'
+    var COMPONENTS = [{'name': 'AccesoComponent', 'selector': 'app-acceso'},{'name': 'AccesoRutaComponent', 'selector': 'app-acceso-ruta'},{'name': 'AdministracionComponent', 'selector': 'app-administracion'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'CarritoComponent', 'selector': 'app-carrito'},{'name': 'CatalogoComponent', 'selector': 'app-catalogo'},{'name': 'ComprasComponent', 'selector': 'app-compras'},{'name': 'DetalleComponent', 'selector': 'app-detalle'},{'name': 'FooterComponent', 'selector': 'app-footer'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'InicioComponent', 'selector': 'app-inicio'},{'name': 'ModalComponent', 'selector': 'app-modal'},{'name': 'NoEncontradoComponent', 'selector': 'app-no-encontrado'},{'name': 'PedidoCardComponent', 'selector': 'app-pedido-card'},{'name': 'PerfilComponent', 'selector': 'app-perfil'},{'name': 'ProductoCardComponent', 'selector': 'app-producto-card'},{'name': 'TemplatePlaygroundComponent', 'selector': 'template-playground-root'}];
+    var DIRECTIVES = [{'name': 'TransicionCategoriaDirective', 'selector': '[appTransicionCategoria]'}];
+    var ACTUAL_COMPONENT = {'name': 'CarritoComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'CarritoComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

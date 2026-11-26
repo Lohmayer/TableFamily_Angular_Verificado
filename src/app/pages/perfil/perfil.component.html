@@ -1,0 +1,145 @@
+    <div class="contenedor container pagina-cuenta">
+    <p class="etiqueta">
+        Tu espacio en TableFamily
+    </p>
+
+    <h1>Mi cuenta</h1>
+
+    <p class="aviso-cuenta">
+        Hola, {{ tienda.usuario?.nombre }}.
+        Aquí puedes actualizar tus datos.
+    </p>
+
+    <section class="panel-cuenta">
+        <h2>Mis datos</h2>
+
+        <form
+        id="form-perfil"
+        class="row g-3"
+        [formGroup]="formulario"
+        (ngSubmit)="guardar()"
+        novalidate
+        >
+        <div
+            *ngFor="let c of campos"
+            class="col-12 campo-acceso"
+            [class.col-md-6]="c.id !== 'direccion'"
+        >
+            <label
+            class="form-label"
+            [for]="'perfil-' + c.id"
+            >
+            {{ c.label }}
+            </label>
+
+            <input
+            class="form-control"
+            [id]="'perfil-' + c.id"
+            [name]="c.id"
+            [type]="c.tipo"
+            [autocomplete]="c.auto"
+            [formControlName]="c.id"
+            [readOnly]="ocupado"
+            [class.is-invalid]="!!errorCampo(c.id)"
+            [attr.aria-invalid]="!!errorCampo(c.id)"
+            [attr.aria-describedby]="'error-perfil-' + c.id"
+            (input)="borrarMensaje()"
+            >
+
+            <div
+            class="invalid-feedback"
+            [id]="'error-perfil-' + c.id"
+            >
+            {{ errorCampo(c.id) }}
+            </div>
+
+            <small
+            *ngIf="c.id === 'nacimiento'"
+            class="form-text"
+            >
+            Debes tener al menos 13 años cumplidos.
+            </small>
+        </div>
+
+        <div class="col-12 d-flex flex-wrap gap-2 mt-4">
+            <button
+            class="btn acceso-enviar"
+            type="submit"
+            [disabled]="ocupado"
+            >
+            {{ ocupado ? 'Guardando…' : 'Guardar cambios' }}
+            </button>
+
+            <button
+            class="btn acceso-limpiar"
+            type="button"
+            [disabled]="ocupado"
+            (click)="descartar()"
+            >
+            Descartar cambios
+            </button>
+
+            <button
+            class="btn acceso-limpiar"
+            type="button"
+            [disabled]="ocupado"
+            (click)="limpiar()"
+            >
+            Limpiar
+            </button>
+        </div>
+        </form>
+
+        <p
+        class="mt-3"
+        role="status"
+        aria-live="polite"
+        [class.text-danger]="error"
+        >
+        {{ mensaje }}
+        </p>
+    </section>
+
+    <div class="d-flex flex-wrap gap-2 mt-4">
+        <a
+        class="btn boton-acceso"
+        routerLink="/"
+        fragment="categorias"
+        >
+        Explorar juegos
+        </a>
+
+        <a
+        *ngIf="tienda.usuario?.rol === 'cliente'"
+        class="btn acceso-limpiar"
+        routerLink="/compras"
+        >
+        Mis compras
+        </a>
+
+        <a
+        *ngIf="tienda.usuario?.rol === 'cliente'"
+        class="btn acceso-limpiar"
+        routerLink="/carrito"
+        >
+        Ver carrito
+        </a>
+
+        <a
+        *ngIf="tienda.usuario?.rol === 'administrador'"
+        class="btn acceso-limpiar"
+        routerLink="/administracion"
+        >
+        Administración
+        </a>
+
+        <button
+        class="btn acceso-limpiar"
+        type="button"
+        [disabled]="ocupado"
+        (click)="salir()"
+        >
+        Cerrar sesión
+        </button>
+    </div>
+    </div>

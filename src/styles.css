@@ -1,0 +1,175 @@
+    /* Importación de estilos. */
+    @import "./styles/estilos.css";
+    @import "./styles/inicio.css";
+    @import "./styles/categorias.css";
+    @import "./styles/estrategia.css";
+    @import "./styles/familiares.css";
+    @import "./styles/cartas.css";
+    @import "./styles/cooperativos.css";
+    @import "./styles/acceso.css";
+    @import "./styles/panel.css";
+    @import "./styles/carrito.css";
+    @import "./styles/bootstrap-ajustes.css";
+
+    /* Estructura principal. */
+    app-root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    }
+
+    main#contenido {
+    flex: 1;
+    }
+
+    .pagina-angular {
+    padding-block: 40px 60px;
+    }
+
+    /* Elementos contenedores de los componentes Angular. */
+    app-header,
+    app-footer,
+    app-inicio,
+    app-catalogo,
+    app-acceso,
+    app-carrito,
+    app-compras,
+    app-perfil,
+    app-administracion,
+    app-pedido-card {
+    display: block;
+    }
+
+    app-producto-card {
+    display: block;
+    height: 100%;
+    }
+
+    /* Imágenes de productos. */
+    .detalle-imagen {
+    width: 100%;
+    max-height: 460px;
+    object-fit: contain;
+    background: #f5ede1;
+    border-radius: 18px;
+    }
+
+    .vista-imagen-producto {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    }
+
+    /* Formularios y validaciones. */
+    .form-demo {
+    max-width: 780px;
+    margin: auto;
+    padding: 28px;
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    }
+
+    .campo-busqueda {
+    max-width: 400px;
+    }
+
+    .form-control.is-invalid {
+    background-image: none;
+    }
+
+    .reglas-clave li {
+    color: #b52b36;
+    }
+
+    .reglas-clave li.cumplida,
+    .regla-confirmacion.cumplida {
+    color: #146caa;
+    }
+
+    /* Tablas y navegación del panel. */
+    .tabla-responsive {
+    overflow: auto;
+    }
+
+    .panel-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+    }
+
+    .panel-nav button {
+    min-height: 44px;
+    }
+
+    /* Modal nativo y apariencia compartida con Bootstrap. */
+    .tf-dialog {
+    width: min(800px, calc(100% - 32px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    overflow: visible;
+    color: var(--azul);
+    background: transparent;
+    border: 0;
+    }
+
+    .tf-dialog::backdrop {
+    background: rgb(4 24 45 / 70%);
+    }
+
+    .tf-dialog .modal-dialog {
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    pointer-events: auto;
+    }
+
+    .tf-dialog .modal-content {
+    max-height: calc(100dvh - 32px);
+    color: var(--azul);
+    background: var(--crema);
+    border-radius: var(--radio);
+    }
+
+    .tf-dialog .modal-body {
+    overflow-y: auto;
+    }
+
+    .tf-dialog app-acceso .acceso-contenido {
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    }
+
+    #modal-acceso .tf-dialog {
+    width: min(700px, calc(100% - 32px));
+    }
+
+    /* Mantiene el tamaño natural de los botones de las tarjetas. */
+    .producto-contenido > .acceso-enviar,
+    .producto-contenido > .acceso-limpiar {
+    flex: 0 0 auto;
+    }
+
+    /* Adaptación a pantallas pequeñas. */
+    @media (max-width: 575.98px) {
+    .panel-cuenta {
+        padding: 18px;
+    }
+
+    .panel-nav {
+        gap: 8px;
+    }
+
+    .tf-dialog {
+        width: calc(100% - 16px);
+        max-height: calc(100dvh - 16px);
+    }
+
+    .tf-dialog .modal-content {
+        max-height: calc(100dvh - 16px);
+    }
+    }

@@ -1,0 +1,242 @@
+    <div
+    [class.container]="!modal"
+    [class.pagina-angular]="!modal"
+    >
+    <section
+        class="acceso-contenido"
+        [class.form-demo]="!modal"
+    >
+        <p
+        *ngIf="!modal"
+        class="acceso-etiqueta"
+        >
+        Bienvenido a TableFamily
+        </p>
+
+        <h1 *ngIf="!modal">
+        {{ titulo }}
+        </h1>
+
+        <p class="acceso-introduccion">
+        Un lugar para quienes disfrutan compartir una buena partida.
+        </p>
+
+        <div
+        class="acceso-opciones d-flex gap-2"
+        role="group"
+        aria-label="Tipo de formulario"
+        >
+        <button
+            class="btn opcion-acceso flex-fill"
+            type="button"
+            [class.seleccionada]="vista === 'login'"
+            [attr.aria-pressed]="vista === 'login'"
+            [disabled]="ocupado"
+            (click)="cambiar('login')"
+        >
+            Iniciar sesión
+        </button>
+
+        <button
+            class="btn opcion-acceso flex-fill"
+            type="button"
+            [class.seleccionada]="vista === 'registro'"
+            [attr.aria-pressed]="vista === 'registro'"
+            [disabled]="ocupado"
+            (click)="cambiar('registro')"
+        >
+            Abrir cuenta
+        </button>
+        </div>
+
+        <form
+        class="form-acceso row g-3"
+        [id]="'form-' + vista"
+        [formGroup]="formularioActual"
+        (ngSubmit)="enviar()"
+        novalidate
+        >
+        <ng-container *ngFor="let c of campos">
+            <div
+            *ngIf="campoVisible(c.id)"
+            class="campo-acceso col-12"
+            [class.col-md-6]="
+                vista === 'registro' &&
+                ['nombre', 'usuario', 'clave', 'confirmacion'].includes(c.id)
+            "
+            >
+            <label
+                class="form-label"
+                [for]="vista + '-' + c.id"
+            >
+                {{ c.label }}
+            </label>
+
+            <input
+                class="form-control"
+                [id]="vista + '-' + c.id"
+                [name]="c.id"
+                [type]="c.tipo"
+                [formControlName]="c.id"
+                [autocomplete]="
+                vista === 'login' && c.id === 'clave'
+                    ? 'current-password'
+                    : c.auto
+                "
+                [class.is-invalid]="!!error(c.id)"
+                [attr.aria-invalid]="!!error(c.id)"
+                [attr.aria-describedby]="'error-' + vista + '-' + c.id"
+                (input)="borrarMensaje()"
+            >
+
+            <div
+                class="invalid-feedback"
+                [id]="'error-' + vista + '-' + c.id"
+            >
+                {{ error(c.id) }}
+            </div>
+
+            <small
+                *ngIf="vista === 'registro' && c.id === 'nacimiento'"
+                class="form-text"
+            >
+                Debes tener al menos 13 años cumplidos.
+            </small>
+
+            <ul
+                *ngIf="vista === 'registro' && c.id === 'clave'"
+                class="reglas-clave"
+            >
+                <li
+                *ngFor="let regla of reglas"
+                [class.cumplida]="cumple(regla.id)"
+                >
+                <span
+                    class="regla-icono"
+                    aria-hidden="true"
+                >
+                    ○
+                </span>
+
+                {{ regla.texto }}
+                </li>
+            </ul>
+
+            <p
+                *ngIf="vista === 'registro' && c.id === 'confirmacion'"
+                class="regla-confirmacion"
+                [class.cumplida]="contrasenasCoinciden"
+            >
+                <span
+                class="regla-icono"
+                aria-hidden="true"
+                >
+                ○
+                </span>
+
+                Las contraseñas deben coincidir
+            </p>
+            </div>
+        </ng-container>
+
+        <div
+            class="col-12 acceso-acciones d-flex flex-wrap gap-2 mt-4"
+        >
+            <button
+            class="btn acceso-enviar"
+            type="submit"
+            [id]="
+                vista === 'registro'
+                ? 'boton-validar-registro'
+                : 'boton-acceso-enviar'
+            "
+            [disabled]="
+                ocupado ||
+                (vista === 'registro' && !registroValido)
+            "
+            >
+            {{
+                ocupado
+                ? 'Procesando…'
+                : vista === 'registro'
+                    ? 'Validar registro'
+                    : titulo
+            }}
+            </button>
+
+            <button
+            class="btn acceso-limpiar"
+            type="button"
+            [disabled]="ocupado"
+            (click)="limpiar()"
+            >
+            Limpiar
+            </button>
+        </div>
+
+        <div class="col-12">
+            <p
+            class="acceso-resultado"
+            role="status"
+            aria-live="polite"
+            [class.text-danger]="fallo"
+            >
+            {{ mensaje }}
+            </p>
+        </div>
+        </form>
+
+        <button
+        *ngIf="vista === 'login'"
+        class="btn enlace-recuperacion"
+        type="button"
+        [disabled]="ocupado"
+        (click)="cambiar('recuperacion')"
+        >
+        ¿Olvidaste tu contraseña?
+        </button>
+
+        <button
+        *ngIf="vista === 'recuperacion'"
+        class="btn enlace-recuperacion"
+        type="button"
+        [disabled]="ocupado"
+        (click)="cambiar('login')"
+        >
+        Volver a iniciar sesión
+        </button>
+
+        <details
+        *ngIf="vista === 'login'"
+        class="cuentas-demo"
+        >
+        <summary>Cuentas de prueba</summary>
+
+        <p>
+            Cliente: cliente / Cliente123
+            <br>
+            Administrador: admin / Admin123
+        </p>
+
+        <div class="d-flex gap-2 flex-wrap">
+            <button
+            class="btn acceso-limpiar"
+            type="button"
+            [disabled]="ocupado"
+            (click)="demo('cliente')"
+            >
+            Usar cliente
+            </button>
+
+            <button
+            class="btn acceso-limpiar"
+            type="button"
+            [disabled]="ocupado"
+            (click)="demo('admin')"
+            >
+            Usar administrador
+            </button>
+        </div>
+        </details>
+    </section>
+    </div>

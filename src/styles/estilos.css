@@ -1,0 +1,374 @@
+/* TableFamily — Variables, estilos generales, encabezado, pie, portal y animaciones comunes. */
+
+:root {
+    --azul: #082747;
+            --azul-profundo: #04182d;
+            --naranja: #ff7417;
+            --naranja-oscuro: #b84300;
+            --crema: #fff9f0;
+            --blanco: #ffffff;
+            --texto: #42566e;
+            --turquesa: #16a6a5;
+            --borde: #f0e6d8;
+            --radio: 18px;
+            --sombra: 0 10px 28px rgb(8 39 71 / 9%);
+            --ancho-contenido: 1240px;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+            background: var(--crema);
+            color: var(--azul);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+}
+
+a {
+    color: inherit;
+            text-decoration: none;
+}
+
+img {
+    display: block;
+            max-width: 100%;
+            height: auto;
+}
+
+h1, h2, h3, p {
+    margin-top: 0;
+}
+
+.contenedor {
+    width: min(var(--ancho-contenido), 90%);
+            margin-inline: auto;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--naranja);
+            outline-offset: 6px;
+}
+
+.saltar-contenido {
+    position: fixed;
+            top: 12px;
+            left: 12px;
+            z-index: 100;
+            padding: 12px 20px;
+            border-radius: 10px;
+            background: var(--azul);
+            color: var(--blanco);
+            transform: translateY(-180%);
+}
+
+.saltar-contenido:focus {
+    transform: translateY(0);
+}
+
+.etiqueta {
+    margin-bottom: 16px;
+            color: #ff9c50;
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+}
+
+h1 {
+    margin-bottom: 22px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(2.5rem, 4.5vw, 4.3rem);
+            line-height: 1.06;
+            letter-spacing: -1.5px;
+            text-wrap: balance;
+}
+
+.boton-principal {
+    display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 14px 29px;
+            border: 2px solid transparent;
+            border-radius: 999px;
+            background: var(--naranja);
+            color: var(--azul-profundo);
+            box-shadow: 0 8px 24px rgb(0 0 0 / 16%);
+            font-size: 1.05rem;
+            font-weight: 800;
+            transition: transform 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.boton-principal:hover {
+    transform: translateY(-3px);
+            background: #ff963e;
+            box-shadow: 0 12px 28px rgb(0 0 0 / 22%);
+}
+
+.boton-principal span {
+    font-size: 1.4rem;
+            line-height: 1;
+}
+
+.encabezado {
+    position: relative;
+            z-index: 2;
+            background: var(--crema);
+            box-shadow: 0 3px 18px rgb(8 39 71 / 5%);
+            animation: entrada-encabezado 600ms ease-out both;
+}
+
+.encabezado-contenido {
+    display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding-block: 17px 18px;
+}
+
+.marca {
+    display: block;
+            width: 270px;
+}
+
+.marca img {
+    width: 100%;
+}
+
+.menu {
+    display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 5px;
+            border: 1px solid #f3e5cf;
+            border-radius: 999px;
+            background: #f8efdf;
+}
+
+.menu-enlace {
+    min-width: 118px;
+            padding: 7px 22px;
+            border-radius: 999px;
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 700;
+            transition: background-color 200ms ease, color 200ms ease;
+}
+
+.menu-enlace:hover {
+    background: #ffe0bd;
+}
+
+.menu-enlace.activo {
+    background: var(--naranja);
+            color: var(--azul-profundo);
+            box-shadow: 0 4px 12px rgb(255 116 23 / 20%);
+}
+
+.encabezado::after {
+    content: "";
+            position: absolute;
+            left: 0;
+            bottom: -29px;
+            width: 100%;
+            height: 30px;
+            background: var(--crema);
+            border-radius: 0 0 50% 50% / 0 0 100% 100%;
+            pointer-events: none;
+}
+
+.portal-categoria {
+    position: fixed;
+            z-index: 9999;
+            overflow: hidden;
+            pointer-events: auto;
+            background-color: var(--azul);
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 0 60px rgb(0 0 0 / 25%);
+}
+
+.portal-categoria::before {
+    content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient( 180deg, transparent 20%, rgb(4 24 45 / 75%) 100% );
+}
+
+.portal-mensaje {
+    position: absolute;
+            inset: 0;
+            display: grid;
+            place-content: center;
+            padding: 24px;
+            color: white;
+            text-align: center;
+            text-shadow: 0 3px 20px rgb(0 0 0 / 60%);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(1.8rem, 5vw, 4rem);
+            font-weight: bold;
+            animation: mensaje-portal 750ms ease both;
+}
+
+.pie {
+    padding-block: 22px;
+            background: var(--azul);
+            color: var(--blanco);
+}
+
+.pie-contenido {
+    display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px 32px;
+            text-align: center;
+}
+
+.pie p {
+    margin: 0;
+}
+
+.pie strong {
+    font-size: 1.1rem;
+}
+
+.pie-separador {
+    margin-inline: 10px;
+            color: var(--naranja);
+}
+
+.pie a {
+    color: #fbd9b5;
+            font-size: 0.9rem;
+}
+
+.pie a:hover {
+    text-decoration: underline;
+}
+
+@keyframes entrada-encabezado {
+    from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+}
+
+@keyframes revelar-texto {
+    from {
+                opacity: 0;
+                transform: translateX(-35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+}
+
+@keyframes balancear-nota {
+    0% {
+                opacity: 0;
+                transform: translateY(15px) rotate(5deg);
+            }
+
+            60% {
+                opacity: 1;
+                transform: translateY(0) rotate(-8deg);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) rotate(-5deg);
+            }
+}
+
+@keyframes subir-tarjeta {
+    from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+}
+
+@keyframes mensaje-portal {
+    0%, 35% {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+}
+
+@media (max-width: 650px) {
+    .encabezado-contenido {
+        padding-block: 14px;
+    }
+
+    .marca {
+        width: 230px;
+    }
+
+    .menu-enlace {
+        min-width: 110px;
+                    padding-inline: 18px;
+    }
+
+    h1 {
+        font-size: clamp(2.4rem, 9vw, 3.2rem);
+                    letter-spacing: -1px;
+    }
+
+    .etiqueta {
+        font-size: 0.73rem;
+                    letter-spacing: 1.4px;
+    }
+
+    .boton-principal {
+        padding: 13px 23px;
+                    font-size: 1rem;
+    }
+
+    .pie-contenido {
+        flex-direction: column;
+    }
+
+    .encabezado::after {
+        height: 18px;
+                    bottom: -17px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation: none !important;
+                    transition: none !important;
+    }
+
+    .portal-mensaje {
+        animation: none;
+    }
+}

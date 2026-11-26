@@ -1,0 +1,730 @@
+    <div class="contenedor container pagina-cuenta">
+    <p class="etiqueta">Administración</p>
+
+    <h1>Panel de TableFamily</h1>
+
+    <p class="aviso-cuenta">
+        Gestiona los juegos, sus promociones y el inventario de TableFamily.
+    </p>
+
+    <div class="row g-4 mb-4">
+        <div class="col-12 col-md-6">
+        <div class="panel-cuenta">
+            <h2>Juegos publicados</h2>
+            <p class="dato-panel mb-0">{{ activos }}</p>
+        </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+        <div class="panel-cuenta">
+            <h2>Cuentas registradas</h2>
+            <p class="dato-panel mb-0">{{ tienda.cuentas.length }}</p>
+        </div>
+        </div>
+    </div>
+
+    <p class="aviso-cuenta mb-4">
+        {{ tienda.inventario.length }} juegos en inventario ·
+        {{ tienda.inventario.length - activos }} retirados.
+    </p>
+
+    <p
+        role="status"
+        aria-live="polite"
+        [class.text-danger]="fallo"
+    >
+        {{ mensaje }}
+    </p>
+
+    <!-- Productos e inventario. -->
+    <section class="panel-cuenta mb-4">
+        <div
+        class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4"
+        >
+        <div>
+            <h2>Productos e inventario</h2>
+
+            <p class="aviso-cuenta mb-0">
+            Los cambios se reflejan en las categorías de la tienda.
+            </p>
+        </div>
+
+        <button
+            class="btn acceso-enviar flex-grow-0"
+            type="button"
+            (click)="abrir()"
+        >
+            Agregar juego
+        </button>
+        </div>
+
+        <div class="row g-3 mb-4">
+        <div class="col-12 col-md-6">
+            <label for="buscar-producto" class="form-label">
+            Buscar juego
+            </label>
+
+            <input
+            id="buscar-producto"
+            class="form-control"
+            type="text"
+            [(ngModel)]="busqueda"
+            >
+        </div>
+
+        <div class="col-6 col-md-3">
+            <label for="filtro-categoria" class="form-label">
+            Categoría
+            </label>
+
+            <select
+            id="filtro-categoria"
+            class="form-select"
+            [(ngModel)]="categoria"
+            >
+            <option value="">Todas</option>
+
+            <option
+                *ngFor="let c of categorias"
+                [value]="c.id"
+            >
+                {{ c.nombre }}
+            </option>
+            </select>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <label for="filtro-estado" class="form-label">
+            Estado
+            </label>
+
+            <select
+            id="filtro-estado"
+            class="form-select"
+            [(ngModel)]="estado"
+            >
+            <option value="todos">Todos</option>
+            <option value="publicados">Publicados</option>
+            <option value="retirados">Retirados</option>
+            </select>
+        </div>
+        </div>
+
+        <div
+        class="table-responsive"
+        tabindex="0"
+        role="region"
+        aria-label="Inventario de juegos"
+        >
+        <table class="table tabla-panel">
+            <thead>
+            <tr>
+                <th scope="col">Juego</th>
+                <th scope="col">Categoría</th>
+                <th scope="col">Precio normal</th>
+                <th scope="col">Descuento</th>
+                <th scope="col">Precio final</th>
+                <th scope="col">Stock</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Acciones</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr *ngFor="let p of productos">
+                <td>{{ p.nombre }}</td>
+                <td>{{ p.categoria }}</td>
+                <td>{{ tienda.moneda(p.precio) }}</td>
+                <td>{{ p.descuento }} %</td>
+                <td>{{ tienda.moneda(tienda.precioFinal(p)) }}</td>
+
+                <td [class.stock-agotado]="p.stock === 0">
+                {{ p.stock }}
+                </td>
+
+                <td>
+                {{ p.activo ? 'Publicado' : 'Retirado' }}
+                </td>
+
+                <td>
+                <div class="acciones-producto">
+                    <button
+                    class="btn btn-sm acceso-limpiar"
+                    type="button"
+                    [attr.aria-label]="'Editar ' + p.nombre"
+                    (click)="abrir(p)"
+                    >
+                    Editar
+                    </button>
+
+                    <button
+                    class="btn btn-sm acceso-limpiar"
+                    type="button"
+                    [attr.aria-label]="
+                        (p.activo ? 'Retirar ' : 'Publicar ') + p.nombre
+                    "
+                    (click)="
+                        pendiente = {
+                        tipo: 'producto',
+                        id: p.id,
+                        activo: !p.activo,
+                        nombre: p.nombre
+                        }
+                    "
+                    >
+                    {{ p.activo ? 'Retirar' : 'Publicar' }}
+                    </button>
+                </div>
+                </td>
+            </tr>
+
+            <tr *ngIf="!productos.length">
+                <td colspan="8">
+                No hay juegos que coincidan con los filtros.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        </div>
+    </section>
+
+    <!-- Usuarios. -->
+    <section class="panel-cuenta">
+        <h2>Usuarios</h2>
+
+        <p class="aviso-cuenta">
+        Edita los datos de clientes o cambia el estado de sus cuentas.
+        Las compras se conservan.
+        </p>
+
+        <div
+        class="table-responsive"
+        tabindex="0"
+        role="region"
+        aria-label="Usuarios registrados"
+        >
+        <table class="table tabla-panel">
+            <thead>
+            <tr>
+                <th scope="col">Nombre</th>
+                <th scope="col">Usuario</th>
+                <th scope="col">Correo</th>
+                <th scope="col">Rol</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Acciones</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr *ngFor="let u of tienda.cuentas">
+                <td>{{ u.nombre }}</td>
+                <td>{{ u.usuario }}</td>
+                <td>{{ u.correo }}</td>
+                <td>{{ u.rol }}</td>
+                <td>{{ u.activo ? 'Activo' : 'Inactivo' }}</td>
+
+                <td>
+                <div
+                    *ngIf="u.rol === 'cliente'; else admin"
+                    class="acciones-producto"
+                >
+                    <button
+                    class="btn btn-sm acceso-limpiar"
+                    type="button"
+                    [attr.aria-label]="'Editar cliente ' + u.usuario"
+                    (click)="editarCliente(u)"
+                    >
+                    Editar
+                    </button>
+
+                    <button
+                    class="btn btn-sm acceso-limpiar"
+                    type="button"
+                    (click)="
+                        pendiente = {
+                        tipo: 'usuario',
+                        id: u.id,
+                        activo: !u.activo,
+                        nombre: u.usuario
+                        }
+                    "
+                    >
+                    {{ u.activo ? 'Desactivar' : 'Activar' }}
+                    </button>
+                </div>
+
+                <ng-template #admin>
+                    Administrador
+                </ng-template>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        </div>
+    </section>
+
+    <!-- Pedidos e informes. -->
+    <section class="panel-cuenta mt-4">
+        <div
+        class="d-flex flex-wrap justify-content-between gap-3 align-items-end mb-4"
+        >
+        <h2>Pedidos de la tienda</h2>
+
+        <div>
+            <label for="mes" class="form-label">
+            Período (vacío para todos)
+            </label>
+
+            <input
+            id="mes"
+            class="form-control"
+            type="month"
+            [(ngModel)]="mes"
+            >
+        </div>
+
+        <button
+            class="btn acceso-limpiar"
+            type="button"
+            (click)="exportar()"
+        >
+            Descargar CSV
+        </button>
+        </div>
+
+        <p
+        *ngIf="!pedidosMes.length"
+        class="aviso-cuenta"
+        >
+        Todavía no hay pedidos confirmados en este período.
+        </p>
+
+        <app-pedido-card
+        *ngFor="let p of pedidosMes"
+        [pedido]="p"
+        [administrador]="true"
+        ></app-pedido-card>
+
+        <h2 class="mt-4">Informe de ventas</h2>
+
+        <p>
+        <strong>Ventas: {{ tienda.moneda(ventas) }}</strong>
+        · {{ pedidosMes.length }} pedidos
+        · {{ unidades }} juegos vendidos
+        </p>
+
+        <h3>Productos más vendidos</h3>
+
+        <div class="table-responsive">
+        <table class="table">
+            <thead>
+            <tr>
+                <th scope="col">Juego</th>
+                <th scope="col">Unidades</th>
+                <th scope="col">Ventas</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr *ngFor="let p of masVendidos">
+                <td>{{ p.nombre }}</td>
+                <td>{{ p.cantidad }}</td>
+                <td>{{ tienda.moneda(p.total) }}</td>
+            </tr>
+
+            <tr *ngIf="!masVendidos.length">
+                <td colspan="3">
+                No hay ventas en este período.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        </div>
+    </section>
+    </div>
+
+    <!-- Formulario reactivo de productos. -->
+    <app-modal
+    *ngIf="editor"
+    [titulo]="id ? 'Editar juego' : 'Agregar juego'"
+    (cerrar)="cerrarEditor()"
+    >
+    <form
+        class="row g-3"
+        [formGroup]="formularioProducto"
+        (ngSubmit)="guardar()"
+        novalidate
+    >
+        <div class="col-12 col-md-6">
+        <label for="editor-nombre" class="form-label">
+            Nombre
+        </label>
+
+        <input
+            id="editor-nombre"
+            class="form-control"
+            type="text"
+            formControlName="nombre"
+            maxlength="100"
+            [class.is-invalid]="!!errorProducto('nombre')"
+            [attr.aria-invalid]="!!errorProducto('nombre')"
+            aria-describedby="error-editor-nombre"
+            (input)="borrarResultadoProducto()"
+        >
+
+        <div id="error-editor-nombre" class="invalid-feedback">
+            {{ errorProducto('nombre') }}
+        </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+        <label for="editor-categoria" class="form-label">
+            Categoría
+        </label>
+
+        <select
+            id="editor-categoria"
+            class="form-select"
+            formControlName="categoria"
+            [class.is-invalid]="!!errorProducto('categoria')"
+            [attr.aria-invalid]="!!errorProducto('categoria')"
+            aria-describedby="error-editor-categoria"
+            (change)="borrarResultadoProducto()"
+        >
+            <option
+            *ngFor="let c of categorias"
+            [value]="c.id"
+            >
+            {{ c.nombre }}
+            </option>
+        </select>
+
+        <div id="error-editor-categoria" class="invalid-feedback">
+            {{ errorProducto('categoria') }}
+        </div>
+        </div>
+
+        <div class="col-12">
+        <label for="editor-descripcion" class="form-label">
+            Descripción
+        </label>
+
+        <textarea
+            id="editor-descripcion"
+            class="form-control"
+            formControlName="descripcion"
+            rows="3"
+            maxlength="1000"
+            [class.is-invalid]="!!errorProducto('descripcion')"
+            [attr.aria-invalid]="!!errorProducto('descripcion')"
+            aria-describedby="error-editor-descripcion"
+            (input)="borrarResultadoProducto()"
+        ></textarea>
+
+        <div id="error-editor-descripcion" class="invalid-feedback">
+            {{ errorProducto('descripcion') }}
+        </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+        <label for="editor-precio" class="form-label">
+            Precio normal
+        </label>
+
+        <input
+            id="editor-precio"
+            class="form-control"
+            type="number"
+            formControlName="precio"
+            min="1"
+            max="1000000000"
+            step="1"
+            [class.is-invalid]="!!errorProducto('precio')"
+            [attr.aria-invalid]="!!errorProducto('precio')"
+            aria-describedby="error-editor-precio"
+            (input)="borrarResultadoProducto()"
+        >
+
+        <div id="error-editor-precio" class="invalid-feedback">
+            {{ errorProducto('precio') }}
+        </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+        <label for="editor-descuento" class="form-label">
+            Descuento (%)
+        </label>
+
+        <input
+            id="editor-descuento"
+            class="form-control"
+            type="number"
+            formControlName="descuento"
+            min="0"
+            max="100"
+            step="1"
+            [class.is-invalid]="!!errorProducto('descuento')"
+            [attr.aria-invalid]="!!errorProducto('descuento')"
+            aria-describedby="error-editor-descuento"
+            (input)="borrarResultadoProducto()"
+        >
+
+        <div id="error-editor-descuento" class="invalid-feedback">
+            {{ errorProducto('descuento') }}
+        </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+        <label for="editor-stock" class="form-label">
+            Stock
+        </label>
+
+        <input
+            id="editor-stock"
+            class="form-control"
+            type="number"
+            formControlName="stock"
+            min="0"
+            max="1000000"
+            step="1"
+            [class.is-invalid]="!!errorProducto('stock')"
+            [attr.aria-invalid]="!!errorProducto('stock')"
+            aria-describedby="error-editor-stock"
+            (input)="borrarResultadoProducto()"
+        >
+
+        <div id="error-editor-stock" class="invalid-feedback">
+            {{ errorProducto('stock') }}
+        </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+        <label for="editor-imagen" class="form-label">
+            Imagen del proyecto
+        </label>
+
+        <select
+            id="editor-imagen"
+            class="form-select"
+            formControlName="imagen"
+            [class.is-invalid]="!!errorProducto('imagen')"
+            [attr.aria-invalid]="!!errorProducto('imagen')"
+            aria-describedby="error-editor-imagen"
+            (change)="borrarResultadoProducto()"
+        >
+            <option value="">Seleccionar imagen</option>
+
+            <option
+            *ngFor="let imagen of imagenes"
+            [value]="imagen.ruta"
+            >
+            {{ imagen.nombre }}
+            </option>
+
+            <option
+            *ngIf="edicion.imagen.startsWith('data:')"
+            [value]="edicion.imagen"
+            >
+            Foto subida desde el computador
+            </option>
+        </select>
+
+        <div id="error-editor-imagen" class="invalid-feedback">
+            {{ errorProducto('imagen') }}
+        </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+        <label for="archivo-imagen" class="form-label">
+            O subir foto desde tu computador
+        </label>
+
+        <input
+            id="archivo-imagen"
+            class="form-control"
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            aria-describedby="ayuda-archivo-imagen estado-archivo-imagen"
+            (change)="subir($event)"
+        >
+
+        <small id="ayuda-archivo-imagen" class="form-text">
+            PNG, JPG o WebP, hasta 5 MB.
+        </small>
+
+        <p
+            id="estado-archivo-imagen"
+            class="mt-2 mb-0"
+            role="status"
+            aria-live="polite"
+        >
+            {{ fotoEstado }}
+        </p>
+        </div>
+
+        <div class="col-12 d-flex flex-wrap gap-3 align-items-center">
+        <img
+            *ngIf="edicion.imagen"
+            class="vista-imagen-producto"
+            [src]="edicion.imagen"
+            [alt]="edicion.nombre || 'Vista previa del juego'"
+        >
+
+        <p class="mb-0">
+            Precio final:
+            <strong>
+            {{ tienda.moneda(tienda.precioFinal(edicion)) }}
+            </strong>
+        </p>
+        </div>
+
+        <div class="col-12 d-flex flex-wrap gap-2 mt-4">
+        <button
+            class="btn acceso-enviar"
+            type="submit"
+            [disabled]="fotoPendiente"
+        >
+            {{ fotoPendiente ? 'Preparando foto…' : 'Guardar juego' }}
+        </button>
+
+        <button
+            class="btn acceso-limpiar"
+            type="button"
+            (click)="limpiarProducto()"
+        >
+            Limpiar
+        </button>
+
+        <button
+            class="btn acceso-limpiar"
+            type="button"
+            (click)="cerrarEditor()"
+        >
+            Cancelar
+        </button>
+        </div>
+
+        <p
+        class="col-12 text-danger mb-0"
+        role="status"
+        aria-live="polite"
+        >
+        {{ resultado }}
+        </p>
+    </form>
+    </app-modal>
+
+    <!-- Formulario reactivo de clientes. -->
+    <app-modal
+    *ngIf="cliente"
+    titulo="Editar cliente"
+    (cerrar)="cliente = null"
+    >
+    <form
+        class="row g-3"
+        [formGroup]="formularioCliente"
+        (ngSubmit)="guardarCliente()"
+        novalidate
+    >
+        <div
+        *ngFor="let c of camposCliente"
+        class="col-12"
+        [class.col-md-6]="c.id !== 'direccion'"
+        >
+        <label
+            class="form-label"
+            [for]="'cliente-' + c.id"
+        >
+            {{ c.label }}
+        </label>
+
+        <input
+            class="form-control"
+            [id]="'cliente-' + c.id"
+            [type]="c.tipo"
+            [formControlName]="c.id"
+            [class.is-invalid]="!!errorCliente(c.id)"
+            [attr.aria-invalid]="!!errorCliente(c.id)"
+            [attr.aria-describedby]="'error-cliente-' + c.id"
+            (input)="borrarMensajeCliente()"
+        >
+
+        <div
+            class="invalid-feedback"
+            [id]="'error-cliente-' + c.id"
+        >
+            {{ errorCliente(c.id) }}
+        </div>
+
+        <small
+            *ngIf="c.id === 'nacimiento'"
+            class="form-text"
+        >
+            Debe tener al menos 13 años cumplidos.
+        </small>
+        </div>
+
+        <div class="col-12 d-flex flex-wrap gap-2 mt-4">
+        <button class="btn acceso-enviar" type="submit">
+            Guardar cliente
+        </button>
+
+        <button
+            class="btn acceso-limpiar"
+            type="button"
+            (click)="limpiarCliente()"
+        >
+            Limpiar
+        </button>
+
+        <button
+            class="btn acceso-limpiar"
+            type="button"
+            (click)="cliente = null"
+        >
+            Cancelar
+        </button>
+        </div>
+
+        <p
+        class="col-12 text-danger mb-0"
+        role="status"
+        aria-live="polite"
+        >
+        {{ mensajeCliente }}
+        </p>
+    </form>
+    </app-modal>
+
+    <!-- Confirmación de cambios de estado. -->
+    <app-modal
+    *ngIf="pendiente as p"
+    titulo="Confirmar cambio"
+    (cerrar)="pendiente = null"
+    >
+    <p>
+        ¿{{
+        p.tipo === 'producto'
+            ? (p.activo ? 'Publicar' : 'Retirar')
+            : (p.activo ? 'Activar' : 'Desactivar')
+        }} “{{ p.nombre }}”? Sus datos se conservarán.
+    </p>
+
+    <div class="d-flex flex-wrap gap-2">
+        <button
+        class="btn acceso-enviar"
+        type="button"
+        (click)="confirmarEstado()"
+        >
+        Confirmar
+        </button>
+
+        <button
+        class="btn acceso-limpiar"
+        type="button"
+        (click)="pendiente = null"
+        >
+        Cancelar
+        </button>
+    </div>
+    </app-modal>

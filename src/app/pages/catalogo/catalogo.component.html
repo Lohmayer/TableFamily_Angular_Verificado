@@ -1,0 +1,9 @@
+<ng-container *ngIf="categoria as c; else noCategoria">
+<section [class]="'cabecera-categoria cabecera-'+c.id"><div class="contenedor container"><p class="etiqueta">{{c.etiqueta}}</p><h1>{{c.titulo}}</h1><p class="introduccion-categoria">{{c.descripcion}}</p></div></section>
+<div class="contenedor container catalogo-categoria"><nav class="navegacion-categorias" aria-label="Categorías"><a *ngFor="let item of categorias" [routerLink]="['/categoria',item.id]" routerLinkActive="categoria-actual" ariaCurrentWhenActive="page">{{item.nombre}}</a></nav>
+<div class="encabezado-catalogo"><div><p class="etiqueta">Elige tu próxima partida</p><h2>Nuestros juegos</h2></div><p>{{productos.length}} juegos disponibles</p></div>
+<label for="buscar" class="form-label">Buscar en esta categoría</label><input id="buscar" class="form-control campo-busqueda mb-4" [(ngModel)]="busqueda" placeholder="Nombre del juego">
+<div class="grilla-productos row g-4"><div *ngFor="let p of filtrados" class="col-12 col-md-6 col-lg-4"><app-producto-card [producto]="p" /></div></div>
+<p *ngIf="filtrados.length === 0" role="status">No encontramos juegos con ese nombre.</p><p class="nota-catalogo">Catálogo de demostración. Precios de ejemplo en pesos chilenos.</p>
+<div class="regreso-catalogo"><a class="boton-principal" routerLink="/" fragment="categorias">← Volver a las categorías</a></div></div></ng-container>
+<ng-template #noCategoria><div class="container pagina-angular"><h1>Categoría no encontrada</h1><a routerLink="/">Volver al inicio</a></div></ng-template>
