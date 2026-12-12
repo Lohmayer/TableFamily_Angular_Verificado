@@ -151,8 +151,8 @@
         <h3>Description</h3>
     </p>
     <p class="comment">
-        <p>Administra el inventario, los clientes y los informes de ventas.</p>
-<p>Los datos se consultan y modifican mediante TiendaService.</p>
+        <p>Administra productos de la API, clientes
+e informes de la simulación.</p>
 
     </p>
 
@@ -271,6 +271,10 @@
                         <ul class="index-list">
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#actualizandoEstado" >actualizandoEstado</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#busqueda" >busqueda</a>
                             </li>
                             <li>
@@ -300,6 +304,14 @@
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#editor" >editor</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#eliminacion" >eliminacion</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#eliminando" >eliminando</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
@@ -340,6 +352,10 @@
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#guardando" >guardando</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#id" >id</a>
                             </li>
                             <li>
@@ -361,6 +377,14 @@
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#resultado" >resultado</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#resultadoEliminacion" >resultadoEliminacion</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#resultadoEstado" >resultadoEstado</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
@@ -407,6 +431,20 @@
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#cerrarEliminacion" >cerrarEliminacion</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#cerrarEstado" >cerrarEstado</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#confirmarEliminacion" >confirmarEliminacion</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Async</span>
                                 <a href="#confirmarEstado" >confirmarEstado</a>
                             </li>
                             <li>
@@ -427,6 +465,7 @@
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Async</span>
                                 <a href="#guardar" >guardar</a>
                             </li>
                             <li>
@@ -443,11 +482,33 @@
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#mensajeError" >mensajeError</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#mesLocal" >mesLocal</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#nuevo" >nuevo</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#recargarProductos" >recargarProductos</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#solicitarCambioProducto" >solicitarCambioProducto</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#solicitarCambioUsuario" >solicitarCambioUsuario</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#solicitarEliminacion" >solicitarEliminacion</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
@@ -472,6 +533,10 @@
                     </td>
                     <td class="col-md-9">
                         <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#ocupado" >ocupado</a>
+                            </li>
                             <li>
                                 <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
                                 <a href="#edicion" >edicion</a>
@@ -541,15 +606,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="425"
-                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:425</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="474"
+                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:474</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Abre el editor con un producto existente o uno nuevo.</p>
+                        <div class="io-description"><p>Abre el editor para crear o modificar un juego.</p>
 </div>
 
                             <div class="io-description">
@@ -561,7 +626,6 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
-                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -576,10 +640,6 @@
                                             </td>
 
 
-                                            <td>
-                                                    <p>Producto que se desea editar, si corresponde.</p>
-
-                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -615,8 +675,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="624"
-                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:624</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="714"
+                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:714</a></div>
                         </td>
                     </tr>
 
@@ -652,8 +712,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="464"
-                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:464</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="527"
+                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:527</a></div>
                         </td>
                     </tr>
 
@@ -689,8 +749,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="440"
-                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:440</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="496"
+                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:496</a></div>
                         </td>
                     </tr>
 
@@ -710,24 +770,24 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
-                    <a name="confirmarEstado"></a>
+                    <a name="cerrarEliminacion"></a>
                     <span class="name">
-                        <span ><b>confirmarEstado</b></span>
-                        <a href="#confirmarEstado"><span class="icon ion-ios-link"></span></a>
+                        <span ><b>cerrarEliminacion</b></span>
+                        <a href="#cerrarEliminacion"><span class="icon ion-ios-link"></span></a>
                     </span>
                 </td>
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>confirmarEstado()</code>
+<code>cerrarEliminacion()</code>
                 </td>
             </tr>
 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="686"
-                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:686</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="872"
+                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:872</a></div>
                         </td>
                     </tr>
 
@@ -737,6 +797,126 @@
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cerrarEstado"></a>
+                    <span class="name">
+                        <span ><b>cerrarEstado</b></span>
+                        <a href="#cerrarEstado"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cerrarEstado()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="806"
+                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:806</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="confirmarEliminacion"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>confirmarEliminacion</b></span>
+                        <a href="#confirmarEliminacion"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>confirmarEliminacion()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="884"
+                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:884</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Ejecuta DELETE después de confirmar la eliminación.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;void&gt;</code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="confirmarEstado"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>confirmarEstado</b></span>
+                        <a href="#confirmarEstado"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>confirmarEstado()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="819"
+                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:819</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Espera el cambio de publicación.
+Mantiene la confirmación abierta si falla.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;void&gt;</code>
 
                         </div>
                 </td>
@@ -763,8 +943,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="605"
-                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:605</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="691"
+                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:691</a></div>
                         </td>
                     </tr>
 
@@ -830,8 +1010,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="628"
-                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:628</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="718"
+                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:718</a></div>
                         </td>
                     </tr>
 
@@ -897,8 +1077,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="468"
-                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:468</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="531"
+                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:531</a></div>
                         </td>
                     </tr>
 
@@ -964,15 +1144,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="717"
-                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:717</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="916"
+                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:916</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Descarga los pedidos del período seleccionado como archivo CSV.</p>
+                        <div class="io-description"><p>Descarga los pedidos del período como archivo CSV.</p>
 </div>
 
                         <div class="io-description">
@@ -989,6 +1169,7 @@
                 <td class="col-md-4">
                     <a name="guardar"></a>
                     <span class="name">
+                            <span class="modifier">Async</span>
                         <span ><b>guardar</b></span>
                         <a href="#guardar"><span class="icon ion-ios-link"></span></a>
                     </span>
@@ -996,26 +1177,29 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>guardar()</code>
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>guardar()</code>
                 </td>
             </tr>
 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="519"
-                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:519</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="589"
+                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:589</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Guarda un juego cuando todos sus controles son válidos.</p>
+                        <div class="io-description"><p>Espera el POST o PUT antes de cerrar el editor.</p>
+<p>Si la API falla, conserva el formulario
+para corregir o reintentar.</p>
 </div>
 
                         <div class="io-description">
-                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+                            <b>Returns : </b>    <code>Promise&lt;void&gt;</code>
 
                         </div>
                 </td>
@@ -1042,16 +1226,14 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="656"
-                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:656</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="746"
+                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:746</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Actualiza los datos válidos del cliente seleccionado.</p>
-</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -1081,8 +1263,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="619"
-                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:619</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="709"
+                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:709</a></div>
                         </td>
                     </tr>
 
@@ -1118,8 +1300,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="447"
-                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:447</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="506"
+                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:506</a></div>
                         </td>
                     </tr>
 
@@ -1131,6 +1313,87 @@
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
 
                         </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="mensajeError"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>mensajeError</b></span>
+                        <a href="#mensajeError"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>mensajeError(error: unknown, alternativa: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="962"
+                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:962</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>error</td>
+                                            <td>
+                                                        <code>unknown</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>alternativa</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -1155,8 +1418,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="338"
-                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:338</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="372"
+                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:372</a></div>
                         </td>
                     </tr>
 
@@ -1222,8 +1485,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="406"
-                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:406</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="457"
+                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:457</a></div>
                         </td>
                     </tr>
 
@@ -1235,6 +1498,251 @@
                             <b>Returns : </b>        <code><a href="../interfaces/Producto.html" target="_self" >Producto</a></code>
 
                         </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="recargarProductos"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>recargarProductos</b></span>
+                        <a href="#recargarProductos"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>recargarProductos()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="435"
+                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:435</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Permite reintentar la carga del catálogo.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;void&gt;</code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="solicitarCambioProducto"></a>
+                    <span class="name">
+                        <span ><b>solicitarCambioProducto</b></span>
+                        <a href="#solicitarCambioProducto"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>solicitarCambioProducto(producto: <a href="../interfaces/Producto.html" target="_self">Producto</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="776"
+                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:776</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>producto</td>
+                                            <td>
+                                                            <code><a href="../interfaces/Producto.html" target="_self" >Producto</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="solicitarCambioUsuario"></a>
+                    <span class="name">
+                        <span ><b>solicitarCambioUsuario</b></span>
+                        <a href="#solicitarCambioUsuario"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>solicitarCambioUsuario(usuario: <a href="../interfaces/Cuenta.html" target="_self">Cuenta</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="791"
+                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:791</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>usuario</td>
+                                            <td>
+                                                            <code><a href="../interfaces/Cuenta.html" target="_self" >Cuenta</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="solicitarEliminacion"></a>
+                    <span class="name">
+                        <span ><b>solicitarEliminacion</b></span>
+                        <a href="#solicitarEliminacion"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>solicitarEliminacion(producto: <a href="../interfaces/Producto.html" target="_self">Producto</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="863"
+                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:863</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Prepara una confirmación independiente
+de retirar o publicar.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>producto</td>
+                                            <td>
+                                                            <code><a href="../interfaces/Producto.html" target="_self" >Producto</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -1261,17 +1769,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="557"
-                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:557</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="643"
+                                    class="link-to-prism">src/app/pages/administracion/administracion.component.ts:643</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Prepara una imagen seleccionada desde el computador.</p>
-<p>Una respuesta antigua se descarta si el editor fue cerrado,
-limpiado o se seleccionó otra imagen.</p>
+                        <div class="io-description"><p>Descarta respuestas de imágenes que ya no
+corresponden al editor actual.</p>
 </div>
 
                             <div class="io-description">
@@ -1283,7 +1790,6 @@ limpiado o se seleccionó otra imagen.</p>
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
-                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -1298,10 +1804,6 @@ limpiado o se seleccionó otra imagen.</p>
                                             </td>
 
 
-                                            <td>
-                                                    <p>Cambio del campo de archivo.</p>
-
-                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1328,6 +1830,37 @@ limpiado o se seleccionó otra imagen.</p>
         <tbody>
             <tr>
                 <td class="col-md-4">
+                    <a name="actualizandoEstado"></a>
+                    <span class="name">
+                        <span ><b>actualizandoEstado</b></span>
+                        <a href="#actualizandoEstado"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="171" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:171</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
                     <a name="busqueda"></a>
                     <span class="name">
                         <span ><b>busqueda</b></span>
@@ -1348,7 +1881,7 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="142" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:142</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="150" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:150</a></div>
                         </td>
                     </tr>
 
@@ -1406,7 +1939,7 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="165" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:165</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="180" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:180</a></div>
                         </td>
                     </tr>
 
@@ -1437,7 +1970,7 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="143" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:143</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="151" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:151</a></div>
                         </td>
                     </tr>
 
@@ -1469,7 +2002,7 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="129" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:129</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="134" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:134</a></div>
                         </td>
                     </tr>
 
@@ -1500,7 +2033,7 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="158" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:158</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="167" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:167</a></div>
                         </td>
                     </tr>
 
@@ -1528,12 +2061,14 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Default value : </i><code>inject(ChangeDetectorRef)</code>
+                        <i>Default value : </i><code>inject(
+        ChangeDetectorRef
+    )</code>
                     </td>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="132" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:132</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="138" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:138</a></div>
                         </td>
                     </tr>
 
@@ -1564,7 +2099,69 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="149" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:149</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="157" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:157</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="eliminacion"></a>
+                    <span class="name">
+                        <span ><b>eliminacion</b></span>
+                        <a href="#eliminacion"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/Producto.html" target="_self" >Producto | null</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="174" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:174</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="eliminando"></a>
+                    <span class="name">
+                        <span ><b>eliminando</b></span>
+                        <a href="#eliminando"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="175" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:175</a></div>
                         </td>
                     </tr>
 
@@ -1595,7 +2192,7 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="144" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:144</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="152" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:152</a></div>
                         </td>
                     </tr>
 
@@ -1626,7 +2223,7 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="147" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:147</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="155" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:155</a></div>
                         </td>
                     </tr>
 
@@ -1659,7 +2256,7 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="131" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:131</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="136" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:136</a></div>
                         </td>
                     </tr>
 
@@ -1694,6 +2291,7 @@ limpiado o se seleccionó otra imagen.</p>
             Validators.pattern(/\S/)
         ]
         ],
+
         usuario: [
         &#x27;&#x27;,
         [
@@ -1701,6 +2299,7 @@ limpiado o se seleccionó otra imagen.</p>
             Validators.pattern(/\S/)
         ]
         ],
+
         correo: [
         &#x27;&#x27;,
         [
@@ -1708,6 +2307,7 @@ limpiado o se seleccionó otra imagen.</p>
             Validators.email
         ]
         ],
+
         nacimiento: [
         &#x27;&#x27;,
         [
@@ -1715,13 +2315,14 @@ limpiado o se seleccionó otra imagen.</p>
             edadValida
         ]
         ],
+
         direccion: [&#x27;&#x27;]
     })</code>
                     </td>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="255" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:255</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="278" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:278</a></div>
                         </td>
                     </tr>
 
@@ -1750,6 +2351,7 @@ limpiado o se seleccionó otra imagen.</p>
                     <td class="col-md-4">
                         <i>Default value : </i><code>this.fb.nonNullable.group({
         id: [&#x27;&#x27;],
+
         nombre: [
         &#x27;&#x27;,
         [
@@ -1758,6 +2360,7 @@ limpiado o se seleccionó otra imagen.</p>
             Validators.maxLength(100)
         ]
         ],
+
         categoria: [
         &#x27;estrategia&#x27;,
         [
@@ -1765,6 +2368,7 @@ limpiado o se seleccionó otra imagen.</p>
             categoriaValida
         ]
         ],
+
         descripcion: [
         &#x27;&#x27;,
         [
@@ -1773,6 +2377,7 @@ limpiado o se seleccionó otra imagen.</p>
             Validators.maxLength(1000)
         ]
         ],
+
         imagen: [
         &#x27;&#x27;,
         [
@@ -1780,6 +2385,7 @@ limpiado o se seleccionó otra imagen.</p>
             imagenValida
         ]
         ],
+
         precio: [
         1,
         [
@@ -1789,6 +2395,7 @@ limpiado o se seleccionó otra imagen.</p>
             Validators.max(1_000_000_000)
         ]
         ],
+
         descuento: [
         0,
         [
@@ -1798,6 +2405,7 @@ limpiado o se seleccionó otra imagen.</p>
             Validators.max(100)
         ]
         ],
+
         stock: [
         0,
         [
@@ -1807,13 +2415,14 @@ limpiado o se seleccionó otra imagen.</p>
             Validators.max(1_000_000)
         ]
         ],
+
         activo: [true]
     })</code>
                     </td>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="193" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:193</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="208" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:208</a></div>
                         </td>
                     </tr>
 
@@ -1844,7 +2453,7 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="154" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:154</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="163" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:163</a></div>
                         </td>
                     </tr>
 
@@ -1875,7 +2484,7 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="153" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:153</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="162" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:162</a></div>
                         </td>
                     </tr>
 
@@ -1907,7 +2516,38 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="156" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:156</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="165" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:165</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="guardando"></a>
+                    <span class="name">
+                        <span ><b>guardando</b></span>
+                        <a href="#guardando"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="160" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:160</a></div>
                         </td>
                     </tr>
 
@@ -1938,7 +2578,7 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="150" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:150</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="158" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:158</a></div>
                         </td>
                     </tr>
 
@@ -1969,7 +2609,7 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="146" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:146</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="154" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:154</a></div>
                         </td>
                     </tr>
 
@@ -2000,7 +2640,7 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="159" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:159</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="168" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:168</a></div>
                         </td>
                     </tr>
 
@@ -2031,7 +2671,7 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="163" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:163</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="178" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:178</a></div>
                         </td>
                     </tr>
 
@@ -2062,7 +2702,7 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="161" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:161</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="170" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:170</a></div>
                         </td>
                     </tr>
 
@@ -2093,7 +2733,69 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="151" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:151</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="159" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:159</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="resultadoEliminacion"></a>
+                    <span class="name">
+                        <span ><b>resultadoEliminacion</b></span>
+                        <a href="#resultadoEliminacion"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="176" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:176</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="resultadoEstado"></a>
+                    <span class="name">
+                        <span ><b>resultadoEstado</b></span>
+                        <a href="#resultadoEstado"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="172" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:172</a></div>
                         </td>
                     </tr>
 
@@ -2124,7 +2826,7 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="141" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:141</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="149" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:149</a></div>
                         </td>
                     </tr>
 
@@ -2160,7 +2862,7 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="134" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:134</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="142" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:142</a></div>
                         </td>
                     </tr>
 
@@ -2192,7 +2894,7 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="128" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:128</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="133" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:133</a></div>
                         </td>
                     </tr>
 
@@ -2209,6 +2911,28 @@ limpiado o se seleccionó otra imagen.</p>
             <tbody>
                 <tr>
                     <td class="col-md-4">
+                        <a name="ocupado"></a>
+                        <span class="name"><b>ocupado</b><a href="#ocupado"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>ocupado()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="314" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:314</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
                         <a name="edicion"></a>
                         <span class="name"><b>edicion</b><a href="#edicion"><span class="icon ion-ios-link"></span></a></span>
                     </td>
@@ -2221,20 +2945,9 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="290" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:290</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="322" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:322</a></div>
                                 </td>
                             </tr>
-                    <tr>
-                        <td class="col-md-4">
-                                <div class="io-description"><p>Obtiene los valores actuales del editor como un producto.</p>
-</div>
-
-                                <div class="io-description">
-                                    <b>Returns : </b>        <code><a href="../interfaces/Producto.html" target="_self" >Producto</a></code>
-
-                                </div>
-                        </td>
-                    </tr>
 
             </tbody>
         </table>
@@ -2254,7 +2967,7 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="294" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:294</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="326" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:326</a></div>
                                 </td>
                             </tr>
 
@@ -2276,7 +2989,7 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="308" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:308</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="342" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:342</a></div>
                                 </td>
                             </tr>
 
@@ -2298,7 +3011,7 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="332" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:332</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="366" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:366</a></div>
                                 </td>
                             </tr>
 
@@ -2320,7 +3033,7 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="345" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:345</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="380" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:380</a></div>
                                 </td>
                             </tr>
 
@@ -2342,7 +3055,7 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="354" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:354</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="389" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:389</a></div>
                                 </td>
                             </tr>
 
@@ -2364,7 +3077,7 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="361" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:361</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="396" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:396</a></div>
                                 </td>
                             </tr>
 
@@ -2386,14 +3099,19 @@ limpiado o se seleccionó otra imagen.</p>
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="376" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:376</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="409" class="link-to-prism">src/app/pages/administracion/administracion.component.ts:409</a></div>
                                 </td>
                             </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-description"><p>Agrupa las ventas por producto y las ordena por unidades.</p>
+                                <div class="io-description"><p>Agrupa las ventas por producto y las ordena
+por unidades vendidas.</p>
 </div>
 
+                                <div class="io-description">
+                                    <b>Returns : </b>    <code>VentaPorProducto[]</code>
+
+                                </div>
                         </td>
                     </tr>
 
@@ -2427,7 +3145,9 @@ limpiado o se seleccionó otra imagen.</p>
     import { Cuenta } from &#x27;../../models/cuenta&#x27;;
     import { CATEGORIAS } from &#x27;../../data/categorias&#x27;;
 
-    import { ModalComponent } from &#x27;../../shared/modal/modal.component&#x27;;
+    import {
+    ModalComponent
+    } from &#x27;../../shared/modal/modal.component&#x27;;
 
     import {
     PedidoCardComponent
@@ -2442,16 +3162,19 @@ limpiado o se seleccionó otra imagen.</p>
     } from &#x27;../../mock/validaciones/formularios.js&#x27;;
 
     /**
-     * Comprueba que un valor numérico sea un entero seguro.
-     *
-     * Los campos vacíos se controlan con Validators.required.
+     * Comprueba enteros seguros.
+     * Validators.required controla los campos vacíos.
      */
     const numeroEntero: ValidatorFn &#x3D; (
     control: AbstractControl
     ): ValidationErrors | null &#x3D;&gt; {
     const valor &#x3D; control.value;
 
-    if (valor &#x3D;&#x3D;&#x3D; null || valor &#x3D;&#x3D;&#x3D; undefined || valor &#x3D;&#x3D;&#x3D; &#x27;&#x27;) {
+    if (
+        valor &#x3D;&#x3D;&#x3D; null ||
+        valor &#x3D;&#x3D;&#x3D; undefined ||
+        valor &#x3D;&#x3D;&#x3D; &#x27;&#x27;
+    ) {
         return null;
     }
 
@@ -2461,12 +3184,9 @@ limpiado o se seleccionó otra imagen.</p>
     };
 
     /**
-     * Adapta la comprobación de imágenes del proyecto
-     * al sistema de validadores reactivos de Angular.
+     * Adapta las reglas de imágenes a los formularios reactivos.
      */
-    const imagenValida: ValidatorFn &#x3D; (
-    control: AbstractControl
-    ): ValidationErrors | null &#x3D;&gt; {
+    const imagenValida: ValidatorFn &#x3D; control &#x3D;&gt; {
     if (!control.value) {
         return null;
     }
@@ -2479,9 +3199,7 @@ limpiado o se seleccionó otra imagen.</p>
     /**
      * Comprueba una fecha válida y una edad mínima de 13 años.
      */
-    const edadValida: ValidatorFn &#x3D; (
-    control: AbstractControl
-    ): ValidationErrors | null &#x3D;&gt; {
+    const edadValida: ValidatorFn &#x3D; control &#x3D;&gt; {
     if (!control.value) {
         return null;
     }
@@ -2492,16 +3210,16 @@ limpiado o se seleccionó otra imagen.</p>
     };
 
     /**
-     * Comprueba que la categoría exista en el catálogo.
+     * Comprueba que la categoría exista.
      */
-    const categoriaValida: ValidatorFn &#x3D; (
-    control: AbstractControl
-    ): ValidationErrors | null &#x3D;&gt; {
+    const categoriaValida: ValidatorFn &#x3D; control &#x3D;&gt; {
     if (!control.value) {
         return null;
     }
 
-    return CATEGORIAS.some(categoria &#x3D;&gt; categoria.id &#x3D;&#x3D;&#x3D; control.value)
+    return CATEGORIAS.some(
+        categoria &#x3D;&gt; categoria.id &#x3D;&#x3D;&#x3D; control.value
+    )
         ? null
         : { categoriaInvalida: true };
     };
@@ -2513,10 +3231,15 @@ limpiado o se seleccionó otra imagen.</p>
     nombre: string;
     }
 
+    interface VentaPorProducto {
+    nombre: string;
+    cantidad: number;
+    total: number;
+    }
+
     /**
-     * Administra el inventario, los clientes y los informes de ventas.
-     *
-     * Los datos se consultan y modifican mediante TiendaService.
+     * Administra productos de la API, clientes
+     * e informes de la simulación.
      */
     @Component({
     selector: &#x27;app-administracion&#x27;,
@@ -2535,7 +3258,10 @@ limpiado o se seleccionó otra imagen.</p>
     readonly categorias &#x3D; CATEGORIAS;
 
     private readonly fb &#x3D; inject(FormBuilder);
-    private readonly detectorCambios &#x3D; inject(ChangeDetectorRef);
+
+    private readonly detectorCambios &#x3D; inject(
+        ChangeDetectorRef
+    );
 
     secciones &#x3D; [
         &#x27;Productos&#x27;,
@@ -2555,6 +3281,7 @@ limpiado o se seleccionó otra imagen.</p>
     editor &#x3D; false;
     id: string | null &#x3D; null;
     resultado &#x3D; &#x27;&#x27;;
+    guardando &#x3D; false;
 
     fotoPendiente &#x3D; false;
     fotoEstado &#x3D; &#x27;&#x27;;
@@ -2565,6 +3292,12 @@ limpiado o se seleccionó otra imagen.</p>
     mensajeCliente &#x3D; &#x27;&#x27;;
 
     pendiente: CambioPendiente | null &#x3D; null;
+    actualizandoEstado &#x3D; false;
+    resultadoEstado &#x3D; &#x27;&#x27;;
+
+    eliminacion: Producto | null &#x3D; null;
+    eliminando &#x3D; false;
+    resultadoEliminacion &#x3D; &#x27;&#x27;;
 
     mes &#x3D; this.mesLocal(new Date());
 
@@ -2598,6 +3331,7 @@ limpiado o se seleccionó otra imagen.</p>
 
     readonly formularioProducto &#x3D; this.fb.nonNullable.group({
         id: [&#x27;&#x27;],
+
         nombre: [
         &#x27;&#x27;,
         [
@@ -2606,6 +3340,7 @@ limpiado o se seleccionó otra imagen.</p>
             Validators.maxLength(100)
         ]
         ],
+
         categoria: [
         &#x27;estrategia&#x27;,
         [
@@ -2613,6 +3348,7 @@ limpiado o se seleccionó otra imagen.</p>
             categoriaValida
         ]
         ],
+
         descripcion: [
         &#x27;&#x27;,
         [
@@ -2621,6 +3357,7 @@ limpiado o se seleccionó otra imagen.</p>
             Validators.maxLength(1000)
         ]
         ],
+
         imagen: [
         &#x27;&#x27;,
         [
@@ -2628,6 +3365,7 @@ limpiado o se seleccionó otra imagen.</p>
             imagenValida
         ]
         ],
+
         precio: [
         1,
         [
@@ -2637,6 +3375,7 @@ limpiado o se seleccionó otra imagen.</p>
             Validators.max(1_000_000_000)
         ]
         ],
+
         descuento: [
         0,
         [
@@ -2646,6 +3385,7 @@ limpiado o se seleccionó otra imagen.</p>
             Validators.max(100)
         ]
         ],
+
         stock: [
         0,
         [
@@ -2655,6 +3395,7 @@ limpiado o se seleccionó otra imagen.</p>
             Validators.max(1_000_000)
         ]
         ],
+
         activo: [true]
     });
 
@@ -2666,6 +3407,7 @@ limpiado o se seleccionó otra imagen.</p>
             Validators.pattern(/\S/)
         ]
         ],
+
         usuario: [
         &#x27;&#x27;,
         [
@@ -2673,6 +3415,7 @@ limpiado o se seleccionó otra imagen.</p>
             Validators.pattern(/\S/)
         ]
         ],
+
         correo: [
         &#x27;&#x27;,
         [
@@ -2680,6 +3423,7 @@ limpiado o se seleccionó otra imagen.</p>
             Validators.email
         ]
         ],
+
         nacimiento: [
         &#x27;&#x27;,
         [
@@ -2687,19 +3431,27 @@ limpiado o se seleccionó otra imagen.</p>
             edadValida
         ]
         ],
+
         direccion: [&#x27;&#x27;]
     });
 
-    /**
-     * Obtiene los valores actuales del editor como un producto.
-     */
+    get ocupado(): boolean {
+        return (
+        this.guardando ||
+        this.actualizandoEstado ||
+        this.eliminando
+        );
+    }
+
     get edicion(): Producto {
         return this.formularioProducto.getRawValue();
     }
 
     get imagenes() {
-        const imagenes &#x3D; this.tienda.inventario
-        .filter(producto &#x3D;&gt; !producto.imagen.startsWith(&#x27;data:&#x27;))
+        const lista &#x3D; this.tienda.inventario
+        .filter(
+            producto &#x3D;&gt; !producto.imagen.startsWith(&#x27;data:&#x27;)
+        )
         .map(producto &#x3D;&gt; [
             producto.imagen,
             {
@@ -2708,22 +3460,22 @@ limpiado o se seleccionó otra imagen.</p>
             }
         ] as const);
 
-        return [...new Map(imagenes).values()];
+        return [...new Map(lista).values()];
     }
 
-    get productos() {
-        const busqueda &#x3D; this.busqueda.trim().toLocaleLowerCase();
+    get productos(): Producto[] {
+        const texto &#x3D; this.busqueda.trim().toLocaleLowerCase();
 
         return this.tienda.inventario.filter(producto &#x3D;&gt; {
-        const coincideNombre &#x3D; producto.nombre
+        const nombre &#x3D; producto.nombre
             .toLocaleLowerCase()
-            .includes(busqueda);
+            .includes(texto);
 
-        const coincideCategoria &#x3D;
+        const categoria &#x3D;
             !this.categoria ||
             producto.categoria &#x3D;&#x3D;&#x3D; this.categoria;
 
-        const coincideEstado &#x3D;
+        const estado &#x3D;
             this.estado &#x3D;&#x3D;&#x3D; &#x27;todos&#x27; ||
             (
             this.estado &#x3D;&#x3D;&#x3D; &#x27;publicados&#x27;
@@ -2731,7 +3483,7 @@ limpiado o se seleccionó otra imagen.</p>
                 : !producto.activo
             );
 
-        return coincideNombre &amp;&amp; coincideCategoria &amp;&amp; coincideEstado;
+        return nombre &amp;&amp; categoria &amp;&amp; estado;
         });
     }
 
@@ -2742,10 +3494,11 @@ limpiado o se seleccionó otra imagen.</p>
     }
 
     mesLocal(fecha: Date): string {
-        const anio &#x3D; fecha.getFullYear();
-        const mes &#x3D; String(fecha.getMonth() + 1).padStart(2, &#x27;0&#x27;);
+        const mes &#x3D; String(
+        fecha.getMonth() + 1
+        ).padStart(2, &#x27;0&#x27;);
 
-        return &#x60;${anio}-${mes}&#x60;;
+        return &#x60;${fecha.getFullYear()}-${mes}&#x60;;
     }
 
     get pedidosMes() {
@@ -2759,54 +3512,70 @@ limpiado o se seleccionó otra imagen.</p>
 
     get ventas(): number {
         return this.pedidosMes.reduce(
-        (total, pedido) &#x3D;&gt; total + pedido.total,
+        (suma, pedido) &#x3D;&gt; suma + pedido.total,
         0
         );
     }
 
     get unidades(): number {
-        return this.pedidosMes.reduce(
-        (total, pedido) &#x3D;&gt; {
-            return total + pedido.lineas.reduce(
+        return this.pedidosMes.reduce((suma, pedido) &#x3D;&gt; {
+        return suma + pedido.lineas.reduce(
             (cantidad, linea) &#x3D;&gt; cantidad + linea.cantidad,
             0
-            );
-        },
-        0
         );
+        }, 0);
     }
 
     /**
-     * Agrupa las ventas por producto y las ordena por unidades.
+     * Agrupa las ventas por producto y las ordena
+     * por unidades vendidas.
      */
-    get masVendidos() {
-        const productos &#x3D; new Map&lt;
-        string,
-        {
-            nombre: string;
-            cantidad: number;
-            total: number;
-        }
-        &gt;();
+    get masVendidos(): VentaPorProducto[] {
+        const ventas &#x3D; new Map&lt;string, VentaPorProducto&gt;();
 
         for (const pedido of this.pedidosMes) {
         for (const linea of pedido.lineas) {
-            const acumulado &#x3D; productos.get(linea.productoId) ?? {
+            const venta &#x3D; ventas.get(linea.productoId) ?? {
             nombre: linea.nombre,
             cantidad: 0,
             total: 0
             };
 
-            acumulado.cantidad +&#x3D; linea.cantidad;
-            acumulado.total +&#x3D; linea.subtotal;
+            venta.cantidad +&#x3D; linea.cantidad;
+            venta.total +&#x3D; linea.subtotal;
 
-            productos.set(linea.productoId, acumulado);
+            ventas.set(linea.productoId, venta);
         }
         }
 
-        return [...productos.values()].sort(
-        (primero, segundo) &#x3D;&gt; segundo.cantidad - primero.cantidad
+        return [...ventas.values()].sort(
+        (a, b) &#x3D;&gt; b.cantidad - a.cantidad
         );
+    }
+
+    /**
+     * Permite reintentar la carga del catálogo.
+     */
+    async recargarProductos(): Promise&lt;void&gt; {
+        if (
+        this.ocupado ||
+        this.tienda.cargandoProductos()
+        ) {
+        return;
+        }
+
+        try {
+        await this.tienda.cargarProductos();
+        } catch (error) {
+        this.mensaje &#x3D; this.mensajeError(
+            error,
+            &#x27;No se pudieron cargar los juegos.&#x27;
+        );
+
+        this.fallo &#x3D; true;
+        } finally {
+        this.detectorCambios.markForCheck();
+        }
     }
 
     nuevo(): Producto {
@@ -2824,14 +3593,19 @@ limpiado o se seleccionó otra imagen.</p>
     }
 
     /**
-     * Abre el editor con un producto existente o uno nuevo.
-     *
-     * @param producto Producto que se desea editar, si corresponde.
+     * Abre el editor para crear o modificar un juego.
      */
     abrir(producto?: Producto): void {
-        this.fotoVersion++;
+        if (this.ocupado) {
+        return;
+        }
 
+        this.fotoVersion++;
         this.id &#x3D; producto?.id ?? null;
+
+        this.formularioProducto.enable({
+        emitEvent: false
+        });
 
         this.formularioProducto.reset(
         producto ? { ...producto } : this.nuevo()
@@ -2844,16 +3618,23 @@ limpiado o se seleccionó otra imagen.</p>
     }
 
     cerrarEditor(): void {
-        this.fotoVersion++;
+        if (this.guardando) {
+        return;
+        }
 
+        this.fotoVersion++;
         this.editor &#x3D; false;
         this.fotoPendiente &#x3D; false;
     }
 
     limpiarProducto(): void {
-        const activo &#x3D; this.formularioProducto.controls.activo.value;
+        if (this.guardando) {
+        return;
+        }
 
-        // Invalida cualquier preparación de imagen anterior.
+        const activo &#x3D;
+        this.formularioProducto.controls.activo.value;
+
         this.fotoVersion++;
 
         this.formularioProducto.reset({
@@ -2874,7 +3655,10 @@ limpiado o se seleccionó otra imagen.</p>
     errorProducto(campo: string): string {
         const control &#x3D; this.formularioProducto.get(campo);
 
-        if (!control || (!control.touched &amp;&amp; !control.dirty)) {
+        if (
+        !control ||
+        (!control.touched &amp;&amp; !control.dirty)
+        ) {
         return &#x27;&#x27;;
         }
 
@@ -2886,7 +3670,8 @@ limpiado o se seleccionó otra imagen.</p>
         }
 
         if (control.hasError(&#x27;maxlength&#x27;)) {
-        const limite &#x3D; control.getError(&#x27;maxlength&#x27;).requiredLength;
+        const limite &#x3D;
+            control.getError(&#x27;maxlength&#x27;).requiredLength;
 
         return &#x60;No puede superar los ${limite} caracteres.&#x60;;
         }
@@ -2920,10 +3705,13 @@ limpiado o se seleccionó otra imagen.</p>
     }
 
     /**
-     * Guarda un juego cuando todos sus controles son válidos.
+     * Espera el POST o PUT antes de cerrar el editor.
+     *
+     * Si la API falla, conserva el formulario
+     * para corregir o reintentar.
      */
-    guardar(): void {
-        if (this.fotoPendiente) {
+    async guardar(): Promise&lt;void&gt; {
+        if (this.ocupado || this.fotoPendiente) {
         return;
         }
 
@@ -2935,39 +3723,54 @@ limpiado o se seleccionó otra imagen.</p>
         return;
         }
 
-        try {
         const producto &#x3D; this.edicion;
+        const id &#x3D; this.id;
 
-        this.tienda.guardarProducto(producto, this.id);
+        this.guardando &#x3D; true;
 
-        this.mensaje &#x3D; &#x60;“${producto.nombre}” se guardó correctamente.&#x60;;
+        this.formularioProducto.disable({
+        emitEvent: false
+        });
+
+        try {
+        const guardado &#x3D; await this.tienda.guardarProducto(
+            producto,
+            id
+        );
+
+        this.mensaje &#x3D;
+            &#x60;“${guardado.nombre}” se guardó correctamente.&#x60;;
+
         this.fallo &#x3D; false;
-
-        this.cerrarEditor();
+        this.fotoVersion++;
+        this.editor &#x3D; false;
         } catch (error) {
-        this.resultado &#x3D;
-            error instanceof Error
-            ? error.message
-            : &#x27;No se pudo guardar el juego.&#x27;;
+        this.resultado &#x3D; this.mensajeError(
+            error,
+            &#x27;No se pudo guardar el juego.&#x27;
+        );
+        } finally {
+        this.guardando &#x3D; false;
+
+        this.formularioProducto.enable({
+            emitEvent: false
+        });
+
+        this.detectorCambios.markForCheck();
         }
     }
 
     /**
-     * Prepara una imagen seleccionada desde el computador.
-     *
-     * Una respuesta antigua se descarta si el editor fue cerrado,
-     * limpiado o se seleccionó otra imagen.
-     *
-     * @param evento Cambio del campo de archivo.
+     * Descarta respuestas de imágenes que ya no
+     * corresponden al editor actual.
      */
     async subir(evento: Event): Promise&lt;void&gt; {
         const entrada &#x3D; evento.target as HTMLInputElement;
         const archivo &#x3D; entrada.files?.[0];
 
-        // Permite volver a seleccionar el mismo archivo.
         entrada.value &#x3D; &#x27;&#x27;;
 
-        if (!archivo) {
+        if (!archivo || this.guardando) {
         return;
         }
 
@@ -2984,7 +3787,8 @@ limpiado o se seleccionó otra imagen.</p>
             return;
         }
 
-        const control &#x3D; this.formularioProducto.controls.imagen;
+        const control &#x3D;
+            this.formularioProducto.controls.imagen;
 
         control.setValue(foto);
         control.markAsDirty();
@@ -2994,10 +3798,10 @@ limpiado o se seleccionó otra imagen.</p>
             &#x27;Foto lista. Presiona Guardar juego para conservarla.&#x27;;
         } catch (error) {
         if (version &#x3D;&#x3D;&#x3D; this.fotoVersion) {
-            this.fotoEstado &#x3D;
-            error instanceof Error
-                ? error.message
-                : &#x27;No se pudo preparar la foto.&#x27;;
+            this.fotoEstado &#x3D; this.mensajeError(
+            error,
+            &#x27;No se pudo preparar la foto.&#x27;
+            );
         }
         } finally {
         if (version &#x3D;&#x3D;&#x3D; this.fotoVersion) {
@@ -3009,6 +3813,10 @@ limpiado o se seleccionó otra imagen.</p>
     }
 
     editarCliente(usuario: Cuenta): void {
+        if (this.ocupado) {
+        return;
+        }
+
         this.cliente &#x3D; usuario;
 
         this.formularioCliente.reset({
@@ -3034,7 +3842,10 @@ limpiado o se seleccionó otra imagen.</p>
     errorCliente(campo: string): string {
         const control &#x3D; this.formularioCliente.get(campo);
 
-        if (!control || (!control.touched &amp;&amp; !control.dirty)) {
+        if (
+        !control ||
+        (!control.touched &amp;&amp; !control.dirty)
+        ) {
         return &#x27;&#x27;;
         }
 
@@ -3056,11 +3867,8 @@ limpiado o se seleccionó otra imagen.</p>
         return &#x27;&#x27;;
     }
 
-    /**
-     * Actualiza los datos válidos del cliente seleccionado.
-     */
     guardarCliente(): void {
-        if (!this.cliente) {
+        if (!this.cliente || this.ocupado) {
         return;
         }
 
@@ -3082,47 +3890,157 @@ limpiado o se seleccionó otra imagen.</p>
         this.fallo &#x3D; false;
         this.cliente &#x3D; null;
         } catch (error) {
-        this.mensajeCliente &#x3D;
-            error instanceof Error
-            ? error.message
-            : &#x27;No se pudieron actualizar los datos del cliente.&#x27;;
+        this.mensajeCliente &#x3D; this.mensajeError(
+            error,
+            &#x27;No se pudieron actualizar los datos del cliente.&#x27;
+        );
         }
     }
 
-    confirmarEstado(): void {
-        if (!this.pendiente) {
+    solicitarCambioProducto(producto: Producto): void {
+        if (this.ocupado) {
         return;
         }
 
-        try {
+        this.resultadoEstado &#x3D; &#x27;&#x27;;
+
+        this.pendiente &#x3D; {
+        tipo: &#x27;producto&#x27;,
+        id: producto.id,
+        activo: !producto.activo,
+        nombre: producto.nombre
+        };
+    }
+
+    solicitarCambioUsuario(usuario: Cuenta): void {
+        if (this.ocupado) {
+        return;
+        }
+
+        this.resultadoEstado &#x3D; &#x27;&#x27;;
+
+        this.pendiente &#x3D; {
+        tipo: &#x27;usuario&#x27;,
+        id: usuario.id,
+        activo: !usuario.activo,
+        nombre: usuario.usuario
+        };
+    }
+
+    cerrarEstado(): void {
+        if (this.actualizandoEstado) {
+        return;
+        }
+
+        this.pendiente &#x3D; null;
+        this.resultadoEstado &#x3D; &#x27;&#x27;;
+    }
+
+    /**
+     * Espera el cambio de publicación.
+     * Mantiene la confirmación abierta si falla.
+     */
+    async confirmarEstado(): Promise&lt;void&gt; {
+        if (!this.pendiente || this.ocupado) {
+        return;
+        }
+
         const cambio &#x3D; this.pendiente;
 
+        this.actualizandoEstado &#x3D; true;
+        this.resultadoEstado &#x3D; &#x27;&#x27;;
+
+        try {
         if (cambio.tipo &#x3D;&#x3D;&#x3D; &#x27;producto&#x27;) {
-            this.tienda.publicar(cambio.id, cambio.activo);
+            await this.tienda.publicar(
+            cambio.id,
+            cambio.activo
+            );
         } else {
-            this.tienda.activarCliente(cambio.id, cambio.activo);
+            this.tienda.activarCliente(
+            cambio.id,
+            cambio.activo
+            );
         }
 
         this.mensaje &#x3D; &#x27;Estado actualizado correctamente.&#x27;;
         this.fallo &#x3D; false;
+        this.pendiente &#x3D; null;
         } catch (error) {
-        this.mensaje &#x3D;
-            error instanceof Error
-            ? error.message
-            : &#x27;No se pudo actualizar el estado.&#x27;;
+        this.resultadoEstado &#x3D; this.mensajeError(
+            error,
+            &#x27;No se pudo actualizar el estado.&#x27;
+        );
 
+        this.mensaje &#x3D; this.resultadoEstado;
         this.fallo &#x3D; true;
         } finally {
-        this.pendiente &#x3D; null;
+        this.actualizandoEstado &#x3D; false;
+        this.detectorCambios.markForCheck();
         }
     }
 
     /**
-     * Descarga los pedidos del período seleccionado como archivo CSV.
+     * Prepara una confirmación independiente
+     * de retirar o publicar.
+     */
+    solicitarEliminacion(producto: Producto): void {
+        if (this.ocupado) {
+        return;
+        }
+
+        this.eliminacion &#x3D; producto;
+        this.resultadoEliminacion &#x3D; &#x27;&#x27;;
+    }
+
+    cerrarEliminacion(): void {
+        if (this.eliminando) {
+        return;
+        }
+
+        this.eliminacion &#x3D; null;
+        this.resultadoEliminacion &#x3D; &#x27;&#x27;;
+    }
+
+    /**
+     * Ejecuta DELETE después de confirmar la eliminación.
+     */
+    async confirmarEliminacion(): Promise&lt;void&gt; {
+        if (!this.eliminacion || this.ocupado) {
+        return;
+        }
+
+        const producto &#x3D; this.eliminacion;
+
+        this.eliminando &#x3D; true;
+        this.resultadoEliminacion &#x3D; &#x27;&#x27;;
+
+        try {
+        await this.tienda.eliminarProducto(producto.id);
+
+        this.mensaje &#x3D;
+            &#x60;“${producto.nombre}” se eliminó del inventario.&#x60;;
+
+        this.fallo &#x3D; false;
+        this.eliminacion &#x3D; null;
+        } catch (error) {
+        this.resultadoEliminacion &#x3D; this.mensajeError(
+            error,
+            &#x27;No se pudo eliminar el juego.&#x27;
+        );
+        } finally {
+        this.eliminando &#x3D; false;
+        this.detectorCambios.markForCheck();
+        }
+    }
+
+    /**
+     * Descarga los pedidos del período como archivo CSV.
      */
     exportar(): void {
         const filas &#x3D; [
         [&#x27;Pedido&#x27;, &#x27;Fecha&#x27;, &#x27;Cliente&#x27;, &#x27;Total&#x27;],
+
         ...this.pedidosMes.map(pedido &#x3D;&gt; [
             pedido.codigo,
             new Date(pedido.fecha).toLocaleString(&#x27;es-CL&#x27;),
@@ -3135,7 +4053,9 @@ limpiado o se seleccionó otra imagen.</p>
         .map(fila &#x3D;&gt; {
             return fila
             .map(celda &#x3D;&gt; {
-                return &#x27;&quot;&#x27; + String(celda).replaceAll(&#x27;&quot;&#x27;, &#x27;&quot;&quot;&#x27;) + &#x27;&quot;&#x27;;
+                return &#x27;&quot;&#x27; +
+                String(celda).replaceAll(&#x27;&quot;&#x27;, &#x27;&quot;&quot;&#x27;) +
+                &#x27;&quot;&#x27;;
             })
             .join(&#x27;;&#x27;);
         })
@@ -3149,10 +4069,10 @@ limpiado o se seleccionó otra imagen.</p>
         );
 
         const url &#x3D; URL.createObjectURL(archivo);
-
         const enlace &#x3D; document.createElement(&#x27;a&#x27;);
 
         enlace.href &#x3D; url;
+
         enlace.download &#x3D;
         &#x60;ventas-tablefamily-${this.mes || &#x27;todos&#x27;}.csv&#x60;;
 
@@ -3162,34 +4082,906 @@ limpiado o se seleccionó otra imagen.</p>
         URL.revokeObjectURL(url);
         }, 1000);
     }
+
+    private mensajeError(
+        error: unknown,
+        alternativa: string
+    ): string {
+        return error instanceof Error
+        ? error.message
+        : alternativa;
+    }
     }</code></pre>
     </div>
 
     <div class="tab-pane fade " id="templateData">
-        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;contenedor container pagina-cuenta&quot;&gt;&lt;p class&#x3D;&quot;etiqueta&quot;&gt;Administración&lt;/p&gt;&lt;h1&gt;Panel de TableFamily&lt;/h1&gt;&lt;p class&#x3D;&quot;aviso-cuenta&quot;&gt;Gestiona los juegos, sus promociones y el inventario de TableFamily.&lt;/p&gt;
-&lt;div class&#x3D;&quot;row g-4 mb-4&quot;&gt;&lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;&lt;div class&#x3D;&quot;panel-cuenta&quot;&gt;&lt;h2&gt;Juegos publicados&lt;/h2&gt;&lt;p class&#x3D;&quot;dato-panel mb-0&quot;&gt;{{activos}}&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;&lt;div class&#x3D;&quot;panel-cuenta&quot;&gt;&lt;h2&gt;Cuentas registradas&lt;/h2&gt;&lt;p class&#x3D;&quot;dato-panel mb-0&quot;&gt;{{tienda.cuentas.length}}&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;p class&#x3D;&quot;aviso-cuenta mb-4&quot;&gt;{{tienda.inventario.length}} juegos en inventario · {{tienda.inventario.length-activos}} retirados.&lt;/p&gt;&lt;p role&#x3D;&quot;status&quot; [class.text-danger]&#x3D;&quot;fallo&quot;&gt;{{mensaje}}&lt;/p&gt;
-&lt;section class&#x3D;&quot;panel-cuenta mb-4&quot;&gt;&lt;div class&#x3D;&quot;d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4&quot;&gt;&lt;div&gt;&lt;h2&gt;Productos e inventario&lt;/h2&gt;&lt;p class&#x3D;&quot;aviso-cuenta mb-0&quot;&gt;Los cambios se reflejan en las categorías de la tienda.&lt;/p&gt;&lt;/div&gt;&lt;button class&#x3D;&quot;btn acceso-enviar flex-grow-0&quot; type&#x3D;&quot;button&quot; (click)&#x3D;&quot;abrir()&quot;&gt;Agregar juego&lt;/button&gt;&lt;/div&gt;
-&lt;div class&#x3D;&quot;row g-3 mb-4&quot;&gt;&lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;&lt;label for&#x3D;&quot;buscar-producto&quot; class&#x3D;&quot;form-label&quot;&gt;Buscar juego&lt;/label&gt;&lt;input id&#x3D;&quot;buscar-producto&quot; class&#x3D;&quot;form-control&quot; [(ngModel)]&#x3D;&quot;busqueda&quot;&gt;&lt;/div&gt;&lt;div class&#x3D;&quot;col-6 col-md-3&quot;&gt;&lt;label for&#x3D;&quot;filtro-categoria&quot; class&#x3D;&quot;form-label&quot;&gt;Categoría&lt;/label&gt;&lt;select id&#x3D;&quot;filtro-categoria&quot; class&#x3D;&quot;form-select&quot; [(ngModel)]&#x3D;&quot;categoria&quot;&gt;&lt;option value&#x3D;&quot;&quot;&gt;Todas&lt;/option&gt;&lt;option *ngFor&#x3D;&quot;let c of categorias&quot; [value]&#x3D;&quot;c.id&quot;&gt;{{c.nombre}}&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div class&#x3D;&quot;col-6 col-md-3&quot;&gt;&lt;label for&#x3D;&quot;filtro-estado&quot; class&#x3D;&quot;form-label&quot;&gt;Estado&lt;/label&gt;&lt;select id&#x3D;&quot;filtro-estado&quot; class&#x3D;&quot;form-select&quot; [(ngModel)]&#x3D;&quot;estado&quot;&gt;&lt;option value&#x3D;&quot;todos&quot;&gt;Todos&lt;/option&gt;&lt;option value&#x3D;&quot;publicados&quot;&gt;Publicados&lt;/option&gt;&lt;option value&#x3D;&quot;retirados&quot;&gt;Retirados&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;div class&#x3D;&quot;table-responsive&quot; tabindex&#x3D;&quot;0&quot; role&#x3D;&quot;region&quot; aria-label&#x3D;&quot;Inventario de juegos&quot;&gt;&lt;table class&#x3D;&quot;table tabla-panel&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope&#x3D;&quot;col&quot;&gt;Juego&lt;/th&gt;&lt;th scope&#x3D;&quot;col&quot;&gt;Categoría&lt;/th&gt;&lt;th scope&#x3D;&quot;col&quot;&gt;Precio normal&lt;/th&gt;&lt;th scope&#x3D;&quot;col&quot;&gt;Descuento&lt;/th&gt;&lt;th scope&#x3D;&quot;col&quot;&gt;Precio final&lt;/th&gt;&lt;th scope&#x3D;&quot;col&quot;&gt;Stock&lt;/th&gt;&lt;th scope&#x3D;&quot;col&quot;&gt;Estado&lt;/th&gt;&lt;th scope&#x3D;&quot;col&quot;&gt;Acciones&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr *ngFor&#x3D;&quot;let p of productos&quot;&gt;&lt;td&gt;{{p.nombre}}&lt;/td&gt;&lt;td&gt;{{p.categoria}}&lt;/td&gt;&lt;td&gt;{{tienda.moneda(p.precio)}}&lt;/td&gt;&lt;td&gt;{{p.descuento}} %&lt;/td&gt;&lt;td&gt;{{tienda.moneda(tienda.precioFinal(p))}}&lt;/td&gt;&lt;td [class.stock-agotado]&#x3D;&quot;p.stock&#x3D;&#x3D;&#x3D;0&quot;&gt;{{p.stock}}&lt;/td&gt;&lt;td&gt;{{p.activo?&#x27;Publicado&#x27;:&#x27;Retirado&#x27;}}&lt;/td&gt;&lt;td&gt;&lt;div class&#x3D;&quot;acciones-producto&quot;&gt;&lt;button class&#x3D;&quot;btn btn-sm acceso-limpiar&quot; type&#x3D;&quot;button&quot; (click)&#x3D;&quot;abrir(p)&quot; [attr.aria-label]&#x3D;&quot;&#x27;Editar &#x27;+p.nombre&quot;&gt;Editar&lt;/button&gt;&lt;button class&#x3D;&quot;btn btn-sm acceso-limpiar&quot; type&#x3D;&quot;button&quot; (click)&#x3D;&quot;pendiente&#x3D;{tipo:&#x27;producto&#x27;,id:p.id,activo:!p.activo,nombre:p.nombre}&quot; [attr.aria-label]&#x3D;&quot;(p.activo?&#x27;Retirar &#x27;:&#x27;Publicar &#x27;)+p.nombre&quot;&gt;{{p.activo?&#x27;Retirar&#x27;:&#x27;Publicar&#x27;}}&lt;/button&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr *ngIf&#x3D;&quot;!productos.length&quot;&gt;&lt;td colspan&#x3D;&quot;8&quot;&gt;No hay juegos que coincidan con los filtros.&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/section&gt;
-&lt;section class&#x3D;&quot;panel-cuenta&quot;&gt;&lt;h2&gt;Usuarios&lt;/h2&gt;&lt;p class&#x3D;&quot;aviso-cuenta&quot;&gt;Edita los datos de clientes o cambia el estado de sus cuentas. Las compras se conservan.&lt;/p&gt;&lt;div class&#x3D;&quot;table-responsive&quot; tabindex&#x3D;&quot;0&quot; role&#x3D;&quot;region&quot; aria-label&#x3D;&quot;Usuarios registrados&quot;&gt;&lt;table class&#x3D;&quot;table tabla-panel&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope&#x3D;&quot;col&quot;&gt;Nombre&lt;/th&gt;&lt;th scope&#x3D;&quot;col&quot;&gt;Usuario&lt;/th&gt;&lt;th scope&#x3D;&quot;col&quot;&gt;Correo&lt;/th&gt;&lt;th scope&#x3D;&quot;col&quot;&gt;Rol&lt;/th&gt;&lt;th scope&#x3D;&quot;col&quot;&gt;Estado&lt;/th&gt;&lt;th scope&#x3D;&quot;col&quot;&gt;Acciones&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr *ngFor&#x3D;&quot;let u of tienda.cuentas&quot;&gt;&lt;td&gt;{{u.nombre}}&lt;/td&gt;&lt;td&gt;{{u.usuario}}&lt;/td&gt;&lt;td&gt;{{u.correo}}&lt;/td&gt;&lt;td&gt;{{u.rol}}&lt;/td&gt;&lt;td&gt;{{u.activo?&#x27;Activo&#x27;:&#x27;Inactivo&#x27;}}&lt;/td&gt;&lt;td&gt;&lt;div *ngIf&#x3D;&quot;u.rol&#x3D;&#x3D;&#x3D;&#x27;cliente&#x27;;else admin&quot; class&#x3D;&quot;acciones-producto&quot;&gt;&lt;button class&#x3D;&quot;btn btn-sm acceso-limpiar&quot; type&#x3D;&quot;button&quot; (click)&#x3D;&quot;editarCliente(u)&quot; [attr.aria-label]&#x3D;&quot;&#x27;Editar cliente &#x27;+u.usuario&quot;&gt;Editar&lt;/button&gt;&lt;button class&#x3D;&quot;btn btn-sm acceso-limpiar&quot; type&#x3D;&quot;button&quot; (click)&#x3D;&quot;pendiente&#x3D;{tipo:&#x27;usuario&#x27;,id:u.id,activo:!u.activo,nombre:u.usuario}&quot;&gt;{{u.activo?&#x27;Desactivar&#x27;:&#x27;Activar&#x27;}}&lt;/button&gt;&lt;/div&gt;&lt;ng-template #admin&gt;Administrador&lt;/ng-template&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/section&gt;
-&lt;section class&#x3D;&quot;panel-cuenta mt-4&quot;&gt;&lt;div class&#x3D;&quot;d-flex flex-wrap justify-content-between gap-3 align-items-end mb-4&quot;&gt;&lt;h2&gt;Pedidos de la tienda&lt;/h2&gt;&lt;div&gt;&lt;label for&#x3D;&quot;mes&quot; class&#x3D;&quot;form-label&quot;&gt;Período (vacío para todos)&lt;/label&gt;&lt;input id&#x3D;&quot;mes&quot; type&#x3D;&quot;month&quot; class&#x3D;&quot;form-control&quot; [(ngModel)]&#x3D;&quot;mes&quot;&gt;&lt;/div&gt;&lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn acceso-limpiar&quot; (click)&#x3D;&quot;exportar()&quot;&gt;Descargar CSV&lt;/button&gt;&lt;/div&gt;
-&lt;ng-container&gt;&lt;p *ngIf&#x3D;&quot;!pedidosMes.length&quot; class&#x3D;&quot;aviso-cuenta&quot;&gt;Todavía no hay pedidos confirmados en este período.&lt;/p&gt;&lt;app-pedido-card *ngFor&#x3D;&quot;let p of pedidosMes&quot; [pedido]&#x3D;&quot;p&quot; [administrador]&#x3D;&quot;true&quot;/&gt;&lt;/ng-container&gt;
-&lt;ng-container&gt;&lt;h2 class&#x3D;&quot;mt-4&quot;&gt;Informe de ventas&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;Ventas: {{tienda.moneda(ventas)}}&lt;/strong&gt; · {{pedidosMes.length}} pedidos · {{unidades}} juegos vendidos&lt;/p&gt;&lt;h3&gt;Productos más vendidos&lt;/h3&gt;&lt;div class&#x3D;&quot;table-responsive&quot;&gt;&lt;table class&#x3D;&quot;table&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope&#x3D;&quot;col&quot;&gt;Juego&lt;/th&gt;&lt;th scope&#x3D;&quot;col&quot;&gt;Unidades&lt;/th&gt;&lt;th scope&#x3D;&quot;col&quot;&gt;Ventas&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr *ngFor&#x3D;&quot;let p of masVendidos&quot;&gt;&lt;td&gt;{{p.nombre}}&lt;/td&gt;&lt;td&gt;{{p.cantidad}}&lt;/td&gt;&lt;td&gt;{{tienda.moneda(p.total)}}&lt;/td&gt;&lt;/tr&gt;&lt;tr *ngIf&#x3D;&quot;!masVendidos.length&quot;&gt;&lt;td colspan&#x3D;&quot;3&quot;&gt;No hay ventas en este período.&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/ng-container&gt;&lt;/section&gt;&lt;/div&gt;
-&lt;app-modal *ngIf&#x3D;&quot;editor&quot; [titulo]&#x3D;&quot;id?&#x27;Editar juego&#x27;:&#x27;Agregar juego&#x27;&quot; (cerrar)&#x3D;&quot;cerrarEditor()&quot;&gt;&lt;form class&#x3D;&quot;row g-3&quot; (ngSubmit)&#x3D;&quot;guardar()&quot; novalidate&gt;
-&lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;&lt;label for&#x3D;&quot;editor-nombre&quot; class&#x3D;&quot;form-label&quot;&gt;Nombre&lt;/label&gt;&lt;input id&#x3D;&quot;editor-nombre&quot; name&#x3D;&quot;nombre&quot; class&#x3D;&quot;form-control&quot; [(ngModel)]&#x3D;&quot;edicion.nombre&quot; [class.is-invalid]&#x3D;&quot;!!errores[&#x27;nombre&#x27;]&quot;&gt;&lt;div class&#x3D;&quot;invalid-feedback&quot;&gt;{{errores[&#x27;nombre&#x27;]}}&lt;/div&gt;&lt;/div&gt;
-&lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;&lt;label for&#x3D;&quot;editor-categoria&quot; class&#x3D;&quot;form-label&quot;&gt;Categoría&lt;/label&gt;&lt;select id&#x3D;&quot;editor-categoria&quot; name&#x3D;&quot;categoria&quot; class&#x3D;&quot;form-select&quot; [(ngModel)]&#x3D;&quot;edicion.categoria&quot;&gt;&lt;option *ngFor&#x3D;&quot;let c of categorias&quot; [value]&#x3D;&quot;c.id&quot;&gt;{{c.nombre}}&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
-&lt;div class&#x3D;&quot;col-12&quot;&gt;&lt;label for&#x3D;&quot;editor-descripcion&quot; class&#x3D;&quot;form-label&quot;&gt;Descripción&lt;/label&gt;&lt;textarea id&#x3D;&quot;editor-descripcion&quot; name&#x3D;&quot;descripcion&quot; class&#x3D;&quot;form-control&quot; [(ngModel)]&#x3D;&quot;edicion.descripcion&quot; [class.is-invalid]&#x3D;&quot;!!errores[&#x27;descripcion&#x27;]&quot;&gt;&lt;/textarea&gt;&lt;div class&#x3D;&quot;invalid-feedback&quot;&gt;{{errores[&#x27;descripcion&#x27;]}}&lt;/div&gt;&lt;/div&gt;
-&lt;div class&#x3D;&quot;col-12 col-md-4&quot;&gt;&lt;label for&#x3D;&quot;editor-precio&quot; class&#x3D;&quot;form-label&quot;&gt;Precio normal&lt;/label&gt;&lt;input id&#x3D;&quot;editor-precio&quot; name&#x3D;&quot;precio&quot; type&#x3D;&quot;number&quot; min&#x3D;&quot;1&quot; step&#x3D;&quot;1&quot; class&#x3D;&quot;form-control&quot; [(ngModel)]&#x3D;&quot;edicion.precio&quot; [class.is-invalid]&#x3D;&quot;!!errores[&#x27;precio&#x27;]&quot;&gt;&lt;div class&#x3D;&quot;invalid-feedback&quot;&gt;{{errores[&#x27;precio&#x27;]}}&lt;/div&gt;&lt;/div&gt;
-&lt;div class&#x3D;&quot;col-12 col-md-4&quot;&gt;&lt;label for&#x3D;&quot;editor-descuento&quot; class&#x3D;&quot;form-label&quot;&gt;Descuento (%)&lt;/label&gt;&lt;input id&#x3D;&quot;editor-descuento&quot; name&#x3D;&quot;descuento&quot; type&#x3D;&quot;number&quot; min&#x3D;&quot;0&quot; max&#x3D;&quot;100&quot; step&#x3D;&quot;1&quot; class&#x3D;&quot;form-control&quot; [(ngModel)]&#x3D;&quot;edicion.descuento&quot; [class.is-invalid]&#x3D;&quot;!!errores[&#x27;descuento&#x27;]&quot;&gt;&lt;div class&#x3D;&quot;invalid-feedback&quot;&gt;{{errores[&#x27;descuento&#x27;]}}&lt;/div&gt;&lt;/div&gt;
-&lt;div class&#x3D;&quot;col-12 col-md-4&quot;&gt;&lt;label for&#x3D;&quot;editor-stock&quot; class&#x3D;&quot;form-label&quot;&gt;Stock&lt;/label&gt;&lt;input id&#x3D;&quot;editor-stock&quot; name&#x3D;&quot;stock&quot; type&#x3D;&quot;number&quot; min&#x3D;&quot;0&quot; step&#x3D;&quot;1&quot; class&#x3D;&quot;form-control&quot; [(ngModel)]&#x3D;&quot;edicion.stock&quot; [class.is-invalid]&#x3D;&quot;!!errores[&#x27;stock&#x27;]&quot;&gt;&lt;div class&#x3D;&quot;invalid-feedback&quot;&gt;{{errores[&#x27;stock&#x27;]}}&lt;/div&gt;&lt;/div&gt;
-&lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;&lt;label for&#x3D;&quot;editor-imagen&quot; class&#x3D;&quot;form-label&quot;&gt;Imagen del proyecto&lt;/label&gt;&lt;select id&#x3D;&quot;editor-imagen&quot; name&#x3D;&quot;imagen&quot; class&#x3D;&quot;form-select&quot; [(ngModel)]&#x3D;&quot;edicion.imagen&quot;&gt;&lt;option value&#x3D;&quot;&quot;&gt;Seleccionar imagen&lt;/option&gt;&lt;option *ngFor&#x3D;&quot;let i of imagenes&quot; [value]&#x3D;&quot;i.ruta&quot;&gt;{{i.nombre}}&lt;/option&gt;&lt;option *ngIf&#x3D;&quot;edicion.imagen.startsWith(&#x27;data:&#x27;)&quot; [value]&#x3D;&quot;edicion.imagen&quot;&gt;Foto subida desde el computador&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
-&lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;&lt;label for&#x3D;&quot;archivo-imagen&quot; class&#x3D;&quot;form-label&quot;&gt;O subir foto desde tu computador&lt;/label&gt;&lt;input id&#x3D;&quot;archivo-imagen&quot; class&#x3D;&quot;form-control&quot; type&#x3D;&quot;file&quot; accept&#x3D;&quot;image/png,image/jpeg,image/webp&quot; (change)&#x3D;&quot;subir($event)&quot;&gt;&lt;small&gt;PNG, JPG o WebP, hasta 5 MB.&lt;/small&gt;&lt;p role&#x3D;&quot;status&quot;&gt;{{fotoEstado}}&lt;/p&gt;&lt;/div&gt;&lt;p class&#x3D;&quot;col-12 text-danger&quot; *ngIf&#x3D;&quot;errores[&#x27;imagen&#x27;]&quot;&gt;{{errores[&#x27;imagen&#x27;]}}&lt;/p&gt;
-&lt;div class&#x3D;&quot;col-12 d-flex gap-3 align-items-center&quot;&gt;&lt;img *ngIf&#x3D;&quot;edicion.imagen&quot; class&#x3D;&quot;vista-imagen-producto&quot; [src]&#x3D;&quot;edicion.imagen&quot; [alt]&#x3D;&quot;edicion.nombre || &#x27;Vista previa&#x27;&quot;&gt;&lt;p&gt;Precio final: &lt;strong&gt;{{tienda.moneda(tienda.precioFinal(edicion))}}&lt;/strong&gt;&lt;/p&gt;&lt;/div&gt;
-&lt;div class&#x3D;&quot;col-12 d-flex flex-wrap gap-2&quot;&gt;&lt;button class&#x3D;&quot;btn acceso-enviar&quot; type&#x3D;&quot;submit&quot; [disabled]&#x3D;&quot;fotoPendiente&quot;&gt;Guardar juego&lt;/button&gt;&lt;button class&#x3D;&quot;btn acceso-limpiar&quot; type&#x3D;&quot;button&quot; (click)&#x3D;&quot;cerrarEditor()&quot;&gt;Cancelar&lt;/button&gt;&lt;/div&gt;&lt;p class&#x3D;&quot;col-12 text-danger&quot; role&#x3D;&quot;status&quot;&gt;{{resultado}}&lt;/p&gt;&lt;/form&gt;&lt;/app-modal&gt;
-&lt;app-modal *ngIf&#x3D;&quot;cliente&quot; titulo&#x3D;&quot;Editar cliente&quot; (cerrar)&#x3D;&quot;cliente&#x3D;null&quot;&gt;&lt;form class&#x3D;&quot;row g-3&quot; (ngSubmit)&#x3D;&quot;guardarCliente()&quot; novalidate&gt;&lt;div *ngFor&#x3D;&quot;let c of camposCliente&quot; class&#x3D;&quot;col-12 col-md-6&quot;&gt;&lt;label class&#x3D;&quot;form-label&quot; [for]&#x3D;&quot;&#x27;cliente-&#x27;+c.id&quot;&gt;{{c.label}}&lt;/label&gt;&lt;input class&#x3D;&quot;form-control&quot; [id]&#x3D;&quot;&#x27;cliente-&#x27;+c.id&quot; [name]&#x3D;&quot;c.id&quot; [type]&#x3D;&quot;c.tipo&quot; [(ngModel)]&#x3D;&quot;datosCliente[c.id]&quot; [class.is-invalid]&#x3D;&quot;!!erroresCliente[c.id]&quot;&gt;&lt;div class&#x3D;&quot;invalid-feedback&quot;&gt;{{erroresCliente[c.id]}}&lt;/div&gt;&lt;/div&gt;&lt;div class&#x3D;&quot;col-12&quot;&gt;&lt;button class&#x3D;&quot;btn acceso-enviar&quot; type&#x3D;&quot;submit&quot;&gt;Guardar cliente&lt;/button&gt;&lt;/div&gt;&lt;p class&#x3D;&quot;col-12 text-danger&quot; role&#x3D;&quot;status&quot;&gt;{{mensajeCliente}}&lt;/p&gt;&lt;/form&gt;&lt;/app-modal&gt;
-&lt;app-modal *ngIf&#x3D;&quot;pendiente as p&quot; titulo&#x3D;&quot;Confirmar cambio&quot; (cerrar)&#x3D;&quot;pendiente&#x3D;null&quot;&gt;&lt;p&gt;¿{{p.tipo&#x3D;&#x3D;&#x3D;&#x27;producto&#x27;?(p.activo?&#x27;Publicar&#x27;:&#x27;Retirar&#x27;):(p.activo?&#x27;Activar&#x27;:&#x27;Desactivar&#x27;)}} “{{p.nombre}}”? Sus datos se conservarán.&lt;/p&gt;&lt;div class&#x3D;&quot;d-flex gap-2&quot;&gt;&lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn acceso-enviar&quot; (click)&#x3D;&quot;confirmarEstado()&quot;&gt;Confirmar&lt;/button&gt;&lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn acceso-limpiar&quot; (click)&#x3D;&quot;pendiente&#x3D;null&quot;&gt;Cancelar&lt;/button&gt;&lt;/div&gt;&lt;/app-modal&gt;
-</code></pre>
+        <pre class="line-numbers"><code class="language-html">    &lt;div class&#x3D;&quot;contenedor container pagina-cuenta&quot;&gt;
+    &lt;p class&#x3D;&quot;etiqueta&quot;&gt;Administración&lt;/p&gt;
+
+    &lt;h1&gt;Panel de TableFamily&lt;/h1&gt;
+
+    &lt;p class&#x3D;&quot;aviso-cuenta&quot;&gt;
+        Gestiona los juegos, sus promociones y el inventario de TableFamily.
+    &lt;/p&gt;
+
+    &lt;div class&#x3D;&quot;row g-4 mb-4&quot;&gt;
+        &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;
+        &lt;div class&#x3D;&quot;panel-cuenta&quot;&gt;
+            &lt;h2&gt;Juegos publicados&lt;/h2&gt;
+            &lt;p class&#x3D;&quot;dato-panel mb-0&quot;&gt;{{ activos }}&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;
+        &lt;div class&#x3D;&quot;panel-cuenta&quot;&gt;
+            &lt;h2&gt;Cuentas registradas&lt;/h2&gt;
+            &lt;p class&#x3D;&quot;dato-panel mb-0&quot;&gt;
+            {{ tienda.cuentas.length }}
+            &lt;/p&gt;
+        &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;p class&#x3D;&quot;aviso-cuenta mb-4&quot;&gt;
+        {{ tienda.inventario.length }} juegos en inventario ·
+        {{ tienda.inventario.length - activos }} retirados.
+    &lt;/p&gt;
+
+    &lt;p
+        role&#x3D;&quot;status&quot;
+        aria-live&#x3D;&quot;polite&quot;
+        [class.text-danger]&#x3D;&quot;fallo&quot;
+    &gt;
+        {{ mensaje }}
+    &lt;/p&gt;
+
+    &lt;!-- Productos e inventario. --&gt;
+    &lt;section class&#x3D;&quot;panel-cuenta mb-4&quot;&gt;
+        &lt;div
+        class&#x3D;&quot;d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4&quot;
+        &gt;
+        &lt;div&gt;
+            &lt;h2&gt;Productos e inventario&lt;/h2&gt;
+
+            &lt;p class&#x3D;&quot;aviso-cuenta mb-0&quot;&gt;
+            Los cambios se reflejan en las categorías de la tienda.
+            &lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;button
+            class&#x3D;&quot;btn acceso-enviar flex-grow-0&quot;
+            type&#x3D;&quot;button&quot;
+            [disabled]&#x3D;&quot;
+            ocupado ||
+            tienda.cargandoProductos() ||
+            !!tienda.errorProductos()
+            &quot;
+            (click)&#x3D;&quot;abrir()&quot;
+        &gt;
+            Agregar juego
+        &lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;p
+        *ngIf&#x3D;&quot;tienda.cargandoProductos()&quot;
+        class&#x3D;&quot;aviso-cuenta&quot;
+        role&#x3D;&quot;status&quot;
+        aria-live&#x3D;&quot;polite&quot;
+        &gt;
+        Cargando juegos…
+        &lt;/p&gt;
+
+        &lt;div
+        *ngIf&#x3D;&quot;tienda.errorProductos() as errorCarga&quot;
+        class&#x3D;&quot;mb-4&quot;
+        role&#x3D;&quot;alert&quot;
+        &gt;
+        &lt;p class&#x3D;&quot;text-danger&quot;&gt;
+            {{ errorCarga }}
+        &lt;/p&gt;
+
+        &lt;button
+            class&#x3D;&quot;btn acceso-limpiar&quot;
+            type&#x3D;&quot;button&quot;
+            [disabled]&#x3D;&quot;ocupado || tienda.cargandoProductos()&quot;
+            (click)&#x3D;&quot;recargarProductos()&quot;
+        &gt;
+            Reintentar carga
+        &lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;row g-3 mb-4&quot;&gt;
+        &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;
+            &lt;label for&#x3D;&quot;buscar-producto&quot; class&#x3D;&quot;form-label&quot;&gt;
+            Buscar juego
+            &lt;/label&gt;
+
+            &lt;input
+            id&#x3D;&quot;buscar-producto&quot;
+            class&#x3D;&quot;form-control&quot;
+            type&#x3D;&quot;text&quot;
+            [(ngModel)]&#x3D;&quot;busqueda&quot;
+            &gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;col-6 col-md-3&quot;&gt;
+            &lt;label for&#x3D;&quot;filtro-categoria&quot; class&#x3D;&quot;form-label&quot;&gt;
+            Categoría
+            &lt;/label&gt;
+
+            &lt;select
+            id&#x3D;&quot;filtro-categoria&quot;
+            class&#x3D;&quot;form-select&quot;
+            [(ngModel)]&#x3D;&quot;categoria&quot;
+            &gt;
+            &lt;option value&#x3D;&quot;&quot;&gt;Todas&lt;/option&gt;
+
+            &lt;option
+                *ngFor&#x3D;&quot;let c of categorias&quot;
+                [value]&#x3D;&quot;c.id&quot;
+            &gt;
+                {{ c.nombre }}
+            &lt;/option&gt;
+            &lt;/select&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;col-6 col-md-3&quot;&gt;
+            &lt;label for&#x3D;&quot;filtro-estado&quot; class&#x3D;&quot;form-label&quot;&gt;
+            Estado
+            &lt;/label&gt;
+
+            &lt;select
+            id&#x3D;&quot;filtro-estado&quot;
+            class&#x3D;&quot;form-select&quot;
+            [(ngModel)]&#x3D;&quot;estado&quot;
+            &gt;
+            &lt;option value&#x3D;&quot;todos&quot;&gt;Todos&lt;/option&gt;
+            &lt;option value&#x3D;&quot;publicados&quot;&gt;Publicados&lt;/option&gt;
+            &lt;option value&#x3D;&quot;retirados&quot;&gt;Retirados&lt;/option&gt;
+            &lt;/select&gt;
+        &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div
+        *ngIf&#x3D;&quot;!tienda.cargandoProductos() &amp;&amp; !tienda.errorProductos()&quot;
+        class&#x3D;&quot;table-responsive&quot;
+        tabindex&#x3D;&quot;0&quot;
+        role&#x3D;&quot;region&quot;
+        aria-label&#x3D;&quot;Inventario de juegos&quot;
+        &gt;
+        &lt;table class&#x3D;&quot;table tabla-panel&quot;&gt;
+            &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th scope&#x3D;&quot;col&quot;&gt;Juego&lt;/th&gt;
+                &lt;th scope&#x3D;&quot;col&quot;&gt;Categoría&lt;/th&gt;
+                &lt;th scope&#x3D;&quot;col&quot;&gt;Precio normal&lt;/th&gt;
+                &lt;th scope&#x3D;&quot;col&quot;&gt;Descuento&lt;/th&gt;
+                &lt;th scope&#x3D;&quot;col&quot;&gt;Precio final&lt;/th&gt;
+                &lt;th scope&#x3D;&quot;col&quot;&gt;Stock&lt;/th&gt;
+                &lt;th scope&#x3D;&quot;col&quot;&gt;Estado&lt;/th&gt;
+                &lt;th scope&#x3D;&quot;col&quot;&gt;Acciones&lt;/th&gt;
+            &lt;/tr&gt;
+            &lt;/thead&gt;
+
+            &lt;tbody&gt;
+            &lt;tr *ngFor&#x3D;&quot;let p of productos&quot;&gt;
+                &lt;td&gt;{{ p.nombre }}&lt;/td&gt;
+                &lt;td&gt;{{ p.categoria }}&lt;/td&gt;
+                &lt;td&gt;{{ tienda.moneda(p.precio) }}&lt;/td&gt;
+                &lt;td&gt;{{ p.descuento }} %&lt;/td&gt;
+
+                &lt;td&gt;
+                {{ tienda.moneda(tienda.precioFinal(p)) }}
+                &lt;/td&gt;
+
+                &lt;td [class.stock-agotado]&#x3D;&quot;p.stock &#x3D;&#x3D;&#x3D; 0&quot;&gt;
+                {{ p.stock }}
+                &lt;/td&gt;
+
+                &lt;td&gt;
+                {{ p.activo ? &#x27;Publicado&#x27; : &#x27;Retirado&#x27; }}
+                &lt;/td&gt;
+
+                &lt;td&gt;
+                &lt;div class&#x3D;&quot;acciones-producto&quot;&gt;
+                    &lt;button
+                    class&#x3D;&quot;btn btn-sm acceso-limpiar&quot;
+                    type&#x3D;&quot;button&quot;
+                    [attr.aria-label]&#x3D;&quot;&#x27;Editar &#x27; + p.nombre&quot;
+                    [disabled]&#x3D;&quot;
+                        ocupado ||
+                        tienda.cargandoProductos() ||
+                        !!tienda.errorProductos()
+                    &quot;
+                    (click)&#x3D;&quot;abrir(p)&quot;
+                    &gt;
+                    Editar
+                    &lt;/button&gt;
+
+                    &lt;button
+                    class&#x3D;&quot;btn btn-sm acceso-limpiar&quot;
+                    type&#x3D;&quot;button&quot;
+                    [attr.aria-label]&#x3D;&quot;
+                        (p.activo ? &#x27;Retirar &#x27; : &#x27;Publicar &#x27;) + p.nombre
+                    &quot;
+                    [disabled]&#x3D;&quot;
+                        ocupado ||
+                        tienda.cargandoProductos() ||
+                        !!tienda.errorProductos()
+                    &quot;
+                    (click)&#x3D;&quot;solicitarCambioProducto(p)&quot;
+                    &gt;
+                    {{ p.activo ? &#x27;Retirar&#x27; : &#x27;Publicar&#x27; }}
+                    &lt;/button&gt;
+
+                    &lt;button
+                    class&#x3D;&quot;btn btn-sm acceso-limpiar text-danger&quot;
+                    type&#x3D;&quot;button&quot;
+                    [attr.aria-label]&#x3D;&quot;
+                        &#x27;Eliminar definitivamente &#x27; + p.nombre
+                    &quot;
+                    [disabled]&#x3D;&quot;
+                        ocupado ||
+                        tienda.cargandoProductos() ||
+                        !!tienda.errorProductos()
+                    &quot;
+                    (click)&#x3D;&quot;solicitarEliminacion(p)&quot;
+                    &gt;
+                    Eliminar
+                    &lt;/button&gt;
+                &lt;/div&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+
+            &lt;tr *ngIf&#x3D;&quot;!productos.length&quot;&gt;
+                &lt;td colspan&#x3D;&quot;8&quot;&gt;
+                No hay juegos que coincidan con los filtros.
+                &lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Usuarios. --&gt;
+    &lt;section class&#x3D;&quot;panel-cuenta&quot;&gt;
+        &lt;h2&gt;Usuarios&lt;/h2&gt;
+
+        &lt;p class&#x3D;&quot;aviso-cuenta&quot;&gt;
+        Edita los datos de clientes o cambia el estado de sus cuentas.
+        Las compras se conservan.
+        &lt;/p&gt;
+
+        &lt;div
+        class&#x3D;&quot;table-responsive&quot;
+        tabindex&#x3D;&quot;0&quot;
+        role&#x3D;&quot;region&quot;
+        aria-label&#x3D;&quot;Usuarios registrados&quot;
+        &gt;
+        &lt;table class&#x3D;&quot;table tabla-panel&quot;&gt;
+            &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th scope&#x3D;&quot;col&quot;&gt;Nombre&lt;/th&gt;
+                &lt;th scope&#x3D;&quot;col&quot;&gt;Usuario&lt;/th&gt;
+                &lt;th scope&#x3D;&quot;col&quot;&gt;Correo&lt;/th&gt;
+                &lt;th scope&#x3D;&quot;col&quot;&gt;Rol&lt;/th&gt;
+                &lt;th scope&#x3D;&quot;col&quot;&gt;Estado&lt;/th&gt;
+                &lt;th scope&#x3D;&quot;col&quot;&gt;Acciones&lt;/th&gt;
+            &lt;/tr&gt;
+            &lt;/thead&gt;
+
+            &lt;tbody&gt;
+            &lt;tr *ngFor&#x3D;&quot;let u of tienda.cuentas&quot;&gt;
+                &lt;td&gt;{{ u.nombre }}&lt;/td&gt;
+                &lt;td&gt;{{ u.usuario }}&lt;/td&gt;
+                &lt;td&gt;{{ u.correo }}&lt;/td&gt;
+                &lt;td&gt;{{ u.rol }}&lt;/td&gt;
+                &lt;td&gt;{{ u.activo ? &#x27;Activo&#x27; : &#x27;Inactivo&#x27; }}&lt;/td&gt;
+
+                &lt;td&gt;
+                &lt;div
+                    *ngIf&#x3D;&quot;u.rol &#x3D;&#x3D;&#x3D; &#x27;cliente&#x27;; else admin&quot;
+                    class&#x3D;&quot;acciones-producto&quot;
+                &gt;
+                    &lt;button
+                    class&#x3D;&quot;btn btn-sm acceso-limpiar&quot;
+                    type&#x3D;&quot;button&quot;
+                    [attr.aria-label]&#x3D;&quot;&#x27;Editar cliente &#x27; + u.usuario&quot;
+                    [disabled]&#x3D;&quot;ocupado&quot;
+                    (click)&#x3D;&quot;editarCliente(u)&quot;
+                    &gt;
+                    Editar
+                    &lt;/button&gt;
+
+                    &lt;button
+                    class&#x3D;&quot;btn btn-sm acceso-limpiar&quot;
+                    type&#x3D;&quot;button&quot;
+                    [disabled]&#x3D;&quot;ocupado&quot;
+                    (click)&#x3D;&quot;solicitarCambioUsuario(u)&quot;
+                    &gt;
+                    {{ u.activo ? &#x27;Desactivar&#x27; : &#x27;Activar&#x27; }}
+                    &lt;/button&gt;
+                &lt;/div&gt;
+
+                &lt;ng-template #admin&gt;
+                    Administrador
+                &lt;/ng-template&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Pedidos e informes. --&gt;
+    &lt;section class&#x3D;&quot;panel-cuenta mt-4&quot;&gt;
+        &lt;div
+        class&#x3D;&quot;d-flex flex-wrap justify-content-between gap-3 align-items-end mb-4&quot;
+        &gt;
+        &lt;h2&gt;Pedidos de la tienda&lt;/h2&gt;
+
+        &lt;div&gt;
+            &lt;label for&#x3D;&quot;mes&quot; class&#x3D;&quot;form-label&quot;&gt;
+            Período (vacío para todos)
+            &lt;/label&gt;
+
+            &lt;input
+            id&#x3D;&quot;mes&quot;
+            class&#x3D;&quot;form-control&quot;
+            type&#x3D;&quot;month&quot;
+            [(ngModel)]&#x3D;&quot;mes&quot;
+            &gt;
+        &lt;/div&gt;
+
+        &lt;button
+            class&#x3D;&quot;btn acceso-limpiar&quot;
+            type&#x3D;&quot;button&quot;
+            (click)&#x3D;&quot;exportar()&quot;
+        &gt;
+            Descargar CSV
+        &lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;p
+        *ngIf&#x3D;&quot;!pedidosMes.length&quot;
+        class&#x3D;&quot;aviso-cuenta&quot;
+        &gt;
+        Todavía no hay pedidos confirmados en este período.
+        &lt;/p&gt;
+
+        &lt;app-pedido-card
+        *ngFor&#x3D;&quot;let p of pedidosMes&quot;
+        [pedido]&#x3D;&quot;p&quot;
+        [administrador]&#x3D;&quot;true&quot;
+        &gt;&lt;/app-pedido-card&gt;
+
+        &lt;h2 class&#x3D;&quot;mt-4&quot;&gt;Informe de ventas&lt;/h2&gt;
+
+        &lt;p&gt;
+        &lt;strong&gt;
+            Ventas: {{ tienda.moneda(ventas) }}
+        &lt;/strong&gt;
+
+        · {{ pedidosMes.length }} pedidos
+        · {{ unidades }} juegos vendidos
+        &lt;/p&gt;
+
+        &lt;h3&gt;Productos más vendidos&lt;/h3&gt;
+
+        &lt;div class&#x3D;&quot;table-responsive&quot;&gt;
+        &lt;table class&#x3D;&quot;table&quot;&gt;
+            &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th scope&#x3D;&quot;col&quot;&gt;Juego&lt;/th&gt;
+                &lt;th scope&#x3D;&quot;col&quot;&gt;Unidades&lt;/th&gt;
+                &lt;th scope&#x3D;&quot;col&quot;&gt;Ventas&lt;/th&gt;
+            &lt;/tr&gt;
+            &lt;/thead&gt;
+
+            &lt;tbody&gt;
+            &lt;tr *ngFor&#x3D;&quot;let p of masVendidos&quot;&gt;
+                &lt;td&gt;{{ p.nombre }}&lt;/td&gt;
+                &lt;td&gt;{{ p.cantidad }}&lt;/td&gt;
+                &lt;td&gt;{{ tienda.moneda(p.total) }}&lt;/td&gt;
+            &lt;/tr&gt;
+
+            &lt;tr *ngIf&#x3D;&quot;!masVendidos.length&quot;&gt;
+                &lt;td colspan&#x3D;&quot;3&quot;&gt;
+                No hay ventas en este período.
+                &lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Formulario reactivo de productos. --&gt;
+    &lt;app-modal
+    *ngIf&#x3D;&quot;editor&quot;
+    [titulo]&#x3D;&quot;id ? &#x27;Editar juego&#x27; : &#x27;Agregar juego&#x27;&quot;
+    (cerrar)&#x3D;&quot;cerrarEditor()&quot;
+    &gt;
+    &lt;form
+        class&#x3D;&quot;row g-3&quot;
+        [formGroup]&#x3D;&quot;formularioProducto&quot;
+        [attr.aria-busy]&#x3D;&quot;guardando&quot;
+        (ngSubmit)&#x3D;&quot;guardar()&quot;
+        novalidate
+    &gt;
+        &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;
+        &lt;label for&#x3D;&quot;editor-nombre&quot; class&#x3D;&quot;form-label&quot;&gt;
+            Nombre
+        &lt;/label&gt;
+
+        &lt;input
+            id&#x3D;&quot;editor-nombre&quot;
+            class&#x3D;&quot;form-control&quot;
+            type&#x3D;&quot;text&quot;
+            formControlName&#x3D;&quot;nombre&quot;
+            maxlength&#x3D;&quot;100&quot;
+            [class.is-invalid]&#x3D;&quot;!!errorProducto(&#x27;nombre&#x27;)&quot;
+            [attr.aria-invalid]&#x3D;&quot;!!errorProducto(&#x27;nombre&#x27;)&quot;
+            aria-describedby&#x3D;&quot;error-editor-nombre&quot;
+            (input)&#x3D;&quot;borrarResultadoProducto()&quot;
+        &gt;
+
+        &lt;div
+            id&#x3D;&quot;error-editor-nombre&quot;
+            class&#x3D;&quot;invalid-feedback&quot;
+        &gt;
+            {{ errorProducto(&#x27;nombre&#x27;) }}
+        &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;
+        &lt;label for&#x3D;&quot;editor-categoria&quot; class&#x3D;&quot;form-label&quot;&gt;
+            Categoría
+        &lt;/label&gt;
+
+        &lt;select
+            id&#x3D;&quot;editor-categoria&quot;
+            class&#x3D;&quot;form-select&quot;
+            formControlName&#x3D;&quot;categoria&quot;
+            [class.is-invalid]&#x3D;&quot;!!errorProducto(&#x27;categoria&#x27;)&quot;
+            [attr.aria-invalid]&#x3D;&quot;!!errorProducto(&#x27;categoria&#x27;)&quot;
+            aria-describedby&#x3D;&quot;error-editor-categoria&quot;
+            (change)&#x3D;&quot;borrarResultadoProducto()&quot;
+        &gt;
+            &lt;option
+            *ngFor&#x3D;&quot;let c of categorias&quot;
+            [value]&#x3D;&quot;c.id&quot;
+            &gt;
+            {{ c.nombre }}
+            &lt;/option&gt;
+        &lt;/select&gt;
+
+        &lt;div
+            id&#x3D;&quot;error-editor-categoria&quot;
+            class&#x3D;&quot;invalid-feedback&quot;
+        &gt;
+            {{ errorProducto(&#x27;categoria&#x27;) }}
+        &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;col-12&quot;&gt;
+        &lt;label for&#x3D;&quot;editor-descripcion&quot; class&#x3D;&quot;form-label&quot;&gt;
+            Descripción
+        &lt;/label&gt;
+
+        &lt;textarea
+            id&#x3D;&quot;editor-descripcion&quot;
+            class&#x3D;&quot;form-control&quot;
+            formControlName&#x3D;&quot;descripcion&quot;
+            rows&#x3D;&quot;3&quot;
+            maxlength&#x3D;&quot;1000&quot;
+            [class.is-invalid]&#x3D;&quot;!!errorProducto(&#x27;descripcion&#x27;)&quot;
+            [attr.aria-invalid]&#x3D;&quot;!!errorProducto(&#x27;descripcion&#x27;)&quot;
+            aria-describedby&#x3D;&quot;error-editor-descripcion&quot;
+            (input)&#x3D;&quot;borrarResultadoProducto()&quot;
+        &gt;&lt;/textarea&gt;
+
+        &lt;div
+            id&#x3D;&quot;error-editor-descripcion&quot;
+            class&#x3D;&quot;invalid-feedback&quot;
+        &gt;
+            {{ errorProducto(&#x27;descripcion&#x27;) }}
+        &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;col-12 col-md-4&quot;&gt;
+        &lt;label for&#x3D;&quot;editor-precio&quot; class&#x3D;&quot;form-label&quot;&gt;
+            Precio normal
+        &lt;/label&gt;
+
+        &lt;input
+            id&#x3D;&quot;editor-precio&quot;
+            class&#x3D;&quot;form-control&quot;
+            type&#x3D;&quot;number&quot;
+            formControlName&#x3D;&quot;precio&quot;
+            min&#x3D;&quot;1&quot;
+            max&#x3D;&quot;1000000000&quot;
+            step&#x3D;&quot;1&quot;
+            [class.is-invalid]&#x3D;&quot;!!errorProducto(&#x27;precio&#x27;)&quot;
+            [attr.aria-invalid]&#x3D;&quot;!!errorProducto(&#x27;precio&#x27;)&quot;
+            aria-describedby&#x3D;&quot;error-editor-precio&quot;
+            (input)&#x3D;&quot;borrarResultadoProducto()&quot;
+        &gt;
+
+        &lt;div
+            id&#x3D;&quot;error-editor-precio&quot;
+            class&#x3D;&quot;invalid-feedback&quot;
+        &gt;
+            {{ errorProducto(&#x27;precio&#x27;) }}
+        &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;col-12 col-md-4&quot;&gt;
+        &lt;label for&#x3D;&quot;editor-descuento&quot; class&#x3D;&quot;form-label&quot;&gt;
+            Descuento (%)
+        &lt;/label&gt;
+
+        &lt;input
+            id&#x3D;&quot;editor-descuento&quot;
+            class&#x3D;&quot;form-control&quot;
+            type&#x3D;&quot;number&quot;
+            formControlName&#x3D;&quot;descuento&quot;
+            min&#x3D;&quot;0&quot;
+            max&#x3D;&quot;100&quot;
+            step&#x3D;&quot;1&quot;
+            [class.is-invalid]&#x3D;&quot;!!errorProducto(&#x27;descuento&#x27;)&quot;
+            [attr.aria-invalid]&#x3D;&quot;!!errorProducto(&#x27;descuento&#x27;)&quot;
+            aria-describedby&#x3D;&quot;error-editor-descuento&quot;
+            (input)&#x3D;&quot;borrarResultadoProducto()&quot;
+        &gt;
+
+        &lt;div
+            id&#x3D;&quot;error-editor-descuento&quot;
+            class&#x3D;&quot;invalid-feedback&quot;
+        &gt;
+            {{ errorProducto(&#x27;descuento&#x27;) }}
+        &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;col-12 col-md-4&quot;&gt;
+        &lt;label for&#x3D;&quot;editor-stock&quot; class&#x3D;&quot;form-label&quot;&gt;
+            Stock
+        &lt;/label&gt;
+
+        &lt;input
+            id&#x3D;&quot;editor-stock&quot;
+            class&#x3D;&quot;form-control&quot;
+            type&#x3D;&quot;number&quot;
+            formControlName&#x3D;&quot;stock&quot;
+            min&#x3D;&quot;0&quot;
+            max&#x3D;&quot;1000000&quot;
+            step&#x3D;&quot;1&quot;
+            [class.is-invalid]&#x3D;&quot;!!errorProducto(&#x27;stock&#x27;)&quot;
+            [attr.aria-invalid]&#x3D;&quot;!!errorProducto(&#x27;stock&#x27;)&quot;
+            aria-describedby&#x3D;&quot;error-editor-stock&quot;
+            (input)&#x3D;&quot;borrarResultadoProducto()&quot;
+        &gt;
+
+        &lt;div
+            id&#x3D;&quot;error-editor-stock&quot;
+            class&#x3D;&quot;invalid-feedback&quot;
+        &gt;
+            {{ errorProducto(&#x27;stock&#x27;) }}
+        &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;
+        &lt;label for&#x3D;&quot;editor-imagen&quot; class&#x3D;&quot;form-label&quot;&gt;
+            Imagen del proyecto
+        &lt;/label&gt;
+
+        &lt;select
+            id&#x3D;&quot;editor-imagen&quot;
+            class&#x3D;&quot;form-select&quot;
+            formControlName&#x3D;&quot;imagen&quot;
+            [class.is-invalid]&#x3D;&quot;!!errorProducto(&#x27;imagen&#x27;)&quot;
+            [attr.aria-invalid]&#x3D;&quot;!!errorProducto(&#x27;imagen&#x27;)&quot;
+            aria-describedby&#x3D;&quot;error-editor-imagen&quot;
+            (change)&#x3D;&quot;borrarResultadoProducto()&quot;
+        &gt;
+            &lt;option value&#x3D;&quot;&quot;&gt;Seleccionar imagen&lt;/option&gt;
+
+            &lt;option
+            *ngFor&#x3D;&quot;let imagen of imagenes&quot;
+            [value]&#x3D;&quot;imagen.ruta&quot;
+            &gt;
+            {{ imagen.nombre }}
+            &lt;/option&gt;
+
+            &lt;option
+            *ngIf&#x3D;&quot;edicion.imagen.startsWith(&#x27;data:&#x27;)&quot;
+            [value]&#x3D;&quot;edicion.imagen&quot;
+            &gt;
+            Foto subida desde el computador
+            &lt;/option&gt;
+        &lt;/select&gt;
+
+        &lt;div
+            id&#x3D;&quot;error-editor-imagen&quot;
+            class&#x3D;&quot;invalid-feedback&quot;
+        &gt;
+            {{ errorProducto(&#x27;imagen&#x27;) }}
+        &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;
+        &lt;label for&#x3D;&quot;archivo-imagen&quot; class&#x3D;&quot;form-label&quot;&gt;
+            O subir foto desde tu computador
+        &lt;/label&gt;
+
+        &lt;input
+            id&#x3D;&quot;archivo-imagen&quot;
+            class&#x3D;&quot;form-control&quot;
+            type&#x3D;&quot;file&quot;
+            [disabled]&#x3D;&quot;guardando&quot;
+            accept&#x3D;&quot;image/png,image/jpeg,image/webp&quot;
+            aria-describedby&#x3D;&quot;ayuda-archivo-imagen estado-archivo-imagen&quot;
+            (change)&#x3D;&quot;subir($event)&quot;
+        &gt;
+
+        &lt;small
+            id&#x3D;&quot;ayuda-archivo-imagen&quot;
+            class&#x3D;&quot;form-text&quot;
+        &gt;
+            PNG, JPG o WebP, hasta 5 MB.
+        &lt;/small&gt;
+
+        &lt;p
+            id&#x3D;&quot;estado-archivo-imagen&quot;
+            class&#x3D;&quot;mt-2 mb-0&quot;
+            role&#x3D;&quot;status&quot;
+            aria-live&#x3D;&quot;polite&quot;
+        &gt;
+            {{ fotoEstado }}
+        &lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div
+        class&#x3D;&quot;col-12 d-flex flex-wrap gap-3 align-items-center&quot;
+        &gt;
+        &lt;img
+            *ngIf&#x3D;&quot;edicion.imagen&quot;
+            class&#x3D;&quot;vista-imagen-producto&quot;
+            [src]&#x3D;&quot;edicion.imagen&quot;
+            [alt]&#x3D;&quot;edicion.nombre || &#x27;Vista previa del juego&#x27;&quot;
+        &gt;
+
+        &lt;p class&#x3D;&quot;mb-0&quot;&gt;
+            Precio final:
+
+            &lt;strong&gt;
+            {{ tienda.moneda(tienda.precioFinal(edicion)) }}
+            &lt;/strong&gt;
+        &lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;col-12 d-flex flex-wrap gap-2 mt-4&quot;&gt;
+        &lt;button
+            class&#x3D;&quot;btn acceso-enviar&quot;
+            type&#x3D;&quot;submit&quot;
+            [disabled]&#x3D;&quot;guardando || fotoPendiente&quot;
+        &gt;
+            {{
+            guardando
+                ? &#x27;Guardando…&#x27;
+                : (fotoPendiente ? &#x27;Preparando foto…&#x27; : &#x27;Guardar juego&#x27;)
+            }}
+        &lt;/button&gt;
+
+        &lt;button
+            class&#x3D;&quot;btn acceso-limpiar&quot;
+            type&#x3D;&quot;button&quot;
+            [disabled]&#x3D;&quot;guardando&quot;
+            (click)&#x3D;&quot;limpiarProducto()&quot;
+        &gt;
+            Limpiar
+        &lt;/button&gt;
+
+        &lt;button
+            class&#x3D;&quot;btn acceso-limpiar&quot;
+            type&#x3D;&quot;button&quot;
+            [disabled]&#x3D;&quot;guardando&quot;
+            (click)&#x3D;&quot;cerrarEditor()&quot;
+        &gt;
+            Cancelar
+        &lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;p
+        class&#x3D;&quot;col-12 text-danger mb-0&quot;
+        role&#x3D;&quot;status&quot;
+        aria-live&#x3D;&quot;polite&quot;
+        &gt;
+        {{ resultado }}
+        &lt;/p&gt;
+    &lt;/form&gt;
+    &lt;/app-modal&gt;
+
+    &lt;!-- Formulario reactivo de clientes. --&gt;
+    &lt;app-modal
+    *ngIf&#x3D;&quot;cliente&quot;
+    titulo&#x3D;&quot;Editar cliente&quot;
+    (cerrar)&#x3D;&quot;cliente &#x3D; null&quot;
+    &gt;
+    &lt;form
+        class&#x3D;&quot;row g-3&quot;
+        [formGroup]&#x3D;&quot;formularioCliente&quot;
+        (ngSubmit)&#x3D;&quot;guardarCliente()&quot;
+        novalidate
+    &gt;
+        &lt;div
+        *ngFor&#x3D;&quot;let c of camposCliente&quot;
+        class&#x3D;&quot;col-12&quot;
+        [class.col-md-6]&#x3D;&quot;c.id !&#x3D;&#x3D; &#x27;direccion&#x27;&quot;
+        &gt;
+        &lt;label
+            class&#x3D;&quot;form-label&quot;
+            [for]&#x3D;&quot;&#x27;cliente-&#x27; + c.id&quot;
+        &gt;
+            {{ c.label }}
+        &lt;/label&gt;
+
+        &lt;input
+            class&#x3D;&quot;form-control&quot;
+            [id]&#x3D;&quot;&#x27;cliente-&#x27; + c.id&quot;
+            [type]&#x3D;&quot;c.tipo&quot;
+            [formControlName]&#x3D;&quot;c.id&quot;
+            [class.is-invalid]&#x3D;&quot;!!errorCliente(c.id)&quot;
+            [attr.aria-invalid]&#x3D;&quot;!!errorCliente(c.id)&quot;
+            [attr.aria-describedby]&#x3D;&quot;&#x27;error-cliente-&#x27; + c.id&quot;
+            (input)&#x3D;&quot;borrarMensajeCliente()&quot;
+        &gt;
+
+        &lt;div
+            class&#x3D;&quot;invalid-feedback&quot;
+            [id]&#x3D;&quot;&#x27;error-cliente-&#x27; + c.id&quot;
+        &gt;
+            {{ errorCliente(c.id) }}
+        &lt;/div&gt;
+
+        &lt;small
+            *ngIf&#x3D;&quot;c.id &#x3D;&#x3D;&#x3D; &#x27;nacimiento&#x27;&quot;
+            class&#x3D;&quot;form-text&quot;
+        &gt;
+            Debe tener al menos 13 años cumplidos.
+        &lt;/small&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;col-12 d-flex flex-wrap gap-2 mt-4&quot;&gt;
+        &lt;button
+            class&#x3D;&quot;btn acceso-enviar&quot;
+            type&#x3D;&quot;submit&quot;
+        &gt;
+            Guardar cliente
+        &lt;/button&gt;
+
+        &lt;button
+            class&#x3D;&quot;btn acceso-limpiar&quot;
+            type&#x3D;&quot;button&quot;
+            (click)&#x3D;&quot;limpiarCliente()&quot;
+        &gt;
+            Limpiar
+        &lt;/button&gt;
+
+        &lt;button
+            class&#x3D;&quot;btn acceso-limpiar&quot;
+            type&#x3D;&quot;button&quot;
+            (click)&#x3D;&quot;cliente &#x3D; null&quot;
+        &gt;
+            Cancelar
+        &lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;p
+        class&#x3D;&quot;col-12 text-danger mb-0&quot;
+        role&#x3D;&quot;status&quot;
+        aria-live&#x3D;&quot;polite&quot;
+        &gt;
+        {{ mensajeCliente }}
+        &lt;/p&gt;
+    &lt;/form&gt;
+    &lt;/app-modal&gt;
+
+    &lt;!-- Confirmación de cambios de estado. --&gt;
+    &lt;app-modal
+    *ngIf&#x3D;&quot;pendiente as p&quot;
+    titulo&#x3D;&quot;Confirmar cambio&quot;
+    (cerrar)&#x3D;&quot;cerrarEstado()&quot;
+    &gt;
+    &lt;div [attr.aria-busy]&#x3D;&quot;actualizandoEstado&quot;&gt;
+        &lt;p&gt;
+        ¿{{
+            p.tipo &#x3D;&#x3D;&#x3D; &#x27;producto&#x27;
+            ? (p.activo ? &#x27;Publicar&#x27; : &#x27;Retirar&#x27;)
+            : (p.activo ? &#x27;Activar&#x27; : &#x27;Desactivar&#x27;)
+        }}
+        “{{ p.nombre }}”? Sus datos se conservarán.
+        &lt;/p&gt;
+
+        &lt;div class&#x3D;&quot;d-flex flex-wrap gap-2&quot;&gt;
+        &lt;button
+            class&#x3D;&quot;btn acceso-enviar&quot;
+            type&#x3D;&quot;button&quot;
+            [disabled]&#x3D;&quot;actualizandoEstado&quot;
+            (click)&#x3D;&quot;confirmarEstado()&quot;
+        &gt;
+            {{ actualizandoEstado ? &#x27;Procesando…&#x27; : &#x27;Confirmar&#x27; }}
+        &lt;/button&gt;
+
+        &lt;button
+            class&#x3D;&quot;btn acceso-limpiar&quot;
+            type&#x3D;&quot;button&quot;
+            [disabled]&#x3D;&quot;actualizandoEstado&quot;
+            (click)&#x3D;&quot;cerrarEstado()&quot;
+        &gt;
+            Cancelar
+        &lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;p
+        class&#x3D;&quot;text-danger mt-3 mb-0&quot;
+        role&#x3D;&quot;status&quot;
+        aria-live&#x3D;&quot;polite&quot;
+        &gt;
+        {{ resultadoEstado }}
+        &lt;/p&gt;
+    &lt;/div&gt;
+    &lt;/app-modal&gt;
+
+    &lt;!-- Confirmación de eliminación definitiva. --&gt;
+    &lt;app-modal
+    *ngIf&#x3D;&quot;eliminacion as p&quot;
+    titulo&#x3D;&quot;Eliminar juego&quot;
+    (cerrar)&#x3D;&quot;cerrarEliminacion()&quot;
+    &gt;
+    &lt;div [attr.aria-busy]&#x3D;&quot;eliminando&quot;&gt;
+        &lt;p&gt;
+        ¿Quieres eliminar definitivamente “{{ p.nombre }}”?
+        &lt;/p&gt;
+
+        &lt;p class&#x3D;&quot;aviso-cuenta&quot;&gt;
+        El juego se quitará del catálogo y del inventario.
+        Los pedidos ya realizados conservarán sus datos.
+        &lt;/p&gt;
+
+        &lt;p class&#x3D;&quot;text-danger&quot;&gt;
+        Esta acción no se puede deshacer.
+        &lt;/p&gt;
+
+        &lt;div class&#x3D;&quot;d-flex flex-wrap gap-2&quot;&gt;
+        &lt;button
+            class&#x3D;&quot;btn acceso-enviar&quot;
+            type&#x3D;&quot;button&quot;
+            [disabled]&#x3D;&quot;eliminando&quot;
+            (click)&#x3D;&quot;confirmarEliminacion()&quot;
+        &gt;
+            {{ eliminando ? &#x27;Eliminando…&#x27; : &#x27;Eliminar definitivamente&#x27; }}
+        &lt;/button&gt;
+
+        &lt;button
+            class&#x3D;&quot;btn acceso-limpiar&quot;
+            type&#x3D;&quot;button&quot;
+            [disabled]&#x3D;&quot;eliminando&quot;
+            (click)&#x3D;&quot;cerrarEliminacion()&quot;
+        &gt;
+            Cancelar
+        &lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;p
+        class&#x3D;&quot;text-danger mt-3 mb-0&quot;
+        role&#x3D;&quot;status&quot;
+        aria-live&#x3D;&quot;polite&quot;
+        &gt;
+        {{ resultadoEliminacion }}
+        &lt;/p&gt;
+    &lt;/div&gt;
+    &lt;/app-modal&gt;</code></pre>
     </div>
 
 
@@ -3218,8 +5010,8 @@ limpiado o se seleccionó otra imagen.</p>
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><div class="contenedor container pagina-cuenta"><p class="etiqueta">Administración</p><h1>Panel de TableFamily</h1><p class="aviso-cuenta">Gestiona los juegos, sus promociones y el inventario de TableFamily.</p><div class="row g-4 mb-4"><div class="col-12 col-md-6"><div class="panel-cuenta"><h2>Juegos publicados</h2><p class="dato-panel mb-0">{{activos}}</p></div></div><div class="col-12 col-md-6"><div class="panel-cuenta"><h2>Cuentas registradas</h2><p class="dato-panel mb-0">{{tienda.cuentas.length}}</p></div></div></div><p class="aviso-cuenta mb-4">{{tienda.inventario.length}} juegos en inventario · {{tienda.inventario.length-activos}} retirados.</p><p role="status" [class.text-danger]="fallo">{{mensaje}}</p><section class="panel-cuenta mb-4"><div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4"><div><h2>Productos e inventario</h2><p class="aviso-cuenta mb-0">Los cambios se reflejan en las categorías de la tienda.</p></div><button class="btn acceso-enviar flex-grow-0" type="button" (click)="abrir()">Agregar juego</button></div><div class="row g-3 mb-4"><div class="col-12 col-md-6"><label for="buscar-producto" class="form-label">Buscar juego</label><input id="buscar-producto" class="form-control" [(ngModel)]="busqueda"></div><div class="col-6 col-md-3"><label for="filtro-categoria" class="form-label">Categoría</label><select id="filtro-categoria" class="form-select" [(ngModel)]="categoria"><option value="">Todas</option><option *ngFor="let c of categorias" [value]="c.id">{{c.nombre}}</option></select></div><div class="col-6 col-md-3"><label for="filtro-estado" class="form-label">Estado</label><select id="filtro-estado" class="form-select" [(ngModel)]="estado"><option value="todos">Todos</option><option value="publicados">Publicados</option><option value="retirados">Retirados</option></select></div></div><div class="table-responsive" tabindex="0" role="region" aria-label="Inventario de juegos"><table class="table tabla-panel"><thead><tr><th scope="col">Juego</th><th scope="col">Categoría</th><th scope="col">Precio normal</th><th scope="col">Descuento</th><th scope="col">Precio final</th><th scope="col">Stock</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead><tbody><tr *ngFor="let p of productos"><td>{{p.nombre}}</td><td>{{p.categoria}}</td><td>{{tienda.moneda(p.precio)}}</td><td>{{p.descuento}} %</td><td>{{tienda.moneda(tienda.precioFinal(p))}}</td><td [class.stock-agotado]="p.stock===0">{{p.stock}}</td><td>{{p.activo?\'Publicado\':\'Retirado\'}}</td><td><div class="acciones-producto"><button class="btn btn-sm acceso-limpiar" type="button" (click)="abrir(p)" [attr.aria-label]="\'Editar \'+p.nombre">Editar</button><button class="btn btn-sm acceso-limpiar" type="button" (click)="pendiente={tipo:\'producto\',id:p.id,activo:!p.activo,nombre:p.nombre}" [attr.aria-label]="(p.activo?\'Retirar \':\'Publicar \')+p.nombre">{{p.activo?\'Retirar\':\'Publicar\'}}</button></div></td></tr><tr *ngIf="!productos.length"><td colspan="8">No hay juegos que coincidan con los filtros.</td></tr></tbody></table></div></section><section class="panel-cuenta"><h2>Usuarios</h2><p class="aviso-cuenta">Edita los datos de clientes o cambia el estado de sus cuentas. Las compras se conservan.</p><div class="table-responsive" tabindex="0" role="region" aria-label="Usuarios registrados"><table class="table tabla-panel"><thead><tr><th scope="col">Nombre</th><th scope="col">Usuario</th><th scope="col">Correo</th><th scope="col">Rol</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead><tbody><tr *ngFor="let u of tienda.cuentas"><td>{{u.nombre}}</td><td>{{u.usuario}}</td><td>{{u.correo}}</td><td>{{u.rol}}</td><td>{{u.activo?\'Activo\':\'Inactivo\'}}</td><td><div *ngIf="u.rol===\'cliente\';else admin" class="acciones-producto"><button class="btn btn-sm acceso-limpiar" type="button" (click)="editarCliente(u)" [attr.aria-label]="\'Editar cliente \'+u.usuario">Editar</button><button class="btn btn-sm acceso-limpiar" type="button" (click)="pendiente={tipo:\'usuario\',id:u.id,activo:!u.activo,nombre:u.usuario}">{{u.activo?\'Desactivar\':\'Activar\'}}</button></div><ng-template #admin>Administrador</ng-template></td></tr></tbody></table></div></section><section class="panel-cuenta mt-4"><div class="d-flex flex-wrap justify-content-between gap-3 align-items-end mb-4"><h2>Pedidos de la tienda</h2><div><label for="mes" class="form-label">Período (vacío para todos)</label><input id="mes" type="month" class="form-control" [(ngModel)]="mes"></div><button type="button" class="btn acceso-limpiar" (click)="exportar()">Descargar CSV</button></div><ng-container><p *ngIf="!pedidosMes.length" class="aviso-cuenta">Todavía no hay pedidos confirmados en este período.</p><app-pedido-card *ngFor="let p of pedidosMes" [pedido]="p" [administrador]="true"/></ng-container><ng-container><h2 class="mt-4">Informe de ventas</h2><p><strong>Ventas: {{tienda.moneda(ventas)}}</strong> · {{pedidosMes.length}} pedidos · {{unidades}} juegos vendidos</p><h3>Productos más vendidos</h3><div class="table-responsive"><table class="table"><thead><tr><th scope="col">Juego</th><th scope="col">Unidades</th><th scope="col">Ventas</th></tr></thead><tbody><tr *ngFor="let p of masVendidos"><td>{{p.nombre}}</td><td>{{p.cantidad}}</td><td>{{tienda.moneda(p.total)}}</td></tr><tr *ngIf="!masVendidos.length"><td colspan="3">No hay ventas en este período.</td></tr></tbody></table></div></ng-container></section></div><app-modal *ngIf="editor" [titulo]="id?\'Editar juego\':\'Agregar juego\'" (cerrar)="cerrarEditor()"><form class="row g-3" (ngSubmit)="guardar()" novalidate><div class="col-12 col-md-6"><label for="editor-nombre" class="form-label">Nombre</label><input id="editor-nombre" name="nombre" class="form-control" [(ngModel)]="edicion.nombre" [class.is-invalid]="!!errores[\'nombre\']"><div class="invalid-feedback">{{errores[\'nombre\']}}</div></div><div class="col-12 col-md-6"><label for="editor-categoria" class="form-label">Categoría</label><select id="editor-categoria" name="categoria" class="form-select" [(ngModel)]="edicion.categoria"><option *ngFor="let c of categorias" [value]="c.id">{{c.nombre}}</option></select></div><div class="col-12"><label for="editor-descripcion" class="form-label">Descripción</label><textarea id="editor-descripcion" name="descripcion" class="form-control" [(ngModel)]="edicion.descripcion" [class.is-invalid]="!!errores[\'descripcion\']"></textarea><div class="invalid-feedback">{{errores[\'descripcion\']}}</div></div><div class="col-12 col-md-4"><label for="editor-precio" class="form-label">Precio normal</label><input id="editor-precio" name="precio" type="number" min="1" step="1" class="form-control" [(ngModel)]="edicion.precio" [class.is-invalid]="!!errores[\'precio\']"><div class="invalid-feedback">{{errores[\'precio\']}}</div></div><div class="col-12 col-md-4"><label for="editor-descuento" class="form-label">Descuento (%)</label><input id="editor-descuento" name="descuento" type="number" min="0" max="100" step="1" class="form-control" [(ngModel)]="edicion.descuento" [class.is-invalid]="!!errores[\'descuento\']"><div class="invalid-feedback">{{errores[\'descuento\']}}</div></div><div class="col-12 col-md-4"><label for="editor-stock" class="form-label">Stock</label><input id="editor-stock" name="stock" type="number" min="0" step="1" class="form-control" [(ngModel)]="edicion.stock" [class.is-invalid]="!!errores[\'stock\']"><div class="invalid-feedback">{{errores[\'stock\']}}</div></div><div class="col-12 col-md-6"><label for="editor-imagen" class="form-label">Imagen del proyecto</label><select id="editor-imagen" name="imagen" class="form-select" [(ngModel)]="edicion.imagen"><option value="">Seleccionar imagen</option><option *ngFor="let i of imagenes" [value]="i.ruta">{{i.nombre}}</option><option *ngIf="edicion.imagen.startsWith(\'data:\')" [value]="edicion.imagen">Foto subida desde el computador</option></select></div><div class="col-12 col-md-6"><label for="archivo-imagen" class="form-label">O subir foto desde tu computador</label><input id="archivo-imagen" class="form-control" type="file" accept="image/png,image/jpeg,image/webp" (change)="subir($event)"><small>PNG, JPG o WebP, hasta 5 MB.</small><p role="status">{{fotoEstado}}</p></div><p class="col-12 text-danger" *ngIf="errores[\'imagen\']">{{errores[\'imagen\']}}</p><div class="col-12 d-flex gap-3 align-items-center"><img *ngIf="edicion.imagen" class="vista-imagen-producto" [src]="edicion.imagen" [alt]="edicion.nombre || \'Vista previa\'"><p>Precio final: <strong>{{tienda.moneda(tienda.precioFinal(edicion))}}</strong></p></div><div class="col-12 d-flex flex-wrap gap-2"><button class="btn acceso-enviar" type="submit" [disabled]="fotoPendiente">Guardar juego</button><button class="btn acceso-limpiar" type="button" (click)="cerrarEditor()">Cancelar</button></div><p class="col-12 text-danger" role="status">{{resultado}}</p></form></app-modal><app-modal *ngIf="cliente" titulo="Editar cliente" (cerrar)="cliente=null"><form class="row g-3" (ngSubmit)="guardarCliente()" novalidate><div *ngFor="let c of camposCliente" class="col-12 col-md-6"><label class="form-label" [for]="\'cliente-\'+c.id">{{c.label}}</label><input class="form-control" [id]="\'cliente-\'+c.id" [name]="c.id" [type]="c.tipo" [(ngModel)]="datosCliente[c.id]" [class.is-invalid]="!!erroresCliente[c.id]"><div class="invalid-feedback">{{erroresCliente[c.id]}}</div></div><div class="col-12"><button class="btn acceso-enviar" type="submit">Guardar cliente</button></div><p class="col-12 text-danger" role="status">{{mensajeCliente}}</p></form></app-modal><app-modal *ngIf="pendiente as p" titulo="Confirmar cambio" (cerrar)="pendiente=null"><p>¿{{p.tipo===\'producto\'?(p.activo?\'Publicar\':\'Retirar\'):(p.activo?\'Activar\':\'Desactivar\')}} “{{p.nombre}}”? Sus datos se conservarán.</p><div class="d-flex gap-2"><button type="button" class="btn acceso-enviar" (click)="confirmarEstado()">Confirmar</button><button type="button" class="btn acceso-limpiar" (click)="pendiente=null">Cancelar</button></div></app-modal></div>'
-    var COMPONENTS = [{'name': 'AccesoComponent', 'selector': 'app-acceso'},{'name': 'AccesoRutaComponent', 'selector': 'app-acceso-ruta'},{'name': 'AdministracionComponent', 'selector': 'app-administracion'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'CarritoComponent', 'selector': 'app-carrito'},{'name': 'CatalogoComponent', 'selector': 'app-catalogo'},{'name': 'ComprasComponent', 'selector': 'app-compras'},{'name': 'DetalleComponent', 'selector': 'app-detalle'},{'name': 'FooterComponent', 'selector': 'app-footer'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'InicioComponent', 'selector': 'app-inicio'},{'name': 'ModalComponent', 'selector': 'app-modal'},{'name': 'NoEncontradoComponent', 'selector': 'app-no-encontrado'},{'name': 'PedidoCardComponent', 'selector': 'app-pedido-card'},{'name': 'PerfilComponent', 'selector': 'app-perfil'},{'name': 'ProductoCardComponent', 'selector': 'app-producto-card'},{'name': 'TemplatePlaygroundComponent', 'selector': 'template-playground-root'}];
+        var COMPONENT_TEMPLATE = '<div>    <div class="contenedor container pagina-cuenta">    <p class="etiqueta">Administración</p>    <h1>Panel de TableFamily</h1>    <p class="aviso-cuenta">        Gestiona los juegos, sus promociones y el inventario de TableFamily.    </p>    <div class="row g-4 mb-4">        <div class="col-12 col-md-6">        <div class="panel-cuenta">            <h2>Juegos publicados</h2>            <p class="dato-panel mb-0">{{ activos }}</p>        </div>        </div>        <div class="col-12 col-md-6">        <div class="panel-cuenta">            <h2>Cuentas registradas</h2>            <p class="dato-panel mb-0">            {{ tienda.cuentas.length }}            </p>        </div>        </div>    </div>    <p class="aviso-cuenta mb-4">        {{ tienda.inventario.length }} juegos en inventario ·        {{ tienda.inventario.length - activos }} retirados.    </p>    <p        role="status"        aria-live="polite"        [class.text-danger]="fallo"    >        {{ mensaje }}    </p>    <!-- Productos e inventario. -->    <section class="panel-cuenta mb-4">        <div        class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4"        >        <div>            <h2>Productos e inventario</h2>            <p class="aviso-cuenta mb-0">            Los cambios se reflejan en las categorías de la tienda.            </p>        </div>        <button            class="btn acceso-enviar flex-grow-0"            type="button"            [disabled]="            ocupado ||            tienda.cargandoProductos() ||            !!tienda.errorProductos()            "            (click)="abrir()"        >            Agregar juego        </button>        </div>        <p        *ngIf="tienda.cargandoProductos()"        class="aviso-cuenta"        role="status"        aria-live="polite"        >        Cargando juegos…        </p>        <div        *ngIf="tienda.errorProductos() as errorCarga"        class="mb-4"        role="alert"        >        <p class="text-danger">            {{ errorCarga }}        </p>        <button            class="btn acceso-limpiar"            type="button"            [disabled]="ocupado || tienda.cargandoProductos()"            (click)="recargarProductos()"        >            Reintentar carga        </button>        </div>        <div class="row g-3 mb-4">        <div class="col-12 col-md-6">            <label for="buscar-producto" class="form-label">            Buscar juego            </label>            <input            id="buscar-producto"            class="form-control"            type="text"            [(ngModel)]="busqueda"            >        </div>        <div class="col-6 col-md-3">            <label for="filtro-categoria" class="form-label">            Categoría            </label>            <select            id="filtro-categoria"            class="form-select"            [(ngModel)]="categoria"            >            <option value="">Todas</option>            <option                *ngFor="let c of categorias"                [value]="c.id"            >                {{ c.nombre }}            </option>            </select>        </div>        <div class="col-6 col-md-3">            <label for="filtro-estado" class="form-label">            Estado            </label>            <select            id="filtro-estado"            class="form-select"            [(ngModel)]="estado"            >            <option value="todos">Todos</option>            <option value="publicados">Publicados</option>            <option value="retirados">Retirados</option>            </select>        </div>        </div>        <div        *ngIf="!tienda.cargandoProductos() && !tienda.errorProductos()"        class="table-responsive"        tabindex="0"        role="region"        aria-label="Inventario de juegos"        >        <table class="table tabla-panel">            <thead>            <tr>                <th scope="col">Juego</th>                <th scope="col">Categoría</th>                <th scope="col">Precio normal</th>                <th scope="col">Descuento</th>                <th scope="col">Precio final</th>                <th scope="col">Stock</th>                <th scope="col">Estado</th>                <th scope="col">Acciones</th>            </tr>            </thead>            <tbody>            <tr *ngFor="let p of productos">                <td>{{ p.nombre }}</td>                <td>{{ p.categoria }}</td>                <td>{{ tienda.moneda(p.precio) }}</td>                <td>{{ p.descuento }} %</td>                <td>                {{ tienda.moneda(tienda.precioFinal(p)) }}                </td>                <td [class.stock-agotado]="p.stock === 0">                {{ p.stock }}                </td>                <td>                {{ p.activo ? \'Publicado\' : \'Retirado\' }}                </td>                <td>                <div class="acciones-producto">                    <button                    class="btn btn-sm acceso-limpiar"                    type="button"                    [attr.aria-label]="\'Editar \' + p.nombre"                    [disabled]="                        ocupado ||                        tienda.cargandoProductos() ||                        !!tienda.errorProductos()                    "                    (click)="abrir(p)"                    >                    Editar                    </button>                    <button                    class="btn btn-sm acceso-limpiar"                    type="button"                    [attr.aria-label]="                        (p.activo ? \'Retirar \' : \'Publicar \') + p.nombre                    "                    [disabled]="                        ocupado ||                        tienda.cargandoProductos() ||                        !!tienda.errorProductos()                    "                    (click)="solicitarCambioProducto(p)"                    >                    {{ p.activo ? \'Retirar\' : \'Publicar\' }}                    </button>                    <button                    class="btn btn-sm acceso-limpiar text-danger"                    type="button"                    [attr.aria-label]="                        \'Eliminar definitivamente \' + p.nombre                    "                    [disabled]="                        ocupado ||                        tienda.cargandoProductos() ||                        !!tienda.errorProductos()                    "                    (click)="solicitarEliminacion(p)"                    >                    Eliminar                    </button>                </div>                </td>            </tr>            <tr *ngIf="!productos.length">                <td colspan="8">                No hay juegos que coincidan con los filtros.                </td>            </tr>            </tbody>        </table>        </div>    </section>    <!-- Usuarios. -->    <section class="panel-cuenta">        <h2>Usuarios</h2>        <p class="aviso-cuenta">        Edita los datos de clientes o cambia el estado de sus cuentas.        Las compras se conservan.        </p>        <div        class="table-responsive"        tabindex="0"        role="region"        aria-label="Usuarios registrados"        >        <table class="table tabla-panel">            <thead>            <tr>                <th scope="col">Nombre</th>                <th scope="col">Usuario</th>                <th scope="col">Correo</th>                <th scope="col">Rol</th>                <th scope="col">Estado</th>                <th scope="col">Acciones</th>            </tr>            </thead>            <tbody>            <tr *ngFor="let u of tienda.cuentas">                <td>{{ u.nombre }}</td>                <td>{{ u.usuario }}</td>                <td>{{ u.correo }}</td>                <td>{{ u.rol }}</td>                <td>{{ u.activo ? \'Activo\' : \'Inactivo\' }}</td>                <td>                <div                    *ngIf="u.rol === \'cliente\'; else admin"                    class="acciones-producto"                >                    <button                    class="btn btn-sm acceso-limpiar"                    type="button"                    [attr.aria-label]="\'Editar cliente \' + u.usuario"                    [disabled]="ocupado"                    (click)="editarCliente(u)"                    >                    Editar                    </button>                    <button                    class="btn btn-sm acceso-limpiar"                    type="button"                    [disabled]="ocupado"                    (click)="solicitarCambioUsuario(u)"                    >                    {{ u.activo ? \'Desactivar\' : \'Activar\' }}                    </button>                </div>                <ng-template #admin>                    Administrador                </ng-template>                </td>            </tr>            </tbody>        </table>        </div>    </section>    <!-- Pedidos e informes. -->    <section class="panel-cuenta mt-4">        <div        class="d-flex flex-wrap justify-content-between gap-3 align-items-end mb-4"        >        <h2>Pedidos de la tienda</h2>        <div>            <label for="mes" class="form-label">            Período (vacío para todos)            </label>            <input            id="mes"            class="form-control"            type="month"            [(ngModel)]="mes"            >        </div>        <button            class="btn acceso-limpiar"            type="button"            (click)="exportar()"        >            Descargar CSV        </button>        </div>        <p        *ngIf="!pedidosMes.length"        class="aviso-cuenta"        >        Todavía no hay pedidos confirmados en este período.        </p>        <app-pedido-card        *ngFor="let p of pedidosMes"        [pedido]="p"        [administrador]="true"        ></app-pedido-card>        <h2 class="mt-4">Informe de ventas</h2>        <p>        <strong>            Ventas: {{ tienda.moneda(ventas) }}        </strong>        · {{ pedidosMes.length }} pedidos        · {{ unidades }} juegos vendidos        </p>        <h3>Productos más vendidos</h3>        <div class="table-responsive">        <table class="table">            <thead>            <tr>                <th scope="col">Juego</th>                <th scope="col">Unidades</th>                <th scope="col">Ventas</th>            </tr>            </thead>            <tbody>            <tr *ngFor="let p of masVendidos">                <td>{{ p.nombre }}</td>                <td>{{ p.cantidad }}</td>                <td>{{ tienda.moneda(p.total) }}</td>            </tr>            <tr *ngIf="!masVendidos.length">                <td colspan="3">                No hay ventas en este período.                </td>            </tr>            </tbody>        </table>        </div>    </section>    </div>    <!-- Formulario reactivo de productos. -->    <app-modal    *ngIf="editor"    [titulo]="id ? \'Editar juego\' : \'Agregar juego\'"    (cerrar)="cerrarEditor()"    >    <form        class="row g-3"        [formGroup]="formularioProducto"        [attr.aria-busy]="guardando"        (ngSubmit)="guardar()"        novalidate    >        <div class="col-12 col-md-6">        <label for="editor-nombre" class="form-label">            Nombre        </label>        <input            id="editor-nombre"            class="form-control"            type="text"            formControlName="nombre"            maxlength="100"            [class.is-invalid]="!!errorProducto(\'nombre\')"            [attr.aria-invalid]="!!errorProducto(\'nombre\')"            aria-describedby="error-editor-nombre"            (input)="borrarResultadoProducto()"        >        <div            id="error-editor-nombre"            class="invalid-feedback"        >            {{ errorProducto(\'nombre\') }}        </div>        </div>        <div class="col-12 col-md-6">        <label for="editor-categoria" class="form-label">            Categoría        </label>        <select            id="editor-categoria"            class="form-select"            formControlName="categoria"            [class.is-invalid]="!!errorProducto(\'categoria\')"            [attr.aria-invalid]="!!errorProducto(\'categoria\')"            aria-describedby="error-editor-categoria"            (change)="borrarResultadoProducto()"        >            <option            *ngFor="let c of categorias"            [value]="c.id"            >            {{ c.nombre }}            </option>        </select>        <div            id="error-editor-categoria"            class="invalid-feedback"        >            {{ errorProducto(\'categoria\') }}        </div>        </div>        <div class="col-12">        <label for="editor-descripcion" class="form-label">            Descripción        </label>        <textarea            id="editor-descripcion"            class="form-control"            formControlName="descripcion"            rows="3"            maxlength="1000"            [class.is-invalid]="!!errorProducto(\'descripcion\')"            [attr.aria-invalid]="!!errorProducto(\'descripcion\')"            aria-describedby="error-editor-descripcion"            (input)="borrarResultadoProducto()"        ></textarea>        <div            id="error-editor-descripcion"            class="invalid-feedback"        >            {{ errorProducto(\'descripcion\') }}        </div>        </div>        <div class="col-12 col-md-4">        <label for="editor-precio" class="form-label">            Precio normal        </label>        <input            id="editor-precio"            class="form-control"            type="number"            formControlName="precio"            min="1"            max="1000000000"            step="1"            [class.is-invalid]="!!errorProducto(\'precio\')"            [attr.aria-invalid]="!!errorProducto(\'precio\')"            aria-describedby="error-editor-precio"            (input)="borrarResultadoProducto()"        >        <div            id="error-editor-precio"            class="invalid-feedback"        >            {{ errorProducto(\'precio\') }}        </div>        </div>        <div class="col-12 col-md-4">        <label for="editor-descuento" class="form-label">            Descuento (%)        </label>        <input            id="editor-descuento"            class="form-control"            type="number"            formControlName="descuento"            min="0"            max="100"            step="1"            [class.is-invalid]="!!errorProducto(\'descuento\')"            [attr.aria-invalid]="!!errorProducto(\'descuento\')"            aria-describedby="error-editor-descuento"            (input)="borrarResultadoProducto()"        >        <div            id="error-editor-descuento"            class="invalid-feedback"        >            {{ errorProducto(\'descuento\') }}        </div>        </div>        <div class="col-12 col-md-4">        <label for="editor-stock" class="form-label">            Stock        </label>        <input            id="editor-stock"            class="form-control"            type="number"            formControlName="stock"            min="0"            max="1000000"            step="1"            [class.is-invalid]="!!errorProducto(\'stock\')"            [attr.aria-invalid]="!!errorProducto(\'stock\')"            aria-describedby="error-editor-stock"            (input)="borrarResultadoProducto()"        >        <div            id="error-editor-stock"            class="invalid-feedback"        >            {{ errorProducto(\'stock\') }}        </div>        </div>        <div class="col-12 col-md-6">        <label for="editor-imagen" class="form-label">            Imagen del proyecto        </label>        <select            id="editor-imagen"            class="form-select"            formControlName="imagen"            [class.is-invalid]="!!errorProducto(\'imagen\')"            [attr.aria-invalid]="!!errorProducto(\'imagen\')"            aria-describedby="error-editor-imagen"            (change)="borrarResultadoProducto()"        >            <option value="">Seleccionar imagen</option>            <option            *ngFor="let imagen of imagenes"            [value]="imagen.ruta"            >            {{ imagen.nombre }}            </option>            <option            *ngIf="edicion.imagen.startsWith(\'data:\')"            [value]="edicion.imagen"            >            Foto subida desde el computador            </option>        </select>        <div            id="error-editor-imagen"            class="invalid-feedback"        >            {{ errorProducto(\'imagen\') }}        </div>        </div>        <div class="col-12 col-md-6">        <label for="archivo-imagen" class="form-label">            O subir foto desde tu computador        </label>        <input            id="archivo-imagen"            class="form-control"            type="file"            [disabled]="guardando"            accept="image/png,image/jpeg,image/webp"            aria-describedby="ayuda-archivo-imagen estado-archivo-imagen"            (change)="subir($event)"        >        <small            id="ayuda-archivo-imagen"            class="form-text"        >            PNG, JPG o WebP, hasta 5 MB.        </small>        <p            id="estado-archivo-imagen"            class="mt-2 mb-0"            role="status"            aria-live="polite"        >            {{ fotoEstado }}        </p>        </div>        <div        class="col-12 d-flex flex-wrap gap-3 align-items-center"        >        <img            *ngIf="edicion.imagen"            class="vista-imagen-producto"            [src]="edicion.imagen"            [alt]="edicion.nombre || \'Vista previa del juego\'"        >        <p class="mb-0">            Precio final:            <strong>            {{ tienda.moneda(tienda.precioFinal(edicion)) }}            </strong>        </p>        </div>        <div class="col-12 d-flex flex-wrap gap-2 mt-4">        <button            class="btn acceso-enviar"            type="submit"            [disabled]="guardando || fotoPendiente"        >            {{            guardando                ? \'Guardando…\'                : (fotoPendiente ? \'Preparando foto…\' : \'Guardar juego\')            }}        </button>        <button            class="btn acceso-limpiar"            type="button"            [disabled]="guardando"            (click)="limpiarProducto()"        >            Limpiar        </button>        <button            class="btn acceso-limpiar"            type="button"            [disabled]="guardando"            (click)="cerrarEditor()"        >            Cancelar        </button>        </div>        <p        class="col-12 text-danger mb-0"        role="status"        aria-live="polite"        >        {{ resultado }}        </p>    </form>    </app-modal>    <!-- Formulario reactivo de clientes. -->    <app-modal    *ngIf="cliente"    titulo="Editar cliente"    (cerrar)="cliente = null"    >    <form        class="row g-3"        [formGroup]="formularioCliente"        (ngSubmit)="guardarCliente()"        novalidate    >        <div        *ngFor="let c of camposCliente"        class="col-12"        [class.col-md-6]="c.id !== \'direccion\'"        >        <label            class="form-label"            [for]="\'cliente-\' + c.id"        >            {{ c.label }}        </label>        <input            class="form-control"            [id]="\'cliente-\' + c.id"            [type]="c.tipo"            [formControlName]="c.id"            [class.is-invalid]="!!errorCliente(c.id)"            [attr.aria-invalid]="!!errorCliente(c.id)"            [attr.aria-describedby]="\'error-cliente-\' + c.id"            (input)="borrarMensajeCliente()"        >        <div            class="invalid-feedback"            [id]="\'error-cliente-\' + c.id"        >            {{ errorCliente(c.id) }}        </div>        <small            *ngIf="c.id === \'nacimiento\'"            class="form-text"        >            Debe tener al menos 13 años cumplidos.        </small>        </div>        <div class="col-12 d-flex flex-wrap gap-2 mt-4">        <button            class="btn acceso-enviar"            type="submit"        >            Guardar cliente        </button>        <button            class="btn acceso-limpiar"            type="button"            (click)="limpiarCliente()"        >            Limpiar        </button>        <button            class="btn acceso-limpiar"            type="button"            (click)="cliente = null"        >            Cancelar        </button>        </div>        <p        class="col-12 text-danger mb-0"        role="status"        aria-live="polite"        >        {{ mensajeCliente }}        </p>    </form>    </app-modal>    <!-- Confirmación de cambios de estado. -->    <app-modal    *ngIf="pendiente as p"    titulo="Confirmar cambio"    (cerrar)="cerrarEstado()"    >    <div [attr.aria-busy]="actualizandoEstado">        <p>        ¿{{            p.tipo === \'producto\'            ? (p.activo ? \'Publicar\' : \'Retirar\')            : (p.activo ? \'Activar\' : \'Desactivar\')        }}        “{{ p.nombre }}”? Sus datos se conservarán.        </p>        <div class="d-flex flex-wrap gap-2">        <button            class="btn acceso-enviar"            type="button"            [disabled]="actualizandoEstado"            (click)="confirmarEstado()"        >            {{ actualizandoEstado ? \'Procesando…\' : \'Confirmar\' }}        </button>        <button            class="btn acceso-limpiar"            type="button"            [disabled]="actualizandoEstado"            (click)="cerrarEstado()"        >            Cancelar        </button>        </div>        <p        class="text-danger mt-3 mb-0"        role="status"        aria-live="polite"        >        {{ resultadoEstado }}        </p>    </div>    </app-modal>    <!-- Confirmación de eliminación definitiva. -->    <app-modal    *ngIf="eliminacion as p"    titulo="Eliminar juego"    (cerrar)="cerrarEliminacion()"    >    <div [attr.aria-busy]="eliminando">        <p>        ¿Quieres eliminar definitivamente “{{ p.nombre }}”?        </p>        <p class="aviso-cuenta">        El juego se quitará del catálogo y del inventario.        Los pedidos ya realizados conservarán sus datos.        </p>        <p class="text-danger">        Esta acción no se puede deshacer.        </p>        <div class="d-flex flex-wrap gap-2">        <button            class="btn acceso-enviar"            type="button"            [disabled]="eliminando"            (click)="confirmarEliminacion()"        >            {{ eliminando ? \'Eliminando…\' : \'Eliminar definitivamente\' }}        </button>        <button            class="btn acceso-limpiar"            type="button"            [disabled]="eliminando"            (click)="cerrarEliminacion()"        >            Cancelar        </button>        </div>        <p        class="text-danger mt-3 mb-0"        role="status"        aria-live="polite"        >        {{ resultadoEliminacion }}        </p>    </div>    </app-modal></div>'
+    var COMPONENTS = [{'name': 'AccesoComponent', 'selector': 'app-acceso'},{'name': 'AccesoRutaComponent', 'selector': 'app-acceso-ruta'},{'name': 'AdministracionComponent', 'selector': 'app-administracion'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'CarritoComponent', 'selector': 'app-carrito'},{'name': 'CatalogoComponent', 'selector': 'app-catalogo'},{'name': 'ComprasComponent', 'selector': 'app-compras'},{'name': 'DetalleComponent', 'selector': 'app-detalle'},{'name': 'FooterComponent', 'selector': 'app-footer'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'InicioComponent', 'selector': 'app-inicio'},{'name': 'ModalComponent', 'selector': 'app-modal'},{'name': 'NoEncontradoComponent', 'selector': 'app-no-encontrado'},{'name': 'PedidoCardComponent', 'selector': 'app-pedido-card'},{'name': 'PerfilComponent', 'selector': 'app-perfil'},{'name': 'ProductoCardComponent', 'selector': 'app-producto-card'}];
     var DIRECTIVES = [{'name': 'TransicionCategoriaDirective', 'selector': '[appTransicionCategoria]'}];
     var ACTUAL_COMPONENT = {'name': 'AdministracionComponent'};
 </script>

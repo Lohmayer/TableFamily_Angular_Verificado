@@ -147,9 +147,23 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Presenta el encabezado y la navegación principal de TableFamily.</p>
+<p>Muestra las opciones de cuenta según la sesión y el rol.
+También controla la apertura y el cierre del modal de acceso.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -285,7 +299,15 @@
                         <ul class="index-list">
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#abrirAcceso" >abrirAcceso</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#cerrarAcceso" >cerrarAcceso</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#completarAcceso" >completarAcceso</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
@@ -317,6 +339,45 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
+                    <a name="abrirAcceso"></a>
+                    <span class="name">
+                        <span ><b>abrirAcceso</b></span>
+                        <a href="#abrirAcceso"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>abrirAcceso()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="47"
+                                    class="link-to-prism">src/app/shared/header/header.component.ts:47</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Abre el modal con el formulario de inicio de sesión.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
                     <a name="cerrarAcceso"></a>
                     <span class="name">
                         <span ><b>cerrarAcceso</b></span>
@@ -333,14 +394,58 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="10"
-                                    class="link-to-prism">src/app/shared/header/header.component.ts:10</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="58"
+                                    class="link-to-prism">src/app/shared/header/header.component.ts:58</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Cierra el modal y restablece su título.</p>
+<p>Si el acceso se abrió desde su ruta, vuelve al inicio
+reemplazando esa entrada del historial.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="completarAcceso"></a>
+                    <span class="name">
+                        <span ><b>completarAcceso</b></span>
+                        <a href="#completarAcceso"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>completarAcceso()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="77"
+                                    class="link-to-prism">src/app/shared/header/header.component.ts:77</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Cierra el modal después de un acceso satisfactorio.</p>
+<p>La navegación posterior corresponde a AccesoComponent.</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -370,14 +475,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="11"
-                                    class="link-to-prism">src/app/shared/header/header.component.ts:11</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="85"
+                                    class="link-to-prism">src/app/shared/header/header.component.ts:85</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Cierra la sesión actual y navega al inicio.</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -419,7 +526,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="9" class="link-to-prism">src/app/shared/header/header.component.ts:9</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/shared/header/header.component.ts:40</a></div>
                         </td>
                     </tr>
 
@@ -451,7 +558,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="9" class="link-to-prism">src/app/shared/header/header.component.ts:9</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/shared/header/header.component.ts:39</a></div>
                         </td>
                     </tr>
 
@@ -482,7 +589,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="9" class="link-to-prism">src/app/shared/header/header.component.ts:9</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/shared/header/header.component.ts:42</a></div>
                         </td>
                     </tr>
 
@@ -495,37 +602,238 @@
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, inject } from &#x27;@angular/core&#x27;;
-import { CommonModule } from &#x27;@angular/common&#x27;;
-import { Router, RouterLink } from &#x27;@angular/router&#x27;;
-import { TiendaService } from &#x27;../../core/tienda.service&#x27;;
-import { ModalComponent } from &#x27;../modal/modal.component&#x27;;
-import { AccesoComponent } from &#x27;../../pages/acceso/acceso.component&#x27;;
-@Component({selector:&#x27;app-header&#x27;,standalone:true,imports:[CommonModule,RouterLink,ModalComponent,AccesoComponent],templateUrl:&#x27;./header.component.html&#x27;})
-export class HeaderComponent {
- readonly tienda&#x3D;inject(TiendaService);readonly router&#x3D;inject(Router);tituloAcceso&#x3D;&#x27;Iniciar sesión&#x27;;
- cerrarAcceso(){this.tienda.accesoAbierto.set(false);this.tituloAcceso&#x3D;&#x27;Iniciar sesión&#x27;;if(this.router.url.split(&#x27;?&#x27;)[0]&#x3D;&#x3D;&#x3D;&#x27;/acceso&#x27;)void this.router.navigateByUrl(&#x27;/&#x27;,{replaceUrl:true});}
- salir(){this.tienda.salir();void this.router.navigateByUrl(&#x27;/&#x27;);}
-}
-</code></pre>
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {
+    Component,
+    inject
+    } from &#x27;@angular/core&#x27;;
+
+    import { CommonModule } from &#x27;@angular/common&#x27;;
+
+    import {
+    Router,
+    RouterLink
+    } from &#x27;@angular/router&#x27;;
+
+    import { TiendaService } from &#x27;../../core/tienda.service&#x27;;
+
+    import { ModalComponent } from &#x27;../modal/modal.component&#x27;;
+
+    import {
+    AccesoComponent
+    } from &#x27;../../pages/acceso/acceso.component&#x27;;
+
+    /**
+     * Presenta el encabezado y la navegación principal de TableFamily.
+     *
+     * Muestra las opciones de cuenta según la sesión y el rol.
+     * También controla la apertura y el cierre del modal de acceso.
+     */
+    @Component({
+    selector: &#x27;app-header&#x27;,
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterLink,
+        ModalComponent,
+        AccesoComponent
+    ],
+    templateUrl: &#x27;./header.component.html&#x27;
+    })
+    export class HeaderComponent {
+    readonly tienda &#x3D; inject(TiendaService);
+    readonly router &#x3D; inject(Router);
+
+    tituloAcceso &#x3D; &#x27;Iniciar sesión&#x27;;
+
+    /**
+     * Abre el modal con el formulario de inicio de sesión.
+     */
+    abrirAcceso(): void {
+        this.tituloAcceso &#x3D; &#x27;Iniciar sesión&#x27;;
+        this.tienda.accesoAbierto.set(true);
+    }
+
+    /**
+     * Cierra el modal y restablece su título.
+     *
+     * Si el acceso se abrió desde su ruta, vuelve al inicio
+     * reemplazando esa entrada del historial.
+     */
+    cerrarAcceso(): void {
+        this.tienda.accesoAbierto.set(false);
+        this.tituloAcceso &#x3D; &#x27;Iniciar sesión&#x27;;
+
+        if (this.router.url.split(&#x27;?&#x27;)[0] &#x3D;&#x3D;&#x3D; &#x27;/acceso&#x27;) {
+        void this.router.navigateByUrl(
+            &#x27;/&#x27;,
+            {
+            replaceUrl: true
+            }
+        );
+        }
+    }
+
+    /**
+     * Cierra el modal después de un acceso satisfactorio.
+     *
+     * La navegación posterior corresponde a AccesoComponent.
+     */
+    completarAcceso(): void {
+        this.tienda.accesoAbierto.set(false);
+        this.tituloAcceso &#x3D; &#x27;Iniciar sesión&#x27;;
+    }
+
+    /**
+     * Cierra la sesión actual y navega al inicio.
+     */
+    salir(): void {
+        this.tienda.salir();
+
+        void this.router.navigateByUrl(&#x27;/&#x27;);
+    }
+    }</code></pre>
     </div>
 
     <div class="tab-pane fade " id="templateData">
-        <pre class="line-numbers"><code class="language-html">&lt;header class&#x3D;&quot;encabezado&quot;&gt;&lt;div class&#x3D;&quot;contenedor container encabezado-contenido row mx-auto align-items-center gy-3&quot;&gt;
- &lt;div class&#x3D;&quot;col-12 col-lg-4 d-none d-lg-block&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/div&gt;
- &lt;div class&#x3D;&quot;col-12 col-lg-4 d-flex justify-content-center&quot;&gt;&lt;a class&#x3D;&quot;marca&quot; routerLink&#x3D;&quot;/&quot; aria-label&#x3D;&quot;TableFamily, página de inicio&quot;&gt;&lt;img src&#x3D;&quot;img/Logo.png&quot; class&#x3D;&quot;img-fluid&quot; alt&#x3D;&quot;TableFamily&quot; width&#x3D;&quot;280&quot;&gt;&lt;/a&gt;&lt;/div&gt;
- &lt;div class&#x3D;&quot;col-12 col-lg-4 d-flex justify-content-center justify-content-lg-end flex-wrap gap-2&quot;&gt;
- &lt;button *ngIf&#x3D;&quot;!tienda.usuario&quot; type&#x3D;&quot;button&quot; class&#x3D;&quot;btn boton-acceso&quot; aria-haspopup&#x3D;&quot;dialog&quot; (click)&#x3D;&quot;tituloAcceso&#x3D;&#x27;Iniciar sesión&#x27;;tienda.accesoAbierto.set(true)&quot;&gt;&lt;span class&#x3D;&quot;acceso-dados&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;span&gt;⚄&lt;/span&gt;&lt;span&gt;⚂&lt;/span&gt;&lt;/span&gt;&lt;span&gt;Iniciar sesión&lt;/span&gt;&lt;/button&gt;
- &lt;div *ngIf&#x3D;&quot;tienda.usuario as u&quot; class&#x3D;&quot;sesion-activa d-flex flex-wrap justify-content-center justify-content-lg-end align-items-center gap-2&quot;&gt;
- &lt;span class&#x3D;&quot;saludo-sesion&quot;&gt;Hola, {{u.usuario}}&lt;/span&gt;&lt;a class&#x3D;&quot;btn acceso-limpiar&quot; routerLink&#x3D;&quot;/perfil&quot;&gt;Mi cuenta&lt;/a&gt;
- &lt;a *ngIf&#x3D;&quot;u.rol&#x3D;&#x3D;&#x3D;&#x27;cliente&#x27;&quot; class&#x3D;&quot;btn acceso-limpiar&quot; routerLink&#x3D;&quot;/compras&quot;&gt;Mis compras&lt;/a&gt;
- &lt;a *ngIf&#x3D;&quot;u.rol&#x3D;&#x3D;&#x3D;&#x27;administrador&#x27;&quot; class&#x3D;&quot;btn acceso-limpiar&quot; routerLink&#x3D;&quot;/administracion&quot;&gt;Administración&lt;/a&gt;
- &lt;button class&#x3D;&quot;btn acceso-limpiar&quot; (click)&#x3D;&quot;salir()&quot; type&#x3D;&quot;button&quot;&gt;Salir&lt;/button&gt;&lt;/div&gt;
- &lt;a *ngIf&#x3D;&quot;tienda.usuario?.rol!&#x3D;&#x3D;&#x27;administrador&#x27;&quot; class&#x3D;&quot;btn acceso-limpiar enlace-carrito&quot; routerLink&#x3D;&quot;/carrito&quot; aria-label&#x3D;&quot;Ver carrito de compras&quot;&gt;Carrito &lt;span class&#x3D;&quot;badge rounded-pill contador-carrito&quot;&gt;{{tienda.cantidad}}&lt;/span&gt;&lt;/a&gt;
- &lt;/div&gt;&lt;div class&#x3D;&quot;col-12 d-flex justify-content-center&quot;&gt;&lt;nav class&#x3D;&quot;menu d-flex flex-wrap justify-content-center&quot; aria-label&#x3D;&quot;Navegación principal&quot;&gt;&lt;a class&#x3D;&quot;menu-enlace&quot; [class.activo]&#x3D;&quot;router.url&#x3D;&#x3D;&#x3D;&#x27;/&#x27;&quot; routerLink&#x3D;&quot;/&quot;&gt;Inicio&lt;/a&gt;&lt;a class&#x3D;&quot;menu-enlace&quot; [class.activo]&#x3D;&quot;router.url.includes(&#x27;categoria&#x27;)&quot; routerLink&#x3D;&quot;/&quot; fragment&#x3D;&quot;categorias&quot;&gt;Categorías&lt;/a&gt;&lt;/nav&gt;&lt;/div&gt;
-&lt;/div&gt;&lt;/header&gt;
-&lt;app-modal id&#x3D;&quot;modal-acceso&quot; *ngIf&#x3D;&quot;tienda.accesoAbierto()&quot; [titulo]&#x3D;&quot;tituloAcceso&quot; etiqueta&#x3D;&quot;Bienvenido a TableFamily&quot; (cerrar)&#x3D;&quot;cerrarAcceso()&quot;&gt;&lt;app-acceso [modal]&#x3D;&quot;true&quot; (tituloCambio)&#x3D;&quot;tituloAcceso&#x3D;$event&quot; (completado)&#x3D;&quot;tienda.accesoAbierto.set(false)&quot;/&gt;&lt;/app-modal&gt;
-</code></pre>
+        <pre class="line-numbers"><code class="language-html">    &lt;header class&#x3D;&quot;encabezado&quot;&gt;
+    &lt;div
+        class&#x3D;&quot;contenedor container encabezado-contenido row mx-auto align-items-center gy-3&quot;
+    &gt;
+        &lt;div
+        class&#x3D;&quot;col-12 col-lg-4 d-none d-lg-block&quot;
+        aria-hidden&#x3D;&quot;true&quot;
+        &gt;&lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;col-12 col-lg-4 d-flex justify-content-center&quot;&gt;
+        &lt;a
+            class&#x3D;&quot;marca&quot;
+            routerLink&#x3D;&quot;/&quot;
+            aria-label&#x3D;&quot;TableFamily, página de inicio&quot;
+        &gt;
+            &lt;img
+            src&#x3D;&quot;img/Logo.png&quot;
+            class&#x3D;&quot;img-fluid&quot;
+            alt&#x3D;&quot;TableFamily&quot;
+            width&#x3D;&quot;280&quot;
+            &gt;
+        &lt;/a&gt;
+        &lt;/div&gt;
+
+        &lt;div
+        class&#x3D;&quot;col-12 col-lg-4 d-flex justify-content-center justify-content-lg-end flex-wrap gap-2&quot;
+        &gt;
+        &lt;button
+            *ngIf&#x3D;&quot;!tienda.usuario&quot;
+            class&#x3D;&quot;btn boton-acceso&quot;
+            type&#x3D;&quot;button&quot;
+            aria-haspopup&#x3D;&quot;dialog&quot;
+            (click)&#x3D;&quot;abrirAcceso()&quot;
+        &gt;
+            &lt;span
+            class&#x3D;&quot;acceso-dados&quot;
+            aria-hidden&#x3D;&quot;true&quot;
+            &gt;
+            &lt;span&gt;⚄&lt;/span&gt;
+            &lt;span&gt;⚂&lt;/span&gt;
+            &lt;/span&gt;
+
+            &lt;span&gt;Iniciar sesión&lt;/span&gt;
+        &lt;/button&gt;
+
+        &lt;div
+            *ngIf&#x3D;&quot;tienda.usuario as u&quot;
+            class&#x3D;&quot;sesion-activa d-flex flex-wrap justify-content-center justify-content-lg-end align-items-center gap-2&quot;
+        &gt;
+            &lt;span class&#x3D;&quot;saludo-sesion&quot;&gt;
+            Hola, {{ u.usuario }}
+            &lt;/span&gt;
+
+            &lt;a
+            class&#x3D;&quot;btn acceso-limpiar&quot;
+            routerLink&#x3D;&quot;/perfil&quot;
+            &gt;
+            Mi cuenta
+            &lt;/a&gt;
+
+            &lt;a
+            *ngIf&#x3D;&quot;u.rol &#x3D;&#x3D;&#x3D; &#x27;cliente&#x27;&quot;
+            class&#x3D;&quot;btn acceso-limpiar&quot;
+            routerLink&#x3D;&quot;/compras&quot;
+            &gt;
+            Mis compras
+            &lt;/a&gt;
+
+            &lt;a
+            *ngIf&#x3D;&quot;u.rol &#x3D;&#x3D;&#x3D; &#x27;administrador&#x27;&quot;
+            class&#x3D;&quot;btn acceso-limpiar&quot;
+            routerLink&#x3D;&quot;/administracion&quot;
+            &gt;
+            Administración
+            &lt;/a&gt;
+
+            &lt;button
+            class&#x3D;&quot;btn acceso-limpiar&quot;
+            type&#x3D;&quot;button&quot;
+            (click)&#x3D;&quot;salir()&quot;
+            &gt;
+            Salir
+            &lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;a
+            *ngIf&#x3D;&quot;tienda.usuario?.rol !&#x3D;&#x3D; &#x27;administrador&#x27;&quot;
+            class&#x3D;&quot;btn acceso-limpiar enlace-carrito&quot;
+            routerLink&#x3D;&quot;/carrito&quot;
+            aria-label&#x3D;&quot;Ver carrito de compras&quot;
+        &gt;
+            Carrito
+
+            &lt;span class&#x3D;&quot;badge rounded-pill contador-carrito&quot;&gt;
+            {{ tienda.cantidad }}
+            &lt;/span&gt;
+        &lt;/a&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;col-12 d-flex justify-content-center&quot;&gt;
+        &lt;nav
+            class&#x3D;&quot;menu d-flex flex-wrap justify-content-center&quot;
+            aria-label&#x3D;&quot;Navegación principal&quot;
+        &gt;
+            &lt;a
+            class&#x3D;&quot;menu-enlace&quot;
+            routerLink&#x3D;&quot;/&quot;
+            [class.activo]&#x3D;&quot;router.url &#x3D;&#x3D;&#x3D; &#x27;/&#x27;&quot;
+            [attr.aria-current]&#x3D;&quot;router.url &#x3D;&#x3D;&#x3D; &#x27;/&#x27; ? &#x27;page&#x27; : null&quot;
+            &gt;
+            Inicio
+            &lt;/a&gt;
+
+            &lt;a
+            class&#x3D;&quot;menu-enlace&quot;
+            routerLink&#x3D;&quot;/&quot;
+            fragment&#x3D;&quot;categorias&quot;
+            [class.activo]&#x3D;&quot;router.url.includes(&#x27;categoria&#x27;)&quot;
+            &gt;
+            Categorías
+            &lt;/a&gt;
+        &lt;/nav&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;/header&gt;
+
+    &lt;app-modal
+    *ngIf&#x3D;&quot;tienda.accesoAbierto()&quot;
+    id&#x3D;&quot;modal-acceso&quot;
+    [titulo]&#x3D;&quot;tituloAcceso&quot;
+    etiqueta&#x3D;&quot;Bienvenido a TableFamily&quot;
+    (cerrar)&#x3D;&quot;cerrarAcceso()&quot;
+    &gt;
+    &lt;app-acceso
+        [modal]&#x3D;&quot;true&quot;
+        (tituloCambio)&#x3D;&quot;tituloAcceso &#x3D; $event&quot;
+        (completado)&#x3D;&quot;completarAcceso()&quot;
+    &gt;&lt;/app-acceso&gt;
+    &lt;/app-modal&gt;</code></pre>
     </div>
 
 
@@ -554,8 +862,8 @@ export class HeaderComponent {
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><header class="encabezado"><div class="contenedor container encabezado-contenido row mx-auto align-items-center gy-3"> <div class="col-12 col-lg-4 d-none d-lg-block" aria-hidden="true"></div> <div class="col-12 col-lg-4 d-flex justify-content-center"><a class="marca" routerLink="/" aria-label="TableFamily, página de inicio"><img src="img/Logo.png" class="img-fluid" alt="TableFamily" width="280"></a></div> <div class="col-12 col-lg-4 d-flex justify-content-center justify-content-lg-end flex-wrap gap-2"> <button *ngIf="!tienda.usuario" type="button" class="btn boton-acceso" aria-haspopup="dialog" (click)="tituloAcceso=\'Iniciar sesión\';tienda.accesoAbierto.set(true)"><span class="acceso-dados" aria-hidden="true"><span>⚄</span><span>⚂</span></span><span>Iniciar sesión</span></button> <div *ngIf="tienda.usuario as u" class="sesion-activa d-flex flex-wrap justify-content-center justify-content-lg-end align-items-center gap-2"> <span class="saludo-sesion">Hola, {{u.usuario}}</span><a class="btn acceso-limpiar" routerLink="/perfil">Mi cuenta</a> <a *ngIf="u.rol===\'cliente\'" class="btn acceso-limpiar" routerLink="/compras">Mis compras</a> <a *ngIf="u.rol===\'administrador\'" class="btn acceso-limpiar" routerLink="/administracion">Administración</a> <button class="btn acceso-limpiar" (click)="salir()" type="button">Salir</button></div> <a *ngIf="tienda.usuario?.rol!==\'administrador\'" class="btn acceso-limpiar enlace-carrito" routerLink="/carrito" aria-label="Ver carrito de compras">Carrito <span class="badge rounded-pill contador-carrito">{{tienda.cantidad}}</span></a> </div><div class="col-12 d-flex justify-content-center"><nav class="menu d-flex flex-wrap justify-content-center" aria-label="Navegación principal"><a class="menu-enlace" [class.activo]="router.url===\'/\'" routerLink="/">Inicio</a><a class="menu-enlace" [class.activo]="router.url.includes(\'categoria\')" routerLink="/" fragment="categorias">Categorías</a></nav></div></div></header><app-modal id="modal-acceso" *ngIf="tienda.accesoAbierto()" [titulo]="tituloAcceso" etiqueta="Bienvenido a TableFamily" (cerrar)="cerrarAcceso()"><app-acceso [modal]="true" (tituloCambio)="tituloAcceso=$event" (completado)="tienda.accesoAbierto.set(false)"/></app-modal></div>'
-    var COMPONENTS = [{'name': 'AccesoComponent', 'selector': 'app-acceso'},{'name': 'AccesoRutaComponent', 'selector': 'app-acceso-ruta'},{'name': 'AdministracionComponent', 'selector': 'app-administracion'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'CarritoComponent', 'selector': 'app-carrito'},{'name': 'CatalogoComponent', 'selector': 'app-catalogo'},{'name': 'ComprasComponent', 'selector': 'app-compras'},{'name': 'DetalleComponent', 'selector': 'app-detalle'},{'name': 'FooterComponent', 'selector': 'app-footer'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'InicioComponent', 'selector': 'app-inicio'},{'name': 'ModalComponent', 'selector': 'app-modal'},{'name': 'NoEncontradoComponent', 'selector': 'app-no-encontrado'},{'name': 'PedidoCardComponent', 'selector': 'app-pedido-card'},{'name': 'PerfilComponent', 'selector': 'app-perfil'},{'name': 'ProductoCardComponent', 'selector': 'app-producto-card'},{'name': 'TemplatePlaygroundComponent', 'selector': 'template-playground-root'}];
+        var COMPONENT_TEMPLATE = '<div>    <header class="encabezado">    <div        class="contenedor container encabezado-contenido row mx-auto align-items-center gy-3"    >        <div        class="col-12 col-lg-4 d-none d-lg-block"        aria-hidden="true"        ></div>        <div class="col-12 col-lg-4 d-flex justify-content-center">        <a            class="marca"            routerLink="/"            aria-label="TableFamily, página de inicio"        >            <img            src="img/Logo.png"            class="img-fluid"            alt="TableFamily"            width="280"            >        </a>        </div>        <div        class="col-12 col-lg-4 d-flex justify-content-center justify-content-lg-end flex-wrap gap-2"        >        <button            *ngIf="!tienda.usuario"            class="btn boton-acceso"            type="button"            aria-haspopup="dialog"            (click)="abrirAcceso()"        >            <span            class="acceso-dados"            aria-hidden="true"            >            <span>⚄</span>            <span>⚂</span>            </span>            <span>Iniciar sesión</span>        </button>        <div            *ngIf="tienda.usuario as u"            class="sesion-activa d-flex flex-wrap justify-content-center justify-content-lg-end align-items-center gap-2"        >            <span class="saludo-sesion">            Hola, {{ u.usuario }}            </span>            <a            class="btn acceso-limpiar"            routerLink="/perfil"            >            Mi cuenta            </a>            <a            *ngIf="u.rol === \'cliente\'"            class="btn acceso-limpiar"            routerLink="/compras"            >            Mis compras            </a>            <a            *ngIf="u.rol === \'administrador\'"            class="btn acceso-limpiar"            routerLink="/administracion"            >            Administración            </a>            <button            class="btn acceso-limpiar"            type="button"            (click)="salir()"            >            Salir            </button>        </div>        <a            *ngIf="tienda.usuario?.rol !== \'administrador\'"            class="btn acceso-limpiar enlace-carrito"            routerLink="/carrito"            aria-label="Ver carrito de compras"        >            Carrito            <span class="badge rounded-pill contador-carrito">            {{ tienda.cantidad }}            </span>        </a>        </div>        <div class="col-12 d-flex justify-content-center">        <nav            class="menu d-flex flex-wrap justify-content-center"            aria-label="Navegación principal"        >            <a            class="menu-enlace"            routerLink="/"            [class.activo]="router.url === \'/\'"            [attr.aria-current]="router.url === \'/\' ? \'page\' : null"            >            Inicio            </a>            <a            class="menu-enlace"            routerLink="/"            fragment="categorias"            [class.activo]="router.url.includes(\'categoria\')"            >            Categorías            </a>        </nav>        </div>    </div>    </header>    <app-modal    *ngIf="tienda.accesoAbierto()"    id="modal-acceso"    [titulo]="tituloAcceso"    etiqueta="Bienvenido a TableFamily"    (cerrar)="cerrarAcceso()"    >    <app-acceso        [modal]="true"        (tituloCambio)="tituloAcceso = $event"        (completado)="completarAcceso()"    ></app-acceso>    </app-modal></div>'
+    var COMPONENTS = [{'name': 'AccesoComponent', 'selector': 'app-acceso'},{'name': 'AccesoRutaComponent', 'selector': 'app-acceso-ruta'},{'name': 'AdministracionComponent', 'selector': 'app-administracion'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'CarritoComponent', 'selector': 'app-carrito'},{'name': 'CatalogoComponent', 'selector': 'app-catalogo'},{'name': 'ComprasComponent', 'selector': 'app-compras'},{'name': 'DetalleComponent', 'selector': 'app-detalle'},{'name': 'FooterComponent', 'selector': 'app-footer'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'InicioComponent', 'selector': 'app-inicio'},{'name': 'ModalComponent', 'selector': 'app-modal'},{'name': 'NoEncontradoComponent', 'selector': 'app-no-encontrado'},{'name': 'PedidoCardComponent', 'selector': 'app-pedido-card'},{'name': 'PerfilComponent', 'selector': 'app-perfil'},{'name': 'ProductoCardComponent', 'selector': 'app-producto-card'}];
     var DIRECTIVES = [{'name': 'TransicionCategoriaDirective', 'selector': '[appTransicionCategoria]'}];
     var ACTUAL_COMPONENT = {'name': 'HeaderComponent'};
 </script>

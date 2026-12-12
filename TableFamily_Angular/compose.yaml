@@ -1,0 +1,47 @@
+name: tablefamily
+
+services:
+  api:
+    image: tablefamily-api
+
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+
+    ports:
+      - "127.0.0.1:3000:3000"
+
+    volumes:
+      - type: bind
+        source: ./data
+        target: /app/data
+
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/productos').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+    restart: unless-stopped
+
+  web:
+    image: tablefamily-web
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    ports:
+      - "127.0.0.1:4200:80"
+
+    depends_on:
+      api:
+        condition: service_healthy
+        restart: true
+
+    restart: unless-stopped

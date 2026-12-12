@@ -18,7 +18,9 @@
         <div class="col-12 col-md-6">
         <div class="panel-cuenta">
             <h2>Cuentas registradas</h2>
-            <p class="dato-panel mb-0">{{ tienda.cuentas.length }}</p>
+            <p class="dato-panel mb-0">
+            {{ tienda.cuentas.length }}
+            </p>
         </div>
         </div>
     </div>
@@ -52,9 +54,42 @@
         <button
             class="btn acceso-enviar flex-grow-0"
             type="button"
+            [disabled]="
+            ocupado ||
+            tienda.cargandoProductos() ||
+            !!tienda.errorProductos()
+            "
             (click)="abrir()"
         >
             Agregar juego
+        </button>
+        </div>
+
+        <p
+        *ngIf="tienda.cargandoProductos()"
+        class="aviso-cuenta"
+        role="status"
+        aria-live="polite"
+        >
+        Cargando juegos…
+        </p>
+
+        <div
+        *ngIf="tienda.errorProductos() as errorCarga"
+        class="mb-4"
+        role="alert"
+        >
+        <p class="text-danger">
+            {{ errorCarga }}
+        </p>
+
+        <button
+            class="btn acceso-limpiar"
+            type="button"
+            [disabled]="ocupado || tienda.cargandoProductos()"
+            (click)="recargarProductos()"
+        >
+            Reintentar carga
         </button>
         </div>
 
@@ -111,6 +146,7 @@
         </div>
 
         <div
+        *ngIf="!tienda.cargandoProductos() && !tienda.errorProductos()"
         class="table-responsive"
         tabindex="0"
         role="region"
@@ -136,7 +172,10 @@
                 <td>{{ p.categoria }}</td>
                 <td>{{ tienda.moneda(p.precio) }}</td>
                 <td>{{ p.descuento }} %</td>
-                <td>{{ tienda.moneda(tienda.precioFinal(p)) }}</td>
+
+                <td>
+                {{ tienda.moneda(tienda.precioFinal(p)) }}
+                </td>
 
                 <td [class.stock-agotado]="p.stock === 0">
                 {{ p.stock }}
@@ -152,6 +191,11 @@
                     class="btn btn-sm acceso-limpiar"
                     type="button"
                     [attr.aria-label]="'Editar ' + p.nombre"
+                    [disabled]="
+                        ocupado ||
+                        tienda.cargandoProductos() ||
+                        !!tienda.errorProductos()
+                    "
                     (click)="abrir(p)"
                     >
                     Editar
@@ -163,16 +207,30 @@
                     [attr.aria-label]="
                         (p.activo ? 'Retirar ' : 'Publicar ') + p.nombre
                     "
-                    (click)="
-                        pendiente = {
-                        tipo: 'producto',
-                        id: p.id,
-                        activo: !p.activo,
-                        nombre: p.nombre
-                        }
+                    [disabled]="
+                        ocupado ||
+                        tienda.cargandoProductos() ||
+                        !!tienda.errorProductos()
                     "
+                    (click)="solicitarCambioProducto(p)"
                     >
                     {{ p.activo ? 'Retirar' : 'Publicar' }}
+                    </button>
+
+                    <button
+                    class="btn btn-sm acceso-limpiar text-danger"
+                    type="button"
+                    [attr.aria-label]="
+                        'Eliminar definitivamente ' + p.nombre
+                    "
+                    [disabled]="
+                        ocupado ||
+                        tienda.cargandoProductos() ||
+                        !!tienda.errorProductos()
+                    "
+                    (click)="solicitarEliminacion(p)"
+                    >
+                    Eliminar
                     </button>
                 </div>
                 </td>
@@ -232,6 +290,7 @@
                     class="btn btn-sm acceso-limpiar"
                     type="button"
                     [attr.aria-label]="'Editar cliente ' + u.usuario"
+                    [disabled]="ocupado"
                     (click)="editarCliente(u)"
                     >
                     Editar
@@ -240,14 +299,8 @@
                     <button
                     class="btn btn-sm acceso-limpiar"
                     type="button"
-                    (click)="
-                        pendiente = {
-                        tipo: 'usuario',
-                        id: u.id,
-                        activo: !u.activo,
-                        nombre: u.usuario
-                        }
-                    "
+                    [disabled]="ocupado"
+                    (click)="solicitarCambioUsuario(u)"
                     >
                     {{ u.activo ? 'Desactivar' : 'Activar' }}
                     </button>
@@ -308,7 +361,10 @@
         <h2 class="mt-4">Informe de ventas</h2>
 
         <p>
-        <strong>Ventas: {{ tienda.moneda(ventas) }}</strong>
+        <strong>
+            Ventas: {{ tienda.moneda(ventas) }}
+        </strong>
+
         · {{ pedidosMes.length }} pedidos
         · {{ unidades }} juegos vendidos
         </p>
@@ -352,6 +408,7 @@
     <form
         class="row g-3"
         [formGroup]="formularioProducto"
+        [attr.aria-busy]="guardando"
         (ngSubmit)="guardar()"
         novalidate
     >
@@ -372,7 +429,10 @@
             (input)="borrarResultadoProducto()"
         >
 
-        <div id="error-editor-nombre" class="invalid-feedback">
+        <div
+            id="error-editor-nombre"
+            class="invalid-feedback"
+        >
             {{ errorProducto('nombre') }}
         </div>
         </div>
@@ -399,7 +459,10 @@
             </option>
         </select>
 
-        <div id="error-editor-categoria" class="invalid-feedback">
+        <div
+            id="error-editor-categoria"
+            class="invalid-feedback"
+        >
             {{ errorProducto('categoria') }}
         </div>
         </div>
@@ -421,7 +484,10 @@
             (input)="borrarResultadoProducto()"
         ></textarea>
 
-        <div id="error-editor-descripcion" class="invalid-feedback">
+        <div
+            id="error-editor-descripcion"
+            class="invalid-feedback"
+        >
             {{ errorProducto('descripcion') }}
         </div>
         </div>
@@ -445,7 +511,10 @@
             (input)="borrarResultadoProducto()"
         >
 
-        <div id="error-editor-precio" class="invalid-feedback">
+        <div
+            id="error-editor-precio"
+            class="invalid-feedback"
+        >
             {{ errorProducto('precio') }}
         </div>
         </div>
@@ -469,7 +538,10 @@
             (input)="borrarResultadoProducto()"
         >
 
-        <div id="error-editor-descuento" class="invalid-feedback">
+        <div
+            id="error-editor-descuento"
+            class="invalid-feedback"
+        >
             {{ errorProducto('descuento') }}
         </div>
         </div>
@@ -493,7 +565,10 @@
             (input)="borrarResultadoProducto()"
         >
 
-        <div id="error-editor-stock" class="invalid-feedback">
+        <div
+            id="error-editor-stock"
+            class="invalid-feedback"
+        >
             {{ errorProducto('stock') }}
         </div>
         </div>
@@ -529,7 +604,10 @@
             </option>
         </select>
 
-        <div id="error-editor-imagen" class="invalid-feedback">
+        <div
+            id="error-editor-imagen"
+            class="invalid-feedback"
+        >
             {{ errorProducto('imagen') }}
         </div>
         </div>
@@ -543,12 +621,16 @@
             id="archivo-imagen"
             class="form-control"
             type="file"
+            [disabled]="guardando"
             accept="image/png,image/jpeg,image/webp"
             aria-describedby="ayuda-archivo-imagen estado-archivo-imagen"
             (change)="subir($event)"
         >
 
-        <small id="ayuda-archivo-imagen" class="form-text">
+        <small
+            id="ayuda-archivo-imagen"
+            class="form-text"
+        >
             PNG, JPG o WebP, hasta 5 MB.
         </small>
 
@@ -562,7 +644,9 @@
         </p>
         </div>
 
-        <div class="col-12 d-flex flex-wrap gap-3 align-items-center">
+        <div
+        class="col-12 d-flex flex-wrap gap-3 align-items-center"
+        >
         <img
             *ngIf="edicion.imagen"
             class="vista-imagen-producto"
@@ -572,6 +656,7 @@
 
         <p class="mb-0">
             Precio final:
+
             <strong>
             {{ tienda.moneda(tienda.precioFinal(edicion)) }}
             </strong>
@@ -582,14 +667,19 @@
         <button
             class="btn acceso-enviar"
             type="submit"
-            [disabled]="fotoPendiente"
+            [disabled]="guardando || fotoPendiente"
         >
-            {{ fotoPendiente ? 'Preparando foto…' : 'Guardar juego' }}
+            {{
+            guardando
+                ? 'Guardando…'
+                : (fotoPendiente ? 'Preparando foto…' : 'Guardar juego')
+            }}
         </button>
 
         <button
             class="btn acceso-limpiar"
             type="button"
+            [disabled]="guardando"
             (click)="limpiarProducto()"
         >
             Limpiar
@@ -598,6 +688,7 @@
         <button
             class="btn acceso-limpiar"
             type="button"
+            [disabled]="guardando"
             (click)="cerrarEditor()"
         >
             Cancelar
@@ -665,7 +756,10 @@
         </div>
 
         <div class="col-12 d-flex flex-wrap gap-2 mt-4">
-        <button class="btn acceso-enviar" type="submit">
+        <button
+            class="btn acceso-enviar"
+            type="submit"
+        >
             Guardar cliente
         </button>
 
@@ -700,31 +794,94 @@
     <app-modal
     *ngIf="pendiente as p"
     titulo="Confirmar cambio"
-    (cerrar)="pendiente = null"
+    (cerrar)="cerrarEstado()"
     >
-    <p>
+    <div [attr.aria-busy]="actualizandoEstado">
+        <p>
         ¿{{
-        p.tipo === 'producto'
+            p.tipo === 'producto'
             ? (p.activo ? 'Publicar' : 'Retirar')
             : (p.activo ? 'Activar' : 'Desactivar')
-        }} “{{ p.nombre }}”? Sus datos se conservarán.
-    </p>
+        }}
+        “{{ p.nombre }}”? Sus datos se conservarán.
+        </p>
 
-    <div class="d-flex flex-wrap gap-2">
+        <div class="d-flex flex-wrap gap-2">
         <button
-        class="btn acceso-enviar"
-        type="button"
-        (click)="confirmarEstado()"
+            class="btn acceso-enviar"
+            type="button"
+            [disabled]="actualizandoEstado"
+            (click)="confirmarEstado()"
         >
-        Confirmar
+            {{ actualizandoEstado ? 'Procesando…' : 'Confirmar' }}
         </button>
 
         <button
-        class="btn acceso-limpiar"
-        type="button"
-        (click)="pendiente = null"
+            class="btn acceso-limpiar"
+            type="button"
+            [disabled]="actualizandoEstado"
+            (click)="cerrarEstado()"
         >
-        Cancelar
+            Cancelar
         </button>
+        </div>
+
+        <p
+        class="text-danger mt-3 mb-0"
+        role="status"
+        aria-live="polite"
+        >
+        {{ resultadoEstado }}
+        </p>
+    </div>
+    </app-modal>
+
+    <!-- Confirmación de eliminación definitiva. -->
+    <app-modal
+    *ngIf="eliminacion as p"
+    titulo="Eliminar juego"
+    (cerrar)="cerrarEliminacion()"
+    >
+    <div [attr.aria-busy]="eliminando">
+        <p>
+        ¿Quieres eliminar definitivamente “{{ p.nombre }}”?
+        </p>
+
+        <p class="aviso-cuenta">
+        El juego se quitará del catálogo y del inventario.
+        Los pedidos ya realizados conservarán sus datos.
+        </p>
+
+        <p class="text-danger">
+        Esta acción no se puede deshacer.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2">
+        <button
+            class="btn acceso-enviar"
+            type="button"
+            [disabled]="eliminando"
+            (click)="confirmarEliminacion()"
+        >
+            {{ eliminando ? 'Eliminando…' : 'Eliminar definitivamente' }}
+        </button>
+
+        <button
+            class="btn acceso-limpiar"
+            type="button"
+            [disabled]="eliminando"
+            (click)="cerrarEliminacion()"
+        >
+            Cancelar
+        </button>
+        </div>
+
+        <p
+        class="text-danger mt-3 mb-0"
+        role="status"
+        aria-live="polite"
+        >
+        {{ resultadoEliminacion }}
+        </p>
     </div>
     </app-modal>

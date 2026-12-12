@@ -144,6 +144,16 @@
 <div class="tab-content">
         <div class="tab-pane fade active in" id="info">
 
+                <p class="comment">
+                <h3>Description</h3>
+                </p>
+                <p class="comment">
+                    <p>Permite acceder únicamente a cuentas de administrador.</p>
+<p>Una cuenta conectada con otro rol se redirige al inicio.
+Una persona sin sesión se redirige al acceso, conservando
+la dirección que intentaba visitar.</p>
+
+                </p>
 
 
 
@@ -154,12 +164,111 @@
 
         <div class="tab-pane fade  tab-source-code" id="source">
             <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { inject } from &#x27;@angular/core&#x27;;
-import { CanActivateFn, Router } from &#x27;@angular/router&#x27;;
-import { TiendaService } from &#x27;./tienda.service&#x27;;
-export const cuentaGuard:CanActivateFn&#x3D;(_,estado)&#x3D;&gt;{const t&#x3D;inject(TiendaService);return t.usuario?true:inject(Router).createUrlTree([&#x27;/acceso&#x27;],{queryParams:{regreso:estado.url}});};
-export const adminGuard:CanActivateFn&#x3D;(_,estado)&#x3D;&gt;{const t&#x3D;inject(TiendaService);const r&#x3D;inject(Router);return t.usuario?.rol&#x3D;&#x3D;&#x3D;&#x27;administrador&#x27;?true:t.usuario?r.createUrlTree([&#x27;/&#x27;]):r.createUrlTree([&#x27;/acceso&#x27;],{queryParams:{regreso:estado.url}});};
-export const clienteGuard:CanActivateFn&#x3D;(_,estado)&#x3D;&gt;{const t&#x3D;inject(TiendaService);const r&#x3D;inject(Router);return t.usuario?.rol&#x3D;&#x3D;&#x3D;&#x27;cliente&#x27;?true:t.usuario?r.createUrlTree([&#x27;/administracion&#x27;]):r.createUrlTree([&#x27;/acceso&#x27;],{queryParams:{regreso:estado.url}});};
-</code></pre>
+
+    import {
+    CanActivateFn,
+    Router
+    } from &#x27;@angular/router&#x27;;
+
+    import { TiendaService } from &#x27;./tienda.service&#x27;;
+
+    /**
+     * Permite acceder a una ruta cuando existe una sesión.
+     *
+     * Si no hay una cuenta conectada, redirige al acceso y conserva
+     * la dirección solicitada en el parámetro regreso.
+     *
+     * @param _ruta Información de la ruta que se intenta activar.
+     * @param estado Estado de navegación con la dirección solicitada.
+     * @returns true si existe una sesión o una redirección al acceso.
+     */
+    export const cuentaGuard: CanActivateFn &#x3D; (_ruta, estado) &#x3D;&gt; {
+    const tienda &#x3D; inject(TiendaService);
+    const router &#x3D; inject(Router);
+
+    if (tienda.usuario) {
+        return true;
+    }
+
+    return router.createUrlTree(
+        [&#x27;/acceso&#x27;],
+        {
+        queryParams: {
+            regreso: estado.url
+        }
+        }
+    );
+    };
+
+    /**
+     * Permite acceder únicamente a cuentas de administrador.
+     *
+     * Una cuenta conectada con otro rol se redirige al inicio.
+     * Una persona sin sesión se redirige al acceso, conservando
+     * la dirección que intentaba visitar.
+     *
+     * @param _ruta Información de la ruta que se intenta activar.
+     * @param estado Estado de navegación con la dirección solicitada.
+     * @returns true para administradores o una redirección.
+     */
+    export const adminGuard: CanActivateFn &#x3D; (_ruta, estado) &#x3D;&gt; {
+    const tienda &#x3D; inject(TiendaService);
+    const router &#x3D; inject(Router);
+
+    const usuario &#x3D; tienda.usuario;
+
+    if (usuario?.rol &#x3D;&#x3D;&#x3D; &#x27;administrador&#x27;) {
+        return true;
+    }
+
+    if (usuario) {
+        return router.createUrlTree([&#x27;/&#x27;]);
+    }
+
+    return router.createUrlTree(
+        [&#x27;/acceso&#x27;],
+        {
+        queryParams: {
+            regreso: estado.url
+        }
+        }
+    );
+    };
+
+    /**
+     * Permite acceder únicamente a cuentas de cliente.
+     *
+     * Una cuenta conectada con otro rol se redirige a administración.
+     * Una persona sin sesión se redirige al acceso, conservando
+     * la dirección que intentaba visitar.
+     *
+     * @param _ruta Información de la ruta que se intenta activar.
+     * @param estado Estado de navegación con la dirección solicitada.
+     * @returns true para clientes o una redirección.
+     */
+    export const clienteGuard: CanActivateFn &#x3D; (_ruta, estado) &#x3D;&gt; {
+    const tienda &#x3D; inject(TiendaService);
+    const router &#x3D; inject(Router);
+
+    const usuario &#x3D; tienda.usuario;
+
+    if (usuario?.rol &#x3D;&#x3D;&#x3D; &#x27;cliente&#x27;) {
+        return true;
+    }
+
+    if (usuario) {
+        return router.createUrlTree([&#x27;/administracion&#x27;]);
+    }
+
+    return router.createUrlTree(
+        [&#x27;/acceso&#x27;],
+        {
+        queryParams: {
+            regreso: estado.url
+        }
+        }
+    );
+    };</code></pre>
         </div>
 </div>
 

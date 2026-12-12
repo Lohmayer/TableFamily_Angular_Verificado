@@ -21,7 +21,9 @@
     import { Cuenta } from '../../models/cuenta';
     import { CATEGORIAS } from '../../data/categorias';
 
-    import { ModalComponent } from '../../shared/modal/modal.component';
+    import {
+    ModalComponent
+    } from '../../shared/modal/modal.component';
 
     import {
     PedidoCardComponent
@@ -36,16 +38,19 @@
     } from '../../mock/validaciones/formularios.js';
 
     /**
-     * Comprueba que un valor numérico sea un entero seguro.
-     *
-     * Los campos vacíos se controlan con Validators.required.
+     * Comprueba enteros seguros.
+     * Validators.required controla los campos vacíos.
      */
     const numeroEntero: ValidatorFn = (
     control: AbstractControl
     ): ValidationErrors | null => {
     const valor = control.value;
 
-    if (valor === null || valor === undefined || valor === '') {
+    if (
+        valor === null ||
+        valor === undefined ||
+        valor === ''
+    ) {
         return null;
     }
 
@@ -55,12 +60,9 @@
     };
 
     /**
-     * Adapta la comprobación de imágenes del proyecto
-     * al sistema de validadores reactivos de Angular.
+     * Adapta las reglas de imágenes a los formularios reactivos.
      */
-    const imagenValida: ValidatorFn = (
-    control: AbstractControl
-    ): ValidationErrors | null => {
+    const imagenValida: ValidatorFn = control => {
     if (!control.value) {
         return null;
     }
@@ -73,9 +75,7 @@
     /**
      * Comprueba una fecha válida y una edad mínima de 13 años.
      */
-    const edadValida: ValidatorFn = (
-    control: AbstractControl
-    ): ValidationErrors | null => {
+    const edadValida: ValidatorFn = control => {
     if (!control.value) {
         return null;
     }
@@ -86,16 +86,16 @@
     };
 
     /**
-     * Comprueba que la categoría exista en el catálogo.
+     * Comprueba que la categoría exista.
      */
-    const categoriaValida: ValidatorFn = (
-    control: AbstractControl
-    ): ValidationErrors | null => {
+    const categoriaValida: ValidatorFn = control => {
     if (!control.value) {
         return null;
     }
 
-    return CATEGORIAS.some(categoria => categoria.id === control.value)
+    return CATEGORIAS.some(
+        categoria => categoria.id === control.value
+    )
         ? null
         : { categoriaInvalida: true };
     };
@@ -107,10 +107,15 @@
     nombre: string;
     }
 
+    interface VentaPorProducto {
+    nombre: string;
+    cantidad: number;
+    total: number;
+    }
+
     /**
-     * Administra el inventario, los clientes y los informes de ventas.
-     *
-     * Los datos se consultan y modifican mediante TiendaService.
+     * Administra productos de la API, clientes
+     * e informes de la simulación.
      */
     @Component({
     selector: 'app-administracion',
@@ -129,7 +134,10 @@
     readonly categorias = CATEGORIAS;
 
     private readonly fb = inject(FormBuilder);
-    private readonly detectorCambios = inject(ChangeDetectorRef);
+
+    private readonly detectorCambios = inject(
+        ChangeDetectorRef
+    );
 
     secciones = [
         'Productos',
@@ -149,6 +157,7 @@
     editor = false;
     id: string | null = null;
     resultado = '';
+    guardando = false;
 
     fotoPendiente = false;
     fotoEstado = '';
@@ -159,6 +168,12 @@
     mensajeCliente = '';
 
     pendiente: CambioPendiente | null = null;
+    actualizandoEstado = false;
+    resultadoEstado = '';
+
+    eliminacion: Producto | null = null;
+    eliminando = false;
+    resultadoEliminacion = '';
 
     mes = this.mesLocal(new Date());
 
@@ -192,6 +207,7 @@
 
     readonly formularioProducto = this.fb.nonNullable.group({
         id: [''],
+
         nombre: [
         '',
         [
@@ -200,6 +216,7 @@
             Validators.maxLength(100)
         ]
         ],
+
         categoria: [
         'estrategia',
         [
@@ -207,6 +224,7 @@
             categoriaValida
         ]
         ],
+
         descripcion: [
         '',
         [
@@ -215,6 +233,7 @@
             Validators.maxLength(1000)
         ]
         ],
+
         imagen: [
         '',
         [
@@ -222,6 +241,7 @@
             imagenValida
         ]
         ],
+
         precio: [
         1,
         [
@@ -231,6 +251,7 @@
             Validators.max(1_000_000_000)
         ]
         ],
+
         descuento: [
         0,
         [
@@ -240,6 +261,7 @@
             Validators.max(100)
         ]
         ],
+
         stock: [
         0,
         [
@@ -249,6 +271,7 @@
             Validators.max(1_000_000)
         ]
         ],
+
         activo: [true]
     });
 
@@ -260,6 +283,7 @@
             Validators.pattern(/\S/)
         ]
         ],
+
         usuario: [
         '',
         [
@@ -267,6 +291,7 @@
             Validators.pattern(/\S/)
         ]
         ],
+
         correo: [
         '',
         [
@@ -274,6 +299,7 @@
             Validators.email
         ]
         ],
+
         nacimiento: [
         '',
         [
@@ -281,19 +307,27 @@
             edadValida
         ]
         ],
+
         direccion: ['']
     });
 
-    /**
-     * Obtiene los valores actuales del editor como un producto.
-     */
+    get ocupado(): boolean {
+        return (
+        this.guardando ||
+        this.actualizandoEstado ||
+        this.eliminando
+        );
+    }
+
     get edicion(): Producto {
         return this.formularioProducto.getRawValue();
     }
 
     get imagenes() {
-        const imagenes = this.tienda.inventario
-        .filter(producto => !producto.imagen.startsWith('data:'))
+        const lista = this.tienda.inventario
+        .filter(
+            producto => !producto.imagen.startsWith('data:')
+        )
         .map(producto => [
             producto.imagen,
             {
@@ -302,22 +336,22 @@
             }
         ] as const);
 
-        return [...new Map(imagenes).values()];
+        return [...new Map(lista).values()];
     }
 
-    get productos() {
-        const busqueda = this.busqueda.trim().toLocaleLowerCase();
+    get productos(): Producto[] {
+        const texto = this.busqueda.trim().toLocaleLowerCase();
 
         return this.tienda.inventario.filter(producto => {
-        const coincideNombre = producto.nombre
+        const nombre = producto.nombre
             .toLocaleLowerCase()
-            .includes(busqueda);
+            .includes(texto);
 
-        const coincideCategoria =
+        const categoria =
             !this.categoria ||
             producto.categoria === this.categoria;
 
-        const coincideEstado =
+        const estado =
             this.estado === 'todos' ||
             (
             this.estado === 'publicados'
@@ -325,7 +359,7 @@
                 : !producto.activo
             );
 
-        return coincideNombre && coincideCategoria && coincideEstado;
+        return nombre && categoria && estado;
         });
     }
 
@@ -336,10 +370,11 @@
     }
 
     mesLocal(fecha: Date): string {
-        const anio = fecha.getFullYear();
-        const mes = String(fecha.getMonth() + 1).padStart(2, '0');
+        const mes = String(
+        fecha.getMonth() + 1
+        ).padStart(2, '0');
 
-        return `${anio}-${mes}`;
+        return `${fecha.getFullYear()}-${mes}`;
     }
 
     get pedidosMes() {
@@ -353,54 +388,70 @@
 
     get ventas(): number {
         return this.pedidosMes.reduce(
-        (total, pedido) => total + pedido.total,
+        (suma, pedido) => suma + pedido.total,
         0
         );
     }
 
     get unidades(): number {
-        return this.pedidosMes.reduce(
-        (total, pedido) => {
-            return total + pedido.lineas.reduce(
+        return this.pedidosMes.reduce((suma, pedido) => {
+        return suma + pedido.lineas.reduce(
             (cantidad, linea) => cantidad + linea.cantidad,
             0
-            );
-        },
-        0
         );
+        }, 0);
     }
 
     /**
-     * Agrupa las ventas por producto y las ordena por unidades.
+     * Agrupa las ventas por producto y las ordena
+     * por unidades vendidas.
      */
-    get masVendidos() {
-        const productos = new Map<
-        string,
-        {
-            nombre: string;
-            cantidad: number;
-            total: number;
-        }
-        >();
+    get masVendidos(): VentaPorProducto[] {
+        const ventas = new Map<string, VentaPorProducto>();
 
         for (const pedido of this.pedidosMes) {
         for (const linea of pedido.lineas) {
-            const acumulado = productos.get(linea.productoId) ?? {
+            const venta = ventas.get(linea.productoId) ?? {
             nombre: linea.nombre,
             cantidad: 0,
             total: 0
             };
 
-            acumulado.cantidad += linea.cantidad;
-            acumulado.total += linea.subtotal;
+            venta.cantidad += linea.cantidad;
+            venta.total += linea.subtotal;
 
-            productos.set(linea.productoId, acumulado);
+            ventas.set(linea.productoId, venta);
         }
         }
 
-        return [...productos.values()].sort(
-        (primero, segundo) => segundo.cantidad - primero.cantidad
+        return [...ventas.values()].sort(
+        (a, b) => b.cantidad - a.cantidad
         );
+    }
+
+    /**
+     * Permite reintentar la carga del catálogo.
+     */
+    async recargarProductos(): Promise<void> {
+        if (
+        this.ocupado ||
+        this.tienda.cargandoProductos()
+        ) {
+        return;
+        }
+
+        try {
+        await this.tienda.cargarProductos();
+        } catch (error) {
+        this.mensaje = this.mensajeError(
+            error,
+            'No se pudieron cargar los juegos.'
+        );
+
+        this.fallo = true;
+        } finally {
+        this.detectorCambios.markForCheck();
+        }
     }
 
     nuevo(): Producto {
@@ -418,14 +469,19 @@
     }
 
     /**
-     * Abre el editor con un producto existente o uno nuevo.
-     *
-     * @param producto Producto que se desea editar, si corresponde.
+     * Abre el editor para crear o modificar un juego.
      */
     abrir(producto?: Producto): void {
-        this.fotoVersion++;
+        if (this.ocupado) {
+        return;
+        }
 
+        this.fotoVersion++;
         this.id = producto?.id ?? null;
+
+        this.formularioProducto.enable({
+        emitEvent: false
+        });
 
         this.formularioProducto.reset(
         producto ? { ...producto } : this.nuevo()
@@ -438,16 +494,23 @@
     }
 
     cerrarEditor(): void {
-        this.fotoVersion++;
+        if (this.guardando) {
+        return;
+        }
 
+        this.fotoVersion++;
         this.editor = false;
         this.fotoPendiente = false;
     }
 
     limpiarProducto(): void {
-        const activo = this.formularioProducto.controls.activo.value;
+        if (this.guardando) {
+        return;
+        }
 
-        // Invalida cualquier preparación de imagen anterior.
+        const activo =
+        this.formularioProducto.controls.activo.value;
+
         this.fotoVersion++;
 
         this.formularioProducto.reset({
@@ -468,7 +531,10 @@
     errorProducto(campo: string): string {
         const control = this.formularioProducto.get(campo);
 
-        if (!control || (!control.touched && !control.dirty)) {
+        if (
+        !control ||
+        (!control.touched && !control.dirty)
+        ) {
         return '';
         }
 
@@ -480,7 +546,8 @@
         }
 
         if (control.hasError('maxlength')) {
-        const limite = control.getError('maxlength').requiredLength;
+        const limite =
+            control.getError('maxlength').requiredLength;
 
         return `No puede superar los ${limite} caracteres.`;
         }
@@ -514,10 +581,13 @@
     }
 
     /**
-     * Guarda un juego cuando todos sus controles son válidos.
+     * Espera el POST o PUT antes de cerrar el editor.
+     *
+     * Si la API falla, conserva el formulario
+     * para corregir o reintentar.
      */
-    guardar(): void {
-        if (this.fotoPendiente) {
+    async guardar(): Promise<void> {
+        if (this.ocupado || this.fotoPendiente) {
         return;
         }
 
@@ -529,39 +599,54 @@
         return;
         }
 
-        try {
         const producto = this.edicion;
+        const id = this.id;
 
-        this.tienda.guardarProducto(producto, this.id);
+        this.guardando = true;
 
-        this.mensaje = `“${producto.nombre}” se guardó correctamente.`;
+        this.formularioProducto.disable({
+        emitEvent: false
+        });
+
+        try {
+        const guardado = await this.tienda.guardarProducto(
+            producto,
+            id
+        );
+
+        this.mensaje =
+            `“${guardado.nombre}” se guardó correctamente.`;
+
         this.fallo = false;
-
-        this.cerrarEditor();
+        this.fotoVersion++;
+        this.editor = false;
         } catch (error) {
-        this.resultado =
-            error instanceof Error
-            ? error.message
-            : 'No se pudo guardar el juego.';
+        this.resultado = this.mensajeError(
+            error,
+            'No se pudo guardar el juego.'
+        );
+        } finally {
+        this.guardando = false;
+
+        this.formularioProducto.enable({
+            emitEvent: false
+        });
+
+        this.detectorCambios.markForCheck();
         }
     }
 
     /**
-     * Prepara una imagen seleccionada desde el computador.
-     *
-     * Una respuesta antigua se descarta si el editor fue cerrado,
-     * limpiado o se seleccionó otra imagen.
-     *
-     * @param evento Cambio del campo de archivo.
+     * Descarta respuestas de imágenes que ya no
+     * corresponden al editor actual.
      */
     async subir(evento: Event): Promise<void> {
         const entrada = evento.target as HTMLInputElement;
         const archivo = entrada.files?.[0];
 
-        // Permite volver a seleccionar el mismo archivo.
         entrada.value = '';
 
-        if (!archivo) {
+        if (!archivo || this.guardando) {
         return;
         }
 
@@ -578,7 +663,8 @@
             return;
         }
 
-        const control = this.formularioProducto.controls.imagen;
+        const control =
+            this.formularioProducto.controls.imagen;
 
         control.setValue(foto);
         control.markAsDirty();
@@ -588,10 +674,10 @@
             'Foto lista. Presiona Guardar juego para conservarla.';
         } catch (error) {
         if (version === this.fotoVersion) {
-            this.fotoEstado =
-            error instanceof Error
-                ? error.message
-                : 'No se pudo preparar la foto.';
+            this.fotoEstado = this.mensajeError(
+            error,
+            'No se pudo preparar la foto.'
+            );
         }
         } finally {
         if (version === this.fotoVersion) {
@@ -603,6 +689,10 @@
     }
 
     editarCliente(usuario: Cuenta): void {
+        if (this.ocupado) {
+        return;
+        }
+
         this.cliente = usuario;
 
         this.formularioCliente.reset({
@@ -628,7 +718,10 @@
     errorCliente(campo: string): string {
         const control = this.formularioCliente.get(campo);
 
-        if (!control || (!control.touched && !control.dirty)) {
+        if (
+        !control ||
+        (!control.touched && !control.dirty)
+        ) {
         return '';
         }
 
@@ -650,11 +743,8 @@
         return '';
     }
 
-    /**
-     * Actualiza los datos válidos del cliente seleccionado.
-     */
     guardarCliente(): void {
-        if (!this.cliente) {
+        if (!this.cliente || this.ocupado) {
         return;
         }
 
@@ -676,47 +766,157 @@
         this.fallo = false;
         this.cliente = null;
         } catch (error) {
-        this.mensajeCliente =
-            error instanceof Error
-            ? error.message
-            : 'No se pudieron actualizar los datos del cliente.';
+        this.mensajeCliente = this.mensajeError(
+            error,
+            'No se pudieron actualizar los datos del cliente.'
+        );
         }
     }
 
-    confirmarEstado(): void {
-        if (!this.pendiente) {
+    solicitarCambioProducto(producto: Producto): void {
+        if (this.ocupado) {
         return;
         }
 
-        try {
+        this.resultadoEstado = '';
+
+        this.pendiente = {
+        tipo: 'producto',
+        id: producto.id,
+        activo: !producto.activo,
+        nombre: producto.nombre
+        };
+    }
+
+    solicitarCambioUsuario(usuario: Cuenta): void {
+        if (this.ocupado) {
+        return;
+        }
+
+        this.resultadoEstado = '';
+
+        this.pendiente = {
+        tipo: 'usuario',
+        id: usuario.id,
+        activo: !usuario.activo,
+        nombre: usuario.usuario
+        };
+    }
+
+    cerrarEstado(): void {
+        if (this.actualizandoEstado) {
+        return;
+        }
+
+        this.pendiente = null;
+        this.resultadoEstado = '';
+    }
+
+    /**
+     * Espera el cambio de publicación.
+     * Mantiene la confirmación abierta si falla.
+     */
+    async confirmarEstado(): Promise<void> {
+        if (!this.pendiente || this.ocupado) {
+        return;
+        }
+
         const cambio = this.pendiente;
 
+        this.actualizandoEstado = true;
+        this.resultadoEstado = '';
+
+        try {
         if (cambio.tipo === 'producto') {
-            this.tienda.publicar(cambio.id, cambio.activo);
+            await this.tienda.publicar(
+            cambio.id,
+            cambio.activo
+            );
         } else {
-            this.tienda.activarCliente(cambio.id, cambio.activo);
+            this.tienda.activarCliente(
+            cambio.id,
+            cambio.activo
+            );
         }
 
         this.mensaje = 'Estado actualizado correctamente.';
         this.fallo = false;
+        this.pendiente = null;
         } catch (error) {
-        this.mensaje =
-            error instanceof Error
-            ? error.message
-            : 'No se pudo actualizar el estado.';
+        this.resultadoEstado = this.mensajeError(
+            error,
+            'No se pudo actualizar el estado.'
+        );
 
+        this.mensaje = this.resultadoEstado;
         this.fallo = true;
         } finally {
-        this.pendiente = null;
+        this.actualizandoEstado = false;
+        this.detectorCambios.markForCheck();
         }
     }
 
     /**
-     * Descarga los pedidos del período seleccionado como archivo CSV.
+     * Prepara una confirmación independiente
+     * de retirar o publicar.
+     */
+    solicitarEliminacion(producto: Producto): void {
+        if (this.ocupado) {
+        return;
+        }
+
+        this.eliminacion = producto;
+        this.resultadoEliminacion = '';
+    }
+
+    cerrarEliminacion(): void {
+        if (this.eliminando) {
+        return;
+        }
+
+        this.eliminacion = null;
+        this.resultadoEliminacion = '';
+    }
+
+    /**
+     * Ejecuta DELETE después de confirmar la eliminación.
+     */
+    async confirmarEliminacion(): Promise<void> {
+        if (!this.eliminacion || this.ocupado) {
+        return;
+        }
+
+        const producto = this.eliminacion;
+
+        this.eliminando = true;
+        this.resultadoEliminacion = '';
+
+        try {
+        await this.tienda.eliminarProducto(producto.id);
+
+        this.mensaje =
+            `“${producto.nombre}” se eliminó del inventario.`;
+
+        this.fallo = false;
+        this.eliminacion = null;
+        } catch (error) {
+        this.resultadoEliminacion = this.mensajeError(
+            error,
+            'No se pudo eliminar el juego.'
+        );
+        } finally {
+        this.eliminando = false;
+        this.detectorCambios.markForCheck();
+        }
+    }
+
+    /**
+     * Descarga los pedidos del período como archivo CSV.
      */
     exportar(): void {
         const filas = [
         ['Pedido', 'Fecha', 'Cliente', 'Total'],
+
         ...this.pedidosMes.map(pedido => [
             pedido.codigo,
             new Date(pedido.fecha).toLocaleString('es-CL'),
@@ -729,7 +929,9 @@
         .map(fila => {
             return fila
             .map(celda => {
-                return '"' + String(celda).replaceAll('"', '""') + '"';
+                return '"' +
+                String(celda).replaceAll('"', '""') +
+                '"';
             })
             .join(';');
         })
@@ -743,10 +945,10 @@
         );
 
         const url = URL.createObjectURL(archivo);
-
         const enlace = document.createElement('a');
 
         enlace.href = url;
+
         enlace.download =
         `ventas-tablefamily-${this.mes || 'todos'}.csv`;
 
@@ -755,5 +957,14 @@
         setTimeout(() => {
         URL.revokeObjectURL(url);
         }, 1000);
+    }
+
+    private mensajeError(
+        error: unknown,
+        alternativa: string
+    ): string {
+        return error instanceof Error
+        ? error.message
+        : alternativa;
     }
     }

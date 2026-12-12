@@ -8,6 +8,7 @@
       "DOM"
     ],
     "outDir": "./out-tsc",
+    "rootDir": "./src",
     "strict": true,
     "experimentalDecorators": true,
     "skipLibCheck": true,

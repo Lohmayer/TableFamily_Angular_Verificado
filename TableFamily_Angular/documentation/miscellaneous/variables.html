@@ -158,16 +158,7 @@
                             <a href="#edadValida" title="src/app/pages/administracion/administracion.component.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>edadValida</b>&nbsp;&nbsp;&nbsp;(src/.../administracion.component.ts)</span></a>
                         </li>
                         <li>
-                            <a href="#Handlebars" title="documentation/template-playground/hbs-render.service.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>Handlebars</b>&nbsp;&nbsp;&nbsp;(documentation/.../hbs-render.service.ts)</span></a>
-                        </li>
-                        <li>
                             <a href="#imagenValida" title="src/app/pages/administracion/administracion.component.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>imagenValida</b>&nbsp;&nbsp;&nbsp;(src/.../administracion.component.ts)</span></a>
-                        </li>
-                        <li>
-                            <a href="#JSZip" title="documentation/template-playground/zip-export.service.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>JSZip</b>&nbsp;&nbsp;&nbsp;(documentation/.../zip-export.service.ts)</span></a>
-                        </li>
-                        <li>
-                            <a href="#monaco" title="documentation/template-playground/template-editor.service.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>monaco</b>&nbsp;&nbsp;&nbsp;(documentation/.../template-editor.service.ts)</span></a>
                         </li>
                         <li>
                             <a href="#numeroEntero" title="src/app/pages/administracion/administracion.component.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>numeroEntero</b>&nbsp;&nbsp;&nbsp;(src/.../administracion.component.ts)</span></a>
@@ -270,14 +261,14 @@
                 </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Default value : </i><code>(
-    control: AbstractControl
-    ): ValidationErrors | null &#x3D;&gt; {
+                        <i>Default value : </i><code>control &#x3D;&gt; {
     if (!control.value) {
         return null;
     }
 
-    return CATEGORIAS.some(categoria &#x3D;&gt; categoria.id &#x3D;&#x3D;&#x3D; control.value)
+    return CATEGORIAS.some(
+        categoria &#x3D;&gt; categoria.id &#x3D;&#x3D;&#x3D; control.value
+    )
         ? null
         : { categoriaInvalida: true };
     }</code>
@@ -286,7 +277,7 @@
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Comprueba que la categoría exista en el catálogo.</p>
+                    <div class="io-description"><p>Comprueba que la categoría exista.</p>
 </div>
                 </td>
             </tr>
@@ -312,9 +303,7 @@
                 </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Default value : </i><code>(
-    control: AbstractControl
-    ): ValidationErrors | null &#x3D;&gt; {
+                        <i>Default value : </i><code>control &#x3D;&gt; {
     if (!control.value) {
         return null;
     }
@@ -354,9 +343,7 @@
                 </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Default value : </i><code>(
-    control: AbstractControl
-    ): ValidationErrors | null &#x3D;&gt; {
+                        <i>Default value : </i><code>control &#x3D;&gt; {
     if (!control.value) {
         return null;
     }
@@ -370,8 +357,7 @@
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Adapta la comprobación de imágenes del proyecto
-al sistema de validadores reactivos de Angular.</p>
+                    <div class="io-description"><p>Adapta las reglas de imágenes a los formularios reactivos.</p>
 </div>
                 </td>
             </tr>
@@ -402,7 +388,11 @@ al sistema de validadores reactivos de Angular.</p>
     ): ValidationErrors | null &#x3D;&gt; {
     const valor &#x3D; control.value;
 
-    if (valor &#x3D;&#x3D;&#x3D; null || valor &#x3D;&#x3D;&#x3D; undefined || valor &#x3D;&#x3D;&#x3D; &#x27;&#x27;) {
+    if (
+        valor &#x3D;&#x3D;&#x3D; null ||
+        valor &#x3D;&#x3D;&#x3D; undefined ||
+        valor &#x3D;&#x3D;&#x3D; &#x27;&#x27;
+    ) {
         return null;
     }
 
@@ -415,8 +405,8 @@ al sistema de validadores reactivos de Angular.</p>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Comprueba que un valor numérico sea un entero seguro.</p>
-<p>Los campos vacíos se controlan con Validators.required.</p>
+                    <div class="io-description"><p>Comprueba enteros seguros.
+Validators.required controla los campos vacíos.</p>
 </div>
                 </td>
             </tr>
@@ -692,78 +682,6 @@ al sistema de validadores reactivos de Angular.</p>
         </tbody>
     </table>
 </section>
-    <h3>documentation/template-playground/hbs-render.service.ts</h3>
-    <section data-compodoc="block-properties">
-    <h3></h3>    <table class="table table-sm table-bordered">
-        <tbody>
-            <tr>
-                <td class="col-md-4">
-                    <a name="Handlebars"></a>
-                    <span class="name">
-                        <span ><b>Handlebars</b></span>
-                        <a href="#Handlebars"><span class="icon ion-ios-link"></span></a>
-                    </span>
-                </td>
-            </tr>
-                <tr>
-                    <td class="col-md-4">
-                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
-
-                    </td>
-                </tr>
-
-
-        </tbody>
-    </table>
-</section>
-    <h3>documentation/template-playground/zip-export.service.ts</h3>
-    <section data-compodoc="block-properties">
-    <h3></h3>    <table class="table table-sm table-bordered">
-        <tbody>
-            <tr>
-                <td class="col-md-4">
-                    <a name="JSZip"></a>
-                    <span class="name">
-                        <span ><b>JSZip</b></span>
-                        <a href="#JSZip"><span class="icon ion-ios-link"></span></a>
-                    </span>
-                </td>
-            </tr>
-                <tr>
-                    <td class="col-md-4">
-                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
-
-                    </td>
-                </tr>
-
-
-        </tbody>
-    </table>
-</section>
-    <h3>documentation/template-playground/template-editor.service.ts</h3>
-    <section data-compodoc="block-properties">
-    <h3></h3>    <table class="table table-sm table-bordered">
-        <tbody>
-            <tr>
-                <td class="col-md-4">
-                    <a name="monaco"></a>
-                    <span class="name">
-                        <span ><b>monaco</b></span>
-                        <a href="#monaco"><span class="icon ion-ios-link"></span></a>
-                    </span>
-                </td>
-            </tr>
-                <tr>
-                    <td class="col-md-4">
-                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
-
-                    </td>
-                </tr>
-
-
-        </tbody>
-    </table>
-</section>
     <h3>src/app/data/productos.ts</h3>
     <section data-compodoc="block-properties">
     <h3></h3>    <table class="table table-sm table-bordered">
@@ -948,18 +866,67 @@ al sistema de validadores reactivos de Angular.</p>
                 <tr>
                     <td class="col-md-4">
                         <i>Default value : </i><code>[
-{path:&#x27;&#x27;,component:InicioComponent},
-{path:&#x27;categoria/:categoria&#x27;,component:CatalogoComponent},
-{path:&#x27;producto/:id&#x27;,component:DetalleComponent},
-{path:&#x27;acceso&#x27;,component:AccesoRutaComponent},
-{path:&#x27;perfil&#x27;,canActivate:[cuentaGuard],component:PerfilComponent},
-{path:&#x27;carrito&#x27;,component:CarritoComponent},
-{path:&#x27;compras&#x27;,canActivate:[clienteGuard],component:ComprasComponent},
-{path:&#x27;administracion&#x27;,canActivate:[adminGuard],component:AdministracionComponent},
-{path:&#x27;**&#x27;,component:NoEncontradoComponent}]</code>
+    {
+        path: &#x27;&#x27;,
+        component: InicioComponent
+    },
+    {
+        path: &#x27;categoria/:categoria&#x27;,
+        component: CatalogoComponent
+    },
+    {
+        path: &#x27;producto/:id&#x27;,
+        component: DetalleComponent
+    },
+    {
+        path: &#x27;acceso&#x27;,
+        component: AccesoRutaComponent
+    },
+    {
+        path: &#x27;perfil&#x27;,
+        canActivate: [
+        cuentaGuard
+        ],
+        component: PerfilComponent
+    },
+    {
+        path: &#x27;carrito&#x27;,
+        component: CarritoComponent
+    },
+    {
+        path: &#x27;compras&#x27;,
+        canActivate: [
+        clienteGuard
+        ],
+        component: ComprasComponent
+    },
+    {
+        path: &#x27;administracion&#x27;,
+        canActivate: [
+        adminGuard
+        ],
+        component: AdministracionComponent
+    },
+    {
+        path: &#x27;**&#x27;,
+        component: NoEncontradoComponent
+    }
+    ]</code>
                     </td>
                 </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Define las rutas de TableFamily y sus controles de acceso.</p>
+<p>Inicio, categorías, productos, acceso y carrito son públicos.
+El perfil requiere una sesión.
+El historial de compras requiere una cuenta de cliente.
+La administración requiere una cuenta de administrador.</p>
+<p>Los parámetros de categoría e identificador permiten reutilizar
+los componentes de catálogo y detalle.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>

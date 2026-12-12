@@ -60,41 +60,6 @@ customElements.define('compodoc-menu', class extends HTMLElement {
 
                     </ul>
                 </li>
-                    <li class="chapter modules">
-                        <a data-type="chapter-link" href="modules.html">
-                            <div class="menu-toggler linked" data-bs-toggle="collapse" ${ isNormalMode ?
-                                'data-bs-target="#modules-links"' : 'data-bs-target="#xs-modules-links"' }>
-                                <span class="icon ion-ios-archive"></span>
-                                <span class="link-name">Modules</span>
-                                <span class="icon ion-ios-arrow-down"></span>
-                            </div>
-                        </a>
-                        <ul class="links collapse " ${ isNormalMode ? 'id="modules-links"' : 'id="xs-modules-links"' }>
-                            <li class="link">
-                                <a href="modules/TemplatePlaygroundModule.html" data-type="entity-link" >TemplatePlaygroundModule</a>
-                                <li class="chapter inner">
-                                    <div class="simple menu-toggler" data-bs-toggle="collapse" ${ isNormalMode ?
-                                        'data-bs-target="#injectables-links-module-TemplatePlaygroundModule-a48e698b66bad8be9ff3b78b5db8e15ee6bb54bd2575fdb1bb61a34e76437cc54b2e161854c3d6c97b4c751d05ff3a43b70b87ceffd46d3c5bf53f6f161e3044"' : 'data-bs-target="#xs-injectables-links-module-TemplatePlaygroundModule-a48e698b66bad8be9ff3b78b5db8e15ee6bb54bd2575fdb1bb61a34e76437cc54b2e161854c3d6c97b4c751d05ff3a43b70b87ceffd46d3c5bf53f6f161e3044"' }>
-                                        <span class="icon ion-md-arrow-round-down"></span>
-                                        <span>Injectables</span>
-                                        <span class="icon ion-ios-arrow-down"></span>
-                                    </div>
-                                    <ul class="links collapse" ${ isNormalMode ? 'id="injectables-links-module-TemplatePlaygroundModule-a48e698b66bad8be9ff3b78b5db8e15ee6bb54bd2575fdb1bb61a34e76437cc54b2e161854c3d6c97b4c751d05ff3a43b70b87ceffd46d3c5bf53f6f161e3044"' :
-                                        'id="xs-injectables-links-module-TemplatePlaygroundModule-a48e698b66bad8be9ff3b78b5db8e15ee6bb54bd2575fdb1bb61a34e76437cc54b2e161854c3d6c97b4c751d05ff3a43b70b87ceffd46d3c5bf53f6f161e3044"' }>
-                                        <li class="link">
-                                            <a href="injectables/HbsRenderService.html" data-type="entity-link" data-context="sub-entity" data-context-id="modules" >HbsRenderService</a>
-                                        </li>
-                                        <li class="link">
-                                            <a href="injectables/TemplateEditorService.html" data-type="entity-link" data-context="sub-entity" data-context-id="modules" >TemplateEditorService</a>
-                                        </li>
-                                        <li class="link">
-                                            <a href="injectables/ZipExportService.html" data-type="entity-link" data-context="sub-entity" data-context-id="modules" >ZipExportService</a>
-                                        </li>
-                                    </ul>
-                                </li>
-                            </li>
-                </ul>
-                </li>
                     <li class="chapter">
                         <div class="simple menu-toggler" data-bs-toggle="collapse" ${ isNormalMode ? 'data-bs-target="#components-links"' :
                             'data-bs-target="#xs-components-links"' }>
@@ -178,19 +143,13 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                     <a href="injectables/CatalogoService.html" data-type="entity-link" >CatalogoService</a>
                                 </li>
                                 <li class="link">
-                                    <a href="injectables/HbsRenderService.html" data-type="entity-link" >HbsRenderService</a>
-                                </li>
-                                <li class="link">
-                                    <a href="injectables/TemplateEditorService.html" data-type="entity-link" >TemplateEditorService</a>
+                                    <a href="injectables/ProductosApiService.html" data-type="entity-link" >ProductosApiService</a>
                                 </li>
                                 <li class="link">
                                     <a href="injectables/TiendaService.html" data-type="entity-link" >TiendaService</a>
                                 </li>
                                 <li class="link">
                                     <a href="injectables/TransicionCategoriaService.html" data-type="entity-link" >TransicionCategoriaService</a>
-                                </li>
-                                <li class="link">
-                                    <a href="injectables/ZipExportService.html" data-type="entity-link" >ZipExportService</a>
                                 </li>
                             </ul>
                         </li>
@@ -225,9 +184,6 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="interfaces/CambioPendiente.html" data-type="entity-link" >CambioPendiente</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/CompoDocConfig.html" data-type="entity-link" >CompoDocConfig</a>
-                            </li>
-                            <li class="link">
                                 <a href="interfaces/Cuenta.html" data-type="entity-link" >Cuenta</a>
                             </li>
                             <li class="link">
@@ -240,6 +196,9 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="interfaces/Linea.html" data-type="entity-link" >Linea</a>
                             </li>
                             <li class="link">
+                                <a href="interfaces/LineaGuardada.html" data-type="entity-link" >LineaGuardada</a>
+                            </li>
+                            <li class="link">
                                 <a href="interfaces/Pedido.html" data-type="entity-link" >Pedido</a>
                             </li>
                             <li class="link">
@@ -249,10 +208,7 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="interfaces/Resumen.html" data-type="entity-link" >Resumen</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/Session.html" data-type="entity-link" >Session</a>
-                            </li>
-                            <li class="link">
-                                <a href="interfaces/Template.html" data-type="entity-link" >Template</a>
+                                <a href="interfaces/VentaPorProducto.html" data-type="entity-link" >VentaPorProducto</a>
                             </li>
                         </ul>
                     </li>

@@ -1,0 +1,13 @@
+**/node_modules
+**/.angular
+**/dist
+**/out-tsc
+**/coverage
+**/documentation
+
+.git
+.vscode
+
+*.log
+*.zip
+*.rar

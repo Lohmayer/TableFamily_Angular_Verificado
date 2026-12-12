@@ -1,0 +1,22 @@
+FROM node:22-alpine
+
+WORKDIR /app/api
+
+# Instalar únicamente las dependencias de la API.
+COPY api/package.json api/package-lock.json ./
+RUN npm ci --omit=dev
+
+# Copiar el servidor.
+COPY api/server.cjs ./
+
+# Copiar los datos iniciales.
+COPY data/ /app/data/
+
+# Permitir conexiones desde otros contenedores.
+ENV HOST=0.0.0.0
+ENV PORT=3000
+ENV NODE_ENV=production
+
+EXPOSE 3000
+
+CMD ["node", "server.cjs"]

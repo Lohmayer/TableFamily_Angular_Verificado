@@ -384,7 +384,9 @@
     import { Cuenta } from &#x27;../../models/cuenta&#x27;;
     import { CATEGORIAS } from &#x27;../../data/categorias&#x27;;
 
-    import { ModalComponent } from &#x27;../../shared/modal/modal.component&#x27;;
+    import {
+    ModalComponent
+    } from &#x27;../../shared/modal/modal.component&#x27;;
 
     import {
     PedidoCardComponent
@@ -399,16 +401,19 @@
     } from &#x27;../../mock/validaciones/formularios.js&#x27;;
 
     /**
-     * Comprueba que un valor numérico sea un entero seguro.
-     *
-     * Los campos vacíos se controlan con Validators.required.
+     * Comprueba enteros seguros.
+     * Validators.required controla los campos vacíos.
      */
     const numeroEntero: ValidatorFn &#x3D; (
     control: AbstractControl
     ): ValidationErrors | null &#x3D;&gt; {
     const valor &#x3D; control.value;
 
-    if (valor &#x3D;&#x3D;&#x3D; null || valor &#x3D;&#x3D;&#x3D; undefined || valor &#x3D;&#x3D;&#x3D; &#x27;&#x27;) {
+    if (
+        valor &#x3D;&#x3D;&#x3D; null ||
+        valor &#x3D;&#x3D;&#x3D; undefined ||
+        valor &#x3D;&#x3D;&#x3D; &#x27;&#x27;
+    ) {
         return null;
     }
 
@@ -418,12 +423,9 @@
     };
 
     /**
-     * Adapta la comprobación de imágenes del proyecto
-     * al sistema de validadores reactivos de Angular.
+     * Adapta las reglas de imágenes a los formularios reactivos.
      */
-    const imagenValida: ValidatorFn &#x3D; (
-    control: AbstractControl
-    ): ValidationErrors | null &#x3D;&gt; {
+    const imagenValida: ValidatorFn &#x3D; control &#x3D;&gt; {
     if (!control.value) {
         return null;
     }
@@ -436,9 +438,7 @@
     /**
      * Comprueba una fecha válida y una edad mínima de 13 años.
      */
-    const edadValida: ValidatorFn &#x3D; (
-    control: AbstractControl
-    ): ValidationErrors | null &#x3D;&gt; {
+    const edadValida: ValidatorFn &#x3D; control &#x3D;&gt; {
     if (!control.value) {
         return null;
     }
@@ -449,16 +449,16 @@
     };
 
     /**
-     * Comprueba que la categoría exista en el catálogo.
+     * Comprueba que la categoría exista.
      */
-    const categoriaValida: ValidatorFn &#x3D; (
-    control: AbstractControl
-    ): ValidationErrors | null &#x3D;&gt; {
+    const categoriaValida: ValidatorFn &#x3D; control &#x3D;&gt; {
     if (!control.value) {
         return null;
     }
 
-    return CATEGORIAS.some(categoria &#x3D;&gt; categoria.id &#x3D;&#x3D;&#x3D; control.value)
+    return CATEGORIAS.some(
+        categoria &#x3D;&gt; categoria.id &#x3D;&#x3D;&#x3D; control.value
+    )
         ? null
         : { categoriaInvalida: true };
     };
@@ -470,10 +470,15 @@
     nombre: string;
     }
 
+    interface VentaPorProducto {
+    nombre: string;
+    cantidad: number;
+    total: number;
+    }
+
     /**
-     * Administra el inventario, los clientes y los informes de ventas.
-     *
-     * Los datos se consultan y modifican mediante TiendaService.
+     * Administra productos de la API, clientes
+     * e informes de la simulación.
      */
     @Component({
     selector: &#x27;app-administracion&#x27;,
@@ -492,7 +497,10 @@
     readonly categorias &#x3D; CATEGORIAS;
 
     private readonly fb &#x3D; inject(FormBuilder);
-    private readonly detectorCambios &#x3D; inject(ChangeDetectorRef);
+
+    private readonly detectorCambios &#x3D; inject(
+        ChangeDetectorRef
+    );
 
     secciones &#x3D; [
         &#x27;Productos&#x27;,
@@ -512,6 +520,7 @@
     editor &#x3D; false;
     id: string | null &#x3D; null;
     resultado &#x3D; &#x27;&#x27;;
+    guardando &#x3D; false;
 
     fotoPendiente &#x3D; false;
     fotoEstado &#x3D; &#x27;&#x27;;
@@ -522,6 +531,12 @@
     mensajeCliente &#x3D; &#x27;&#x27;;
 
     pendiente: CambioPendiente | null &#x3D; null;
+    actualizandoEstado &#x3D; false;
+    resultadoEstado &#x3D; &#x27;&#x27;;
+
+    eliminacion: Producto | null &#x3D; null;
+    eliminando &#x3D; false;
+    resultadoEliminacion &#x3D; &#x27;&#x27;;
 
     mes &#x3D; this.mesLocal(new Date());
 
@@ -555,6 +570,7 @@
 
     readonly formularioProducto &#x3D; this.fb.nonNullable.group({
         id: [&#x27;&#x27;],
+
         nombre: [
         &#x27;&#x27;,
         [
@@ -563,6 +579,7 @@
             Validators.maxLength(100)
         ]
         ],
+
         categoria: [
         &#x27;estrategia&#x27;,
         [
@@ -570,6 +587,7 @@
             categoriaValida
         ]
         ],
+
         descripcion: [
         &#x27;&#x27;,
         [
@@ -578,6 +596,7 @@
             Validators.maxLength(1000)
         ]
         ],
+
         imagen: [
         &#x27;&#x27;,
         [
@@ -585,6 +604,7 @@
             imagenValida
         ]
         ],
+
         precio: [
         1,
         [
@@ -594,6 +614,7 @@
             Validators.max(1_000_000_000)
         ]
         ],
+
         descuento: [
         0,
         [
@@ -603,6 +624,7 @@
             Validators.max(100)
         ]
         ],
+
         stock: [
         0,
         [
@@ -612,6 +634,7 @@
             Validators.max(1_000_000)
         ]
         ],
+
         activo: [true]
     });
 
@@ -623,6 +646,7 @@
             Validators.pattern(/\S/)
         ]
         ],
+
         usuario: [
         &#x27;&#x27;,
         [
@@ -630,6 +654,7 @@
             Validators.pattern(/\S/)
         ]
         ],
+
         correo: [
         &#x27;&#x27;,
         [
@@ -637,6 +662,7 @@
             Validators.email
         ]
         ],
+
         nacimiento: [
         &#x27;&#x27;,
         [
@@ -644,19 +670,27 @@
             edadValida
         ]
         ],
+
         direccion: [&#x27;&#x27;]
     });
 
-    /**
-     * Obtiene los valores actuales del editor como un producto.
-     */
+    get ocupado(): boolean {
+        return (
+        this.guardando ||
+        this.actualizandoEstado ||
+        this.eliminando
+        );
+    }
+
     get edicion(): Producto {
         return this.formularioProducto.getRawValue();
     }
 
     get imagenes() {
-        const imagenes &#x3D; this.tienda.inventario
-        .filter(producto &#x3D;&gt; !producto.imagen.startsWith(&#x27;data:&#x27;))
+        const lista &#x3D; this.tienda.inventario
+        .filter(
+            producto &#x3D;&gt; !producto.imagen.startsWith(&#x27;data:&#x27;)
+        )
         .map(producto &#x3D;&gt; [
             producto.imagen,
             {
@@ -665,22 +699,22 @@
             }
         ] as const);
 
-        return [...new Map(imagenes).values()];
+        return [...new Map(lista).values()];
     }
 
-    get productos() {
-        const busqueda &#x3D; this.busqueda.trim().toLocaleLowerCase();
+    get productos(): Producto[] {
+        const texto &#x3D; this.busqueda.trim().toLocaleLowerCase();
 
         return this.tienda.inventario.filter(producto &#x3D;&gt; {
-        const coincideNombre &#x3D; producto.nombre
+        const nombre &#x3D; producto.nombre
             .toLocaleLowerCase()
-            .includes(busqueda);
+            .includes(texto);
 
-        const coincideCategoria &#x3D;
+        const categoria &#x3D;
             !this.categoria ||
             producto.categoria &#x3D;&#x3D;&#x3D; this.categoria;
 
-        const coincideEstado &#x3D;
+        const estado &#x3D;
             this.estado &#x3D;&#x3D;&#x3D; &#x27;todos&#x27; ||
             (
             this.estado &#x3D;&#x3D;&#x3D; &#x27;publicados&#x27;
@@ -688,7 +722,7 @@
                 : !producto.activo
             );
 
-        return coincideNombre &amp;&amp; coincideCategoria &amp;&amp; coincideEstado;
+        return nombre &amp;&amp; categoria &amp;&amp; estado;
         });
     }
 
@@ -699,10 +733,11 @@
     }
 
     mesLocal(fecha: Date): string {
-        const anio &#x3D; fecha.getFullYear();
-        const mes &#x3D; String(fecha.getMonth() + 1).padStart(2, &#x27;0&#x27;);
+        const mes &#x3D; String(
+        fecha.getMonth() + 1
+        ).padStart(2, &#x27;0&#x27;);
 
-        return &#x60;${anio}-${mes}&#x60;;
+        return &#x60;${fecha.getFullYear()}-${mes}&#x60;;
     }
 
     get pedidosMes() {
@@ -716,54 +751,70 @@
 
     get ventas(): number {
         return this.pedidosMes.reduce(
-        (total, pedido) &#x3D;&gt; total + pedido.total,
+        (suma, pedido) &#x3D;&gt; suma + pedido.total,
         0
         );
     }
 
     get unidades(): number {
-        return this.pedidosMes.reduce(
-        (total, pedido) &#x3D;&gt; {
-            return total + pedido.lineas.reduce(
+        return this.pedidosMes.reduce((suma, pedido) &#x3D;&gt; {
+        return suma + pedido.lineas.reduce(
             (cantidad, linea) &#x3D;&gt; cantidad + linea.cantidad,
             0
-            );
-        },
-        0
         );
+        }, 0);
     }
 
     /**
-     * Agrupa las ventas por producto y las ordena por unidades.
+     * Agrupa las ventas por producto y las ordena
+     * por unidades vendidas.
      */
-    get masVendidos() {
-        const productos &#x3D; new Map&lt;
-        string,
-        {
-            nombre: string;
-            cantidad: number;
-            total: number;
-        }
-        &gt;();
+    get masVendidos(): VentaPorProducto[] {
+        const ventas &#x3D; new Map&lt;string, VentaPorProducto&gt;();
 
         for (const pedido of this.pedidosMes) {
         for (const linea of pedido.lineas) {
-            const acumulado &#x3D; productos.get(linea.productoId) ?? {
+            const venta &#x3D; ventas.get(linea.productoId) ?? {
             nombre: linea.nombre,
             cantidad: 0,
             total: 0
             };
 
-            acumulado.cantidad +&#x3D; linea.cantidad;
-            acumulado.total +&#x3D; linea.subtotal;
+            venta.cantidad +&#x3D; linea.cantidad;
+            venta.total +&#x3D; linea.subtotal;
 
-            productos.set(linea.productoId, acumulado);
+            ventas.set(linea.productoId, venta);
         }
         }
 
-        return [...productos.values()].sort(
-        (primero, segundo) &#x3D;&gt; segundo.cantidad - primero.cantidad
+        return [...ventas.values()].sort(
+        (a, b) &#x3D;&gt; b.cantidad - a.cantidad
         );
+    }
+
+    /**
+     * Permite reintentar la carga del catálogo.
+     */
+    async recargarProductos(): Promise&lt;void&gt; {
+        if (
+        this.ocupado ||
+        this.tienda.cargandoProductos()
+        ) {
+        return;
+        }
+
+        try {
+        await this.tienda.cargarProductos();
+        } catch (error) {
+        this.mensaje &#x3D; this.mensajeError(
+            error,
+            &#x27;No se pudieron cargar los juegos.&#x27;
+        );
+
+        this.fallo &#x3D; true;
+        } finally {
+        this.detectorCambios.markForCheck();
+        }
     }
 
     nuevo(): Producto {
@@ -781,14 +832,19 @@
     }
 
     /**
-     * Abre el editor con un producto existente o uno nuevo.
-     *
-     * @param producto Producto que se desea editar, si corresponde.
+     * Abre el editor para crear o modificar un juego.
      */
     abrir(producto?: Producto): void {
-        this.fotoVersion++;
+        if (this.ocupado) {
+        return;
+        }
 
+        this.fotoVersion++;
         this.id &#x3D; producto?.id ?? null;
+
+        this.formularioProducto.enable({
+        emitEvent: false
+        });
 
         this.formularioProducto.reset(
         producto ? { ...producto } : this.nuevo()
@@ -801,16 +857,23 @@
     }
 
     cerrarEditor(): void {
-        this.fotoVersion++;
+        if (this.guardando) {
+        return;
+        }
 
+        this.fotoVersion++;
         this.editor &#x3D; false;
         this.fotoPendiente &#x3D; false;
     }
 
     limpiarProducto(): void {
-        const activo &#x3D; this.formularioProducto.controls.activo.value;
+        if (this.guardando) {
+        return;
+        }
 
-        // Invalida cualquier preparación de imagen anterior.
+        const activo &#x3D;
+        this.formularioProducto.controls.activo.value;
+
         this.fotoVersion++;
 
         this.formularioProducto.reset({
@@ -831,7 +894,10 @@
     errorProducto(campo: string): string {
         const control &#x3D; this.formularioProducto.get(campo);
 
-        if (!control || (!control.touched &amp;&amp; !control.dirty)) {
+        if (
+        !control ||
+        (!control.touched &amp;&amp; !control.dirty)
+        ) {
         return &#x27;&#x27;;
         }
 
@@ -843,7 +909,8 @@
         }
 
         if (control.hasError(&#x27;maxlength&#x27;)) {
-        const limite &#x3D; control.getError(&#x27;maxlength&#x27;).requiredLength;
+        const limite &#x3D;
+            control.getError(&#x27;maxlength&#x27;).requiredLength;
 
         return &#x60;No puede superar los ${limite} caracteres.&#x60;;
         }
@@ -877,10 +944,13 @@
     }
 
     /**
-     * Guarda un juego cuando todos sus controles son válidos.
+     * Espera el POST o PUT antes de cerrar el editor.
+     *
+     * Si la API falla, conserva el formulario
+     * para corregir o reintentar.
      */
-    guardar(): void {
-        if (this.fotoPendiente) {
+    async guardar(): Promise&lt;void&gt; {
+        if (this.ocupado || this.fotoPendiente) {
         return;
         }
 
@@ -892,39 +962,54 @@
         return;
         }
 
-        try {
         const producto &#x3D; this.edicion;
+        const id &#x3D; this.id;
 
-        this.tienda.guardarProducto(producto, this.id);
+        this.guardando &#x3D; true;
 
-        this.mensaje &#x3D; &#x60;“${producto.nombre}” se guardó correctamente.&#x60;;
+        this.formularioProducto.disable({
+        emitEvent: false
+        });
+
+        try {
+        const guardado &#x3D; await this.tienda.guardarProducto(
+            producto,
+            id
+        );
+
+        this.mensaje &#x3D;
+            &#x60;“${guardado.nombre}” se guardó correctamente.&#x60;;
+
         this.fallo &#x3D; false;
-
-        this.cerrarEditor();
+        this.fotoVersion++;
+        this.editor &#x3D; false;
         } catch (error) {
-        this.resultado &#x3D;
-            error instanceof Error
-            ? error.message
-            : &#x27;No se pudo guardar el juego.&#x27;;
+        this.resultado &#x3D; this.mensajeError(
+            error,
+            &#x27;No se pudo guardar el juego.&#x27;
+        );
+        } finally {
+        this.guardando &#x3D; false;
+
+        this.formularioProducto.enable({
+            emitEvent: false
+        });
+
+        this.detectorCambios.markForCheck();
         }
     }
 
     /**
-     * Prepara una imagen seleccionada desde el computador.
-     *
-     * Una respuesta antigua se descarta si el editor fue cerrado,
-     * limpiado o se seleccionó otra imagen.
-     *
-     * @param evento Cambio del campo de archivo.
+     * Descarta respuestas de imágenes que ya no
+     * corresponden al editor actual.
      */
     async subir(evento: Event): Promise&lt;void&gt; {
         const entrada &#x3D; evento.target as HTMLInputElement;
         const archivo &#x3D; entrada.files?.[0];
 
-        // Permite volver a seleccionar el mismo archivo.
         entrada.value &#x3D; &#x27;&#x27;;
 
-        if (!archivo) {
+        if (!archivo || this.guardando) {
         return;
         }
 
@@ -941,7 +1026,8 @@
             return;
         }
 
-        const control &#x3D; this.formularioProducto.controls.imagen;
+        const control &#x3D;
+            this.formularioProducto.controls.imagen;
 
         control.setValue(foto);
         control.markAsDirty();
@@ -951,10 +1037,10 @@
             &#x27;Foto lista. Presiona Guardar juego para conservarla.&#x27;;
         } catch (error) {
         if (version &#x3D;&#x3D;&#x3D; this.fotoVersion) {
-            this.fotoEstado &#x3D;
-            error instanceof Error
-                ? error.message
-                : &#x27;No se pudo preparar la foto.&#x27;;
+            this.fotoEstado &#x3D; this.mensajeError(
+            error,
+            &#x27;No se pudo preparar la foto.&#x27;
+            );
         }
         } finally {
         if (version &#x3D;&#x3D;&#x3D; this.fotoVersion) {
@@ -966,6 +1052,10 @@
     }
 
     editarCliente(usuario: Cuenta): void {
+        if (this.ocupado) {
+        return;
+        }
+
         this.cliente &#x3D; usuario;
 
         this.formularioCliente.reset({
@@ -991,7 +1081,10 @@
     errorCliente(campo: string): string {
         const control &#x3D; this.formularioCliente.get(campo);
 
-        if (!control || (!control.touched &amp;&amp; !control.dirty)) {
+        if (
+        !control ||
+        (!control.touched &amp;&amp; !control.dirty)
+        ) {
         return &#x27;&#x27;;
         }
 
@@ -1013,11 +1106,8 @@
         return &#x27;&#x27;;
     }
 
-    /**
-     * Actualiza los datos válidos del cliente seleccionado.
-     */
     guardarCliente(): void {
-        if (!this.cliente) {
+        if (!this.cliente || this.ocupado) {
         return;
         }
 
@@ -1039,47 +1129,157 @@
         this.fallo &#x3D; false;
         this.cliente &#x3D; null;
         } catch (error) {
-        this.mensajeCliente &#x3D;
-            error instanceof Error
-            ? error.message
-            : &#x27;No se pudieron actualizar los datos del cliente.&#x27;;
+        this.mensajeCliente &#x3D; this.mensajeError(
+            error,
+            &#x27;No se pudieron actualizar los datos del cliente.&#x27;
+        );
         }
     }
 
-    confirmarEstado(): void {
-        if (!this.pendiente) {
+    solicitarCambioProducto(producto: Producto): void {
+        if (this.ocupado) {
         return;
         }
 
-        try {
+        this.resultadoEstado &#x3D; &#x27;&#x27;;
+
+        this.pendiente &#x3D; {
+        tipo: &#x27;producto&#x27;,
+        id: producto.id,
+        activo: !producto.activo,
+        nombre: producto.nombre
+        };
+    }
+
+    solicitarCambioUsuario(usuario: Cuenta): void {
+        if (this.ocupado) {
+        return;
+        }
+
+        this.resultadoEstado &#x3D; &#x27;&#x27;;
+
+        this.pendiente &#x3D; {
+        tipo: &#x27;usuario&#x27;,
+        id: usuario.id,
+        activo: !usuario.activo,
+        nombre: usuario.usuario
+        };
+    }
+
+    cerrarEstado(): void {
+        if (this.actualizandoEstado) {
+        return;
+        }
+
+        this.pendiente &#x3D; null;
+        this.resultadoEstado &#x3D; &#x27;&#x27;;
+    }
+
+    /**
+     * Espera el cambio de publicación.
+     * Mantiene la confirmación abierta si falla.
+     */
+    async confirmarEstado(): Promise&lt;void&gt; {
+        if (!this.pendiente || this.ocupado) {
+        return;
+        }
+
         const cambio &#x3D; this.pendiente;
 
+        this.actualizandoEstado &#x3D; true;
+        this.resultadoEstado &#x3D; &#x27;&#x27;;
+
+        try {
         if (cambio.tipo &#x3D;&#x3D;&#x3D; &#x27;producto&#x27;) {
-            this.tienda.publicar(cambio.id, cambio.activo);
+            await this.tienda.publicar(
+            cambio.id,
+            cambio.activo
+            );
         } else {
-            this.tienda.activarCliente(cambio.id, cambio.activo);
+            this.tienda.activarCliente(
+            cambio.id,
+            cambio.activo
+            );
         }
 
         this.mensaje &#x3D; &#x27;Estado actualizado correctamente.&#x27;;
         this.fallo &#x3D; false;
+        this.pendiente &#x3D; null;
         } catch (error) {
-        this.mensaje &#x3D;
-            error instanceof Error
-            ? error.message
-            : &#x27;No se pudo actualizar el estado.&#x27;;
+        this.resultadoEstado &#x3D; this.mensajeError(
+            error,
+            &#x27;No se pudo actualizar el estado.&#x27;
+        );
 
+        this.mensaje &#x3D; this.resultadoEstado;
         this.fallo &#x3D; true;
         } finally {
-        this.pendiente &#x3D; null;
+        this.actualizandoEstado &#x3D; false;
+        this.detectorCambios.markForCheck();
         }
     }
 
     /**
-     * Descarga los pedidos del período seleccionado como archivo CSV.
+     * Prepara una confirmación independiente
+     * de retirar o publicar.
+     */
+    solicitarEliminacion(producto: Producto): void {
+        if (this.ocupado) {
+        return;
+        }
+
+        this.eliminacion &#x3D; producto;
+        this.resultadoEliminacion &#x3D; &#x27;&#x27;;
+    }
+
+    cerrarEliminacion(): void {
+        if (this.eliminando) {
+        return;
+        }
+
+        this.eliminacion &#x3D; null;
+        this.resultadoEliminacion &#x3D; &#x27;&#x27;;
+    }
+
+    /**
+     * Ejecuta DELETE después de confirmar la eliminación.
+     */
+    async confirmarEliminacion(): Promise&lt;void&gt; {
+        if (!this.eliminacion || this.ocupado) {
+        return;
+        }
+
+        const producto &#x3D; this.eliminacion;
+
+        this.eliminando &#x3D; true;
+        this.resultadoEliminacion &#x3D; &#x27;&#x27;;
+
+        try {
+        await this.tienda.eliminarProducto(producto.id);
+
+        this.mensaje &#x3D;
+            &#x60;“${producto.nombre}” se eliminó del inventario.&#x60;;
+
+        this.fallo &#x3D; false;
+        this.eliminacion &#x3D; null;
+        } catch (error) {
+        this.resultadoEliminacion &#x3D; this.mensajeError(
+            error,
+            &#x27;No se pudo eliminar el juego.&#x27;
+        );
+        } finally {
+        this.eliminando &#x3D; false;
+        this.detectorCambios.markForCheck();
+        }
+    }
+
+    /**
+     * Descarga los pedidos del período como archivo CSV.
      */
     exportar(): void {
         const filas &#x3D; [
         [&#x27;Pedido&#x27;, &#x27;Fecha&#x27;, &#x27;Cliente&#x27;, &#x27;Total&#x27;],
+
         ...this.pedidosMes.map(pedido &#x3D;&gt; [
             pedido.codigo,
             new Date(pedido.fecha).toLocaleString(&#x27;es-CL&#x27;),
@@ -1092,7 +1292,9 @@
         .map(fila &#x3D;&gt; {
             return fila
             .map(celda &#x3D;&gt; {
-                return &#x27;&quot;&#x27; + String(celda).replaceAll(&#x27;&quot;&#x27;, &#x27;&quot;&quot;&#x27;) + &#x27;&quot;&#x27;;
+                return &#x27;&quot;&#x27; +
+                String(celda).replaceAll(&#x27;&quot;&#x27;, &#x27;&quot;&quot;&#x27;) +
+                &#x27;&quot;&#x27;;
             })
             .join(&#x27;;&#x27;);
         })
@@ -1106,10 +1308,10 @@
         );
 
         const url &#x3D; URL.createObjectURL(archivo);
-
         const enlace &#x3D; document.createElement(&#x27;a&#x27;);
 
         enlace.href &#x3D; url;
+
         enlace.download &#x3D;
         &#x60;ventas-tablefamily-${this.mes || &#x27;todos&#x27;}.csv&#x60;;
 
@@ -1118,6 +1320,15 @@
         setTimeout(() &#x3D;&gt; {
         URL.revokeObjectURL(url);
         }, 1000);
+    }
+
+    private mensajeError(
+        error: unknown,
+        alternativa: string
+    ): string {
+        return error instanceof Error
+        ? error.message
+        : alternativa;
     }
     }</code></pre>
     </div>

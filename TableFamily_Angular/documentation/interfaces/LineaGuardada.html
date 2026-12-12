@@ -1,0 +1,1088 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>TableFamily</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">TableFamily</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  LineaGuardada</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/core/tienda.service.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+            </div>
+
+    <div class="tab-pane fade " id="api"><section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Properties</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                                <a href="#cantidad" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">cantidad</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#productoId" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">productoId</span>
+                                </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+
+    <section data-compodoc="block-properties">
+        <h3 id="inputs">Properties</h3>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="cantidad"></a>
+                                <span class="name "><b>cantidad</b>
+                                    <a href="#cantidad">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>cantidad:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="58" class="link-to-prism">src/app/core/tienda.service.ts:58</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="productoId"></a>
+                                <span class="name "><b>productoId</b>
+                                    <a href="#productoId">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>productoId:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">src/app/core/tienda.service.ts:57</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+    </section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {
+    DestroyRef,
+    Injectable,
+    inject,
+    signal
+    } from &#x27;@angular/core&#x27;;
+
+    import {
+    HttpClient,
+    HttpErrorResponse
+    } from &#x27;@angular/common/http&#x27;;
+
+    import {
+    firstValueFrom,
+    timeout
+    } from &#x27;rxjs&#x27;;
+
+    import { Producto } from &#x27;../models/producto&#x27;;
+
+    import {
+    Cuenta,
+    DatosCompra,
+    DatosCuenta,
+    Pedido,
+    Resumen
+    } from &#x27;../models/cuenta&#x27;;
+
+    import { ProductosApiService } from &#x27;./productos-api.service&#x27;;
+
+    import * as sesion from &#x27;../mock/servicios/sesion.js&#x27;;
+    import * as usuarios from &#x27;../mock/servicios/usuarios.js&#x27;;
+    import * as productos from &#x27;../mock/servicios/productos.js&#x27;;
+    import * as carrito from &#x27;../mock/servicios/carrito.js&#x27;;
+    import * as pedidos from &#x27;../mock/servicios/pedidos.js&#x27;;
+
+    import * as administracion
+    from &#x27;../mock/servicios/administracion-usuarios.js&#x27;;
+
+    import {
+    leerDatos,
+    guardarDatos
+    } from &#x27;../mock/servicios/almacenamiento.js&#x27;;
+
+    import {
+    validarProducto
+    } from &#x27;../mock/validaciones/productos.js&#x27;;
+
+    import {
+    validarCompra
+    } from &#x27;../mock/validaciones/compra.js&#x27;;
+
+    import {
+    prepararFotoProducto
+    } from &#x27;../mock/media/imagenes-producto.js&#x27;;
+
+    interface LineaGuardada {
+    productoId: string;
+    cantidad: number;
+    }
+
+    type PedidoConfirmado &#x3D; Pedido &amp; {
+    solicitudId: string;
+    };
+
+    /**
+     * Conecta las vistas con la API de productos y la simulación de cuentas.
+     *
+     * El catálogo y el stock proceden de JSON Server.
+     * Las cuentas, las líneas del carrito y la copia del historial
+     * se conservan en el navegador.
+     */
+    @Injectable({
+    providedIn: &#x27;root&#x27;
+    })
+    export class TiendaService {
+    private readonly api &#x3D; inject(ProductosApiService);
+    private readonly http &#x3D; inject(HttpClient);
+    private readonly destruir &#x3D; inject(DestroyRef);
+
+    private readonly revision &#x3D; signal(0);
+    private readonly catalogo &#x3D; signal&lt;Producto[]&gt;([]);
+
+    private catalogoListo &#x3D; false;
+    private versionCarga &#x3D; 0;
+    private modificando &#x3D; false;
+    private comprando &#x3D; false;
+
+    readonly accesoAbierto &#x3D; signal(false);
+    readonly cargandoProductos &#x3D; signal(false);
+    readonly errorProductos &#x3D; signal(&#x27;&#x27;);
+
+    constructor() {
+        const actualizar &#x3D; (): void &#x3D;&gt; {
+        this.revision.update(valor &#x3D;&gt; valor + 1);
+        };
+
+        const eventos &#x3D; [
+        &#x27;sesion:cambio&#x27;,
+        &#x27;productos:cambio&#x27;,
+        &#x27;carrito:cambio&#x27;,
+        &#x27;pedidos:cambio&#x27;,
+        &#x27;usuarios:cambio&#x27;
+        ];
+
+        eventos.forEach(evento &#x3D;&gt; {
+        document.addEventListener(evento, actualizar);
+        });
+
+        window.addEventListener(&#x27;storage&#x27;, actualizar);
+
+        this.destruir.onDestroy(() &#x3D;&gt; {
+        eventos.forEach(evento &#x3D;&gt; {
+            document.removeEventListener(evento, actualizar);
+        });
+
+        window.removeEventListener(&#x27;storage&#x27;, actualizar);
+        });
+
+        void this.cargarProductos().catch(() &#x3D;&gt; undefined);
+    }
+
+    get usuario(): Cuenta | null {
+        this.revision();
+
+        return sesion.obtenerSesion();
+    }
+
+    get productos(): Producto[] {
+        return this.catalogo().filter(
+        producto &#x3D;&gt; producto.activo
+        );
+    }
+
+    get inventario(): Producto[] {
+        this.exigirAdministrador();
+
+        return this.catalogo();
+    }
+
+    get cuentas(): Cuenta[] {
+        this.revision();
+
+        return administracion.listarCuentas();
+    }
+
+    get carrito(): Resumen {
+        this.revision();
+
+        return carrito.obtenerCarrito(
+        this.catalogo()
+        ) as Resumen;
+    }
+
+    get cantidad(): number {
+        return this.usuario?.rol &#x3D;&#x3D;&#x3D; &#x27;administrador&#x27;
+        ? 0
+        : this.carrito.unidades;
+    }
+
+    get compras(): Pedido[] {
+        this.revision();
+
+        return pedidos.listarMisPedidos();
+    }
+
+    get pedidos(): Pedido[] {
+        this.revision();
+
+        return pedidos.listarPedidosAdministracion();
+    }
+
+    /**
+     * Consulta el inventario de la API y actualiza las vistas.
+     *
+     * @returns Promesa que termina cuando se recibe el catálogo.
+     */
+    async cargarProductos(): Promise&lt;void&gt; {
+        const version &#x3D; ++this.versionCarga;
+
+        this.cargandoProductos.set(true);
+        this.errorProductos.set(&#x27;&#x27;);
+
+        try {
+        const lista &#x3D; await firstValueFrom(
+            this.api.listar().pipe(
+            timeout(10_000)
+            )
+        );
+
+        if (version &#x3D;&#x3D;&#x3D; this.versionCarga) {
+            this.catalogo.set(lista);
+            this.catalogoListo &#x3D; true;
+        }
+        } catch (error) {
+        const fallo &#x3D; this.errorOperacion(
+            error,
+            &#x27;No se pudieron cargar los juegos.&#x27;
+        );
+
+        if (version &#x3D;&#x3D;&#x3D; this.versionCarga) {
+            this.catalogoListo &#x3D; false;
+            this.errorProductos.set(fallo.message);
+        }
+
+        throw fallo;
+        } finally {
+        if (version &#x3D;&#x3D;&#x3D; this.versionCarga) {
+            this.cargandoProductos.set(false);
+        }
+        }
+    }
+
+    async login(
+        nombre: string,
+        clave: string
+    ): Promise&lt;Cuenta&gt; {
+        const usuario &#x3D; await sesion.iniciarSesion(
+        nombre,
+        clave
+        );
+
+        this.revision.update(valor &#x3D;&gt; valor + 1);
+
+        void this.cargarProductos().catch(() &#x3D;&gt; undefined);
+
+        return usuario;
+    }
+
+    salir(): void {
+        sesion.cerrarSesion();
+    }
+
+    async registrar(datos: DatosCuenta) {
+        const usuario &#x3D; await usuarios.registrarUsuario(datos);
+
+        this.revision.update(valor &#x3D;&gt; valor + 1);
+
+        return usuario;
+    }
+
+    guardarPerfil(datos: DatosCuenta) {
+        return sesion.guardarMiPerfil(datos);
+    }
+
+    agregar(id: string, cantidad &#x3D; 1): void {
+        carrito.agregarAlCarrito(
+        id,
+        cantidad,
+        this.exigirCatalogo()
+        );
+    }
+
+    cantidadProducto(
+        id: string,
+        cantidad: number
+    ): void {
+        carrito.cambiarCantidad(
+        id,
+        cantidad,
+        this.exigirCatalogo()
+        );
+    }
+
+    quitar(id: string): void {
+        carrito.quitarDelCarrito(id);
+    }
+
+    vaciar(): void {
+        carrito.vaciarCarrito();
+    }
+
+    /**
+     * Confirma en la API el pedido y su descuento de stock.
+     *
+     * Conserva el identificador de solicitud para permitir
+     * reintentos sin generar una segunda compra.
+     *
+     * @param datos Entrega, dirección, pago simulado y aceptación.
+     * @param cotizacion Precios y cantidades aceptados por el cliente.
+     * @param solicitud Identificador de esta confirmación.
+     * @returns Pedido confirmado por el servidor.
+     */
+    async confirmar(
+        datos: DatosCompra,
+        cotizacion: string,
+        solicitud: string
+    ): Promise&lt;Pedido&gt; {
+        if (this.comprando) {
+        throw new Error(
+            &#x27;Ya se está procesando una compra.&#x27;
+        );
+        }
+
+        const usuario &#x3D; this.usuario;
+
+        if (!usuario || usuario.rol !&#x3D;&#x3D; &#x27;cliente&#x27;) {
+        throw new Error(
+            &#x27;Inicia sesión con una cuenta de cliente para comprar.&#x27;
+        );
+        }
+
+        const errores &#x3D; validarCompra(datos);
+        const mensajes &#x3D; Object.values(errores) as string[];
+
+        if (mensajes.length) {
+        throw new Error(mensajes[0]);
+        }
+
+        if (!solicitud.trim()) {
+        throw new Error(
+            &#x27;Vuelve a abrir la confirmación de compra.&#x27;
+        );
+        }
+
+        this.exigirCatalogo();
+
+        const resumen &#x3D; this.carrito;
+
+        this.comprando &#x3D; true;
+
+        try {
+        const pedido &#x3D; await firstValueFrom(
+            this.http.post&lt;PedidoConfirmado&gt;(
+            &#x27;/api/compras-simuladas&#x27;,
+            {
+                usuario: {
+                id: usuario.id,
+                nombre: usuario.nombre,
+                correo: usuario.correo,
+                rol: usuario.rol
+                },
+                datos,
+                lineas: resumen.lineas.map(linea &#x3D;&gt; ({
+                productoId: linea.productoId,
+                cantidad: linea.cantidad
+                })),
+                cotizacion,
+                solicitudId: solicitud
+            }
+            ).pipe(
+            timeout(15_000)
+            )
+        );
+
+        try {
+            this.registrarCompraLocal(pedido);
+        } catch {
+            throw new Error(
+            &#x27;La API confirmó la compra, pero no se pudo guardar su copia local. &#x27; +
+            &#x27;Libera espacio en el navegador y vuelve a confirmar sin cerrar esta ventana. &#x27; +
+            &#x27;Se recuperará el mismo pedido.&#x27;
+            );
+        }
+
+        return pedido;
+        } catch (error) {
+        throw this.errorOperacion(
+            error,
+            &#x27;No se pudo confirmar la compra.&#x27;
+        );
+        } finally {
+        // Actualiza el stock también después de conflictos o reintentos.
+        await this.cargarProductos().catch(() &#x3D;&gt; undefined);
+
+        this.comprando &#x3D; false;
+        }
+    }
+
+    /**
+     * Crea o actualiza un juego mediante POST o PUT.
+     *
+     * @param datos Valores del formulario de producto.
+     * @param id Identificador existente o null para crear.
+     * @returns Producto guardado por JSON Server.
+     */
+    async guardarProducto(
+        datos: Producto,
+        id: string | null
+    ): Promise&lt;Producto&gt; {
+        return this.modificarInventario(async () &#x3D;&gt; {
+        const errores &#x3D; validarProducto(datos);
+        const mensajes &#x3D; Object.values(errores) as string[];
+
+        if (mensajes.length) {
+            throw new Error(mensajes[0]);
+        }
+
+        const nombre &#x3D; datos.nombre.trim();
+
+        const existente &#x3D; id
+            ? this.catalogo().find(producto &#x3D;&gt; producto.id &#x3D;&#x3D;&#x3D; id)
+            : undefined;
+
+        if (id &amp;&amp; !existente) {
+            throw new Error(
+            &#x27;El juego ya no está disponible en el inventario.&#x27;
+            );
+        }
+
+        const repetido &#x3D; this.catalogo().some(producto &#x3D;&gt; {
+            return (
+            producto.id !&#x3D;&#x3D; id &amp;&amp;
+            producto.categoria &#x3D;&#x3D;&#x3D; datos.categoria &amp;&amp;
+            producto.nombre.trim().toLocaleLowerCase() &#x3D;&#x3D;&#x3D;
+                nombre.toLocaleLowerCase()
+            );
+        });
+
+        if (repetido) {
+            throw new Error(
+            &#x27;Ya existe un juego con ese nombre en la categoría seleccionada.&#x27;
+            );
+        }
+
+        const valores: Omit&lt;Producto, &#x27;id&#x27;&gt; &#x3D; {
+            nombre,
+            categoria: datos.categoria,
+            descripcion: datos.descripcion.trim(),
+            imagen: datos.imagen,
+            precio: Number(datos.precio),
+            descuento: Number(datos.descuento),
+            stock: Number(datos.stock),
+            activo: existente?.activo ?? true
+        };
+
+        const operacion &#x3D; id
+            ? this.api.actualizar(id, {
+                ...valores,
+                id
+            })
+            : this.api.crear(valores);
+
+        const guardado &#x3D; await firstValueFrom(
+            operacion.pipe(
+            timeout(15_000)
+            )
+        );
+
+        this.actualizarProductoEnMemoria(guardado);
+
+        return guardado;
+        });
+    }
+
+    /**
+     * Cambia la publicación de un juego mediante PUT.
+     *
+     * @param id Identificador del juego.
+     * @param activo true para publicar y false para retirar.
+     */
+    async publicar(
+        id: string,
+        activo: boolean
+    ): Promise&lt;void&gt; {
+        await this.modificarInventario(async () &#x3D;&gt; {
+        if (typeof activo !&#x3D;&#x3D; &#x27;boolean&#x27;) {
+            throw new Error(
+            &#x27;El estado de publicación no es válido.&#x27;
+            );
+        }
+
+        const producto &#x3D; this.catalogo().find(
+            item &#x3D;&gt; item.id &#x3D;&#x3D;&#x3D; id
+        );
+
+        if (!producto) {
+            throw new Error(
+            &#x27;No se encontró el juego.&#x27;
+            );
+        }
+
+        const guardado &#x3D; await firstValueFrom(
+            this.api.actualizar(id, {
+            ...producto,
+            activo
+            }).pipe(
+            timeout(15_000)
+            )
+        );
+
+        this.actualizarProductoEnMemoria(guardado);
+        });
+    }
+
+    /**
+     * Elimina definitivamente un juego mediante DELETE.
+     *
+     * @param id Identificador del juego que se desea eliminar.
+     */
+    async eliminarProducto(id: string): Promise&lt;void&gt; {
+        await this.modificarInventario(async () &#x3D;&gt; {
+        await firstValueFrom(
+            this.api.eliminar(id).pipe(
+            timeout(15_000)
+            )
+        );
+
+        this.versionCarga++;
+        this.cargandoProductos.set(false);
+
+        this.catalogo.update(lista &#x3D;&gt; {
+            return lista.filter(
+            producto &#x3D;&gt; producto.id !&#x3D;&#x3D; id
+            );
+        });
+        });
+    }
+
+    guardarCliente(
+        id: string,
+        datos: DatosCuenta
+    ): void {
+        administracion.editarCliente(id, datos);
+    }
+
+    activarCliente(
+        id: string,
+        activo: boolean
+    ): void {
+        administracion.cambiarEstadoCliente(id, activo);
+    }
+
+    foto(archivo: File): Promise&lt;string&gt; {
+        return prepararFotoProducto(archivo);
+    }
+
+    moneda(valor: number): string {
+        return productos.formatoPesos(valor);
+    }
+
+    precioFinal(producto: Producto): number {
+        return productos.precioVenta(producto);
+    }
+
+    private exigirAdministrador(): void {
+        if (this.usuario?.rol !&#x3D;&#x3D; &#x27;administrador&#x27;) {
+        throw new Error(
+            &#x27;Inicia sesión como administrador para gestionar el inventario.&#x27;
+        );
+        }
+    }
+
+    private exigirCatalogo(): Producto[] {
+        if (!this.catalogoListo) {
+        throw new Error(
+            this.errorProductos() ||
+            &#x27;Espera a que termine de cargar el catálogo.&#x27;
+        );
+        }
+
+        return this.catalogo();
+    }
+
+    /**
+     * Espera las operaciones de la API antes de terminar el cambio.
+     */
+    private async modificarInventario&lt;T&gt;(
+        accion: () &#x3D;&gt; Promise&lt;T&gt;
+    ): Promise&lt;T&gt; {
+        this.exigirAdministrador();
+
+        if (this.modificando) {
+        throw new Error(
+            &#x27;Espera a que termine el cambio anterior.&#x27;
+        );
+        }
+
+        this.modificando &#x3D; true;
+
+        try {
+        await this.cargarProductos();
+
+        this.exigirAdministrador();
+
+        return await accion();
+        } catch (error) {
+        throw this.errorOperacion(
+            error,
+            &#x27;No se pudo actualizar el inventario.&#x27;
+        );
+        } finally {
+        this.modificando &#x3D; false;
+        }
+    }
+
+    /**
+     * Actualiza el catálogo con el producto devuelto por la API.
+     */
+    private actualizarProductoEnMemoria(
+        producto: Producto
+    ): void {
+        // Evita que una consulta anterior sobrescriba este cambio.
+        this.versionCarga++;
+        this.cargandoProductos.set(false);
+
+        this.catalogo.update(lista &#x3D;&gt; {
+        const existe &#x3D; lista.some(
+            item &#x3D;&gt; item.id &#x3D;&#x3D;&#x3D; producto.id
+        );
+
+        return existe
+            ? lista.map(item &#x3D;&gt; {
+                return item.id &#x3D;&#x3D;&#x3D; producto.id
+                ? producto
+                : item;
+            })
+            : [...lista, producto];
+        });
+    }
+
+    /**
+     * Guarda una copia del pedido sin descontar nuevamente el stock.
+     */
+    private registrarCompraLocal(
+        pedido: PedidoConfirmado
+    ): void {
+        const base &#x3D; leerDatos() as {
+        pedidos: PedidoConfirmado[];
+        carritos: Record&lt;string, LineaGuardada[]&gt;;
+        };
+
+        const historial &#x3D; base.pedidos;
+
+        const existe &#x3D; historial.some(anterior &#x3D;&gt; {
+        return (
+            anterior.usuarioId &#x3D;&#x3D;&#x3D; pedido.usuarioId &amp;&amp;
+            anterior.solicitudId &#x3D;&#x3D;&#x3D; pedido.solicitudId
+        );
+        });
+
+        if (existe) {
+        return;
+        }
+
+        const lineas &#x3D; base.carritos[pedido.usuarioId] ?? [];
+
+        if (!Array.isArray(lineas)) {
+        throw new Error(
+            &#x27;El carrito guardado tiene un formato inválido.&#x27;
+        );
+        }
+
+        /*
+        * Conserva unidades agregadas desde otra pestaña
+        * mientras la compra estaba siendo procesada.
+        */
+        base.carritos[pedido.usuarioId] &#x3D; lineas.flatMap(linea &#x3D;&gt; {
+        const comprada &#x3D; pedido.lineas.find(
+            item &#x3D;&gt; item.productoId &#x3D;&#x3D;&#x3D; linea.productoId
+        );
+
+        const cantidad &#x3D;
+            linea.cantidad - (comprada?.cantidad ?? 0);
+
+        return cantidad &gt; 0
+            ? [{
+                ...linea,
+                cantidad
+            }]
+            : [];
+        });
+
+        historial.push(pedido);
+
+        guardarDatos(base);
+
+        this.revision.update(valor &#x3D;&gt; valor + 1);
+
+        document.dispatchEvent(
+        new CustomEvent(&#x27;carrito:cambio&#x27;)
+        );
+
+        document.dispatchEvent(
+        new CustomEvent(&#x27;pedidos:cambio&#x27;)
+        );
+    }
+
+    /**
+     * Convierte los errores HTTP en mensajes para las vistas.
+     */
+    private errorOperacion(
+        error: unknown,
+        mensaje: string
+    ): Error {
+        if (error instanceof HttpErrorResponse) {
+        if (error.status &#x3D;&#x3D;&#x3D; 0) {
+            return new Error(
+            &#x27;No se pudo conectar con la API. &#x27; +
+            &#x27;Comprueba que npm run api esté ejecutándose.&#x27;
+            );
+        }
+
+        const detalle &#x3D; error.error?.message;
+
+        return new Error(
+            typeof detalle &#x3D;&#x3D;&#x3D; &#x27;string&#x27; &amp;&amp; detalle
+            ? detalle
+            : mensaje
+        );
+        }
+
+        if (
+        error instanceof Error &amp;&amp;
+        error.name &#x3D;&#x3D;&#x3D; &#x27;TimeoutError&#x27;
+        ) {
+        return new Error(
+            &#x27;La API tardó demasiado en responder. Vuelve a intentarlo.&#x27;
+        );
+        }
+
+        return error instanceof Error
+        ? error
+        : new Error(mensaje);
+    }
+    }</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'LineaGuardada.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>
