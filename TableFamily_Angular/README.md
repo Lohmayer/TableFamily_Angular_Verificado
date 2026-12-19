@@ -2,12 +2,9 @@
 
 Proyecto académico desarrollado para el curso DSY2202.
 
-TableFamily simula una tienda de juegos de mesa con dos roles:
-cliente y administrador.
+TableFamily simula una tienda de juegos de mesa con dos roles: cliente y administrador.
 
-La aplicación utiliza Angular, una API REST con JSON Server y
-ejecución local mediante Docker Compose. La autenticación y los
-pagos son simulados.
+La aplicación utiliza Angular, una API REST con JSON Server y ejecución local mediante Docker Compose. La autenticación y los pagos son simulados.
 
 ## Tecnologías
 
@@ -28,6 +25,7 @@ pagos son simulados.
 - Catálogo organizado por categorías.
 - Transición animada al ingresar a una categoría desde Inicio.
 - Búsqueda y detalle de juegos.
+- Indicador de carga y opción de reintentar cuando falla la consulta del catálogo.
 - Inicio de sesión, registro y recuperación simulada.
 - Modificación del perfil.
 - Carrito con cantidades, descuentos y totales.
@@ -76,7 +74,7 @@ La API debe aparecer como `healthy` y el servicio web como `Up`.
 ### Direcciones
 
 | Servicio | Dirección |
-|---|---|
+| --- | --- |
 | Tienda Angular | http://localhost:4200 |
 | API de productos | http://localhost:3000/productos |
 | API a través de Nginx | http://localhost:4200/api/productos |
@@ -99,8 +97,7 @@ docker compose up -d
 docker compose logs --tail=100 api web
 ```
 
-Cuando se modifica el código o la configuración incluida en las
-imágenes, se reconstruyen mediante:
+Cuando se modifica el código o la configuración incluida en las imágenes, se reconstruyen mediante:
 
 ```powershell
 docker compose up -d --build
@@ -109,7 +106,7 @@ docker compose up -d --build
 ## Organización de Docker
 
 | Archivo | Responsabilidad |
-|---|---|
+| --- | --- |
 | `Dockerfile` | Compila Angular y prepara la imagen con Nginx. |
 | `nginx.conf` | Sirve Angular, permite recargar sus rutas y reenvía `/api/`. |
 | `Dockerfile.api` | Construye la imagen de la API. |
@@ -118,31 +115,23 @@ docker compose up -d --build
 | `compose.yaml` | Conecta y ejecuta los servicios `web` y `api`. |
 | `.dockerignore` | Excluye archivos innecesarios de la construcción. |
 
-La tienda se inicia después de que la API supera su comprobación
-de disponibilidad.
+La tienda se inicia después de que la API supera su comprobación de disponibilidad.
 
 ## Cuentas de demostración
 
 | Rol | Usuario | Contraseña |
-|---|---|---|
+| --- | --- | --- |
 | Cliente | cliente | Cliente123 |
 | Administrador | admin | Admin123 |
 
-Las opciones del encabezado y el acceso a las rutas dependen del rol.
-
-Los controles de sesión y permisos corresponden a una simulación
-académica en el navegador; la API de JSON Server no implementa
-autenticación real.
+Las opciones del encabezado y el acceso a las rutas dependen del rol. La sesión y los permisos se simulan en el navegador para esta demostración académica.
 
 ## API REST de productos
 
-La entidad principal del CRUD es el producto.
-
-Las siguientes rutas corresponden a la API en
-`http://localhost:3000`:
+La entidad principal del CRUD es el producto. Estas rutas corresponden a la API en `http://localhost:3000`.
 
 | Método | Ruta | Operación |
-|---|---|---|
+| --- | --- | --- |
 | GET | `/productos` | Consultar productos. |
 | GET | `/productos/:id` | Consultar un producto. |
 | POST | `/productos` | Crear un producto. |
@@ -150,85 +139,66 @@ Las siguientes rutas corresponden a la API en
 | DELETE | `/productos/:id` | Eliminar un producto. |
 | POST | `/compras-simuladas` | Confirmar una compra simulada. |
 
-Angular utiliza el prefijo `/api`. Durante el desarrollo, el proxy
-de Angular reenvía esas solicitudes. En Docker, Nginx realiza
-ese reenvío hacia el servicio `api`.
+Angular utiliza el prefijo `/api`. Durante el desarrollo, el proxy de Angular reenvía esas solicitudes. En Docker, Nginx realiza ese reenvío hacia el servicio `api`.
 
-Retirar un producto cambia su estado de publicación mediante PUT.
-Eliminarlo ejecuta DELETE y lo quita definitivamente del inventario.
+Retirar un producto cambia su estado de publicación mediante `PUT`. Eliminarlo ejecuta `DELETE` y lo quita definitivamente del inventario.
 
 ## Persistencia
 
 ### Datos de la API
 
-El archivo `data/db.json` guarda:
+El archivo `data/db.json` guarda los productos, el stock y las confirmaciones de compras simuladas.
 
-- Productos y stock.
-- Confirmaciones de compras simuladas.
-
-Docker Compose conecta la carpeta local `data` con `/app/data`
-dentro del contenedor de la API.
-
-Por ello, los cambios permanecen al ejecutar `docker compose down`
-y crear nuevamente los contenedores.
+Docker Compose conecta la carpeta local `data` con `/app/data` dentro del contenedor de la API. Los cambios se conservan al ejecutar `docker compose down` y crear nuevamente los contenedores.
 
 ### Datos del navegador
 
-Las cuentas simuladas, las cantidades del carrito y la copia del
-historial utilizada por las vistas se conservan en el navegador.
+Las cuentas simuladas, las cantidades del carrito y la copia del historial utilizada por las vistas se conservan en el navegador.
 
-Se utilizan las claves:
+Se utilizan las siguientes claves:
 
-- `tablefamily.mock.v1` en localStorage.
-- `tablefamily.mock.sesion` en sessionStorage.
+- `tablefamily.mock.v1` en `localStorage`.
+- `tablefamily.mock.sesion` en `sessionStorage`.
 
 Estos datos dependen del navegador y del origen del sitio.
 
 ## Confirmación de compra
 
-La API comprueba las cantidades, la disponibilidad y los precios
-antes de confirmar una compra.
+La API comprueba las cantidades, la disponibilidad y los precios antes de confirmar una compra. El pedido y el descuento de stock se guardan en una misma escritura del archivo JSON.
 
-El pedido y el descuento de stock se guardan en una misma escritura
-del archivo JSON.
+Cada confirmación tiene un identificador de solicitud. Repetir la misma solicitud recupera el pedido existente y evita descontar nuevamente el stock.
 
-Cada confirmación tiene un identificador de solicitud. Repetir
-esa solicitud recupera el mismo pedido y evita descontar nuevamente
-el stock.
-
-Las líneas del pedido conservan los nombres y precios registrados
-al momento de la compra.
+Las líneas del pedido conservan los nombres y precios registrados al momento de la compra.
 
 ## Desarrollo con npm
 
-Entorno local comprobado: Node.js 22.24.0.
+El entorno local se comprobó con Node.js 22.24.0.
 
-Para utilizar los mismos puertos desde npm, detener primero
-los contenedores:
+Para utilizar los mismos puertos desde npm, detén primero los contenedores:
 
 ```powershell
 docker compose down
 ```
 
-Instalar las dependencias del proyecto:
+Instala las dependencias del proyecto:
 
 ```powershell
 npm ci
 ```
 
-En una terminal, iniciar la API:
+En una terminal, inicia la API:
 
 ```powershell
 npm run api
 ```
 
-En otra terminal, iniciar Angular con su proxy:
+En otra terminal, inicia Angular con su proxy:
 
 ```powershell
 npm start -- --proxy-config proxy.conf.json
 ```
 
-Abrir http://localhost:4200.
+Abre http://localhost:4200.
 
 ## Compilación de producción
 
@@ -236,86 +206,80 @@ Abrir http://localhost:4200.
 npm run build
 ```
 
-La aplicación compilada se genera en:
-
-`dist/tablefamily/browser`
+La aplicación compilada se genera en `dist/tablefamily/browser`.
 
 ## Pruebas unitarias
 
-Las pruebas utilizan Jasmine y Karma.
+TableFamily tiene seis pruebas unitarias con Jasmine y Karma.
 
-Archivo:
-
-`src/app/pages/acceso/acceso.component.spec.ts`
-
-Se comprueban cuatro comportamientos del formulario de registro:
+En `src/app/pages/acceso/acceso.component.spec.ts` se comprueban cuatro comportamientos del formulario de registro:
 
 1. Reglas y límites de longitud de la contraseña.
 2. Coincidencia y actualización de las contraseñas.
 3. Edad mínima de 13 años y rechazo de fechas inexistentes.
 4. Limpieza del formulario y bloqueo del registro vacío.
 
-Ejecutar una vez:
+En `src/app/core/productos-api.service.spec.ts` se comprueban dos operaciones del servicio de productos:
+
+5. Consulta del inventario mediante `GET` y lectura de la respuesta.
+6. Actualización del stock mediante `PUT`, con comprobación de la ruta y los datos enviados.
+
+Las pruebas de registro sustituyen el servicio de la tienda por un objeto de prueba. Las pruebas HTTP simulan las respuestas de la API de productos. La suite local requiere Google Chrome y puede ejecutarse con Docker apagado.
+
+Para ejecutar la suite una vez:
 
 ```powershell
 npm run test:ci
 ```
 
-Ejecutar durante el desarrollo:
+El resultado verificado fue `TOTAL: 6 SUCCESS`.
+
+Para ejecutar las pruebas durante el desarrollo:
 
 ```powershell
 npm test
 ```
 
-Se requiere Google Chrome instalado para estas ejecuciones locales.
-
-El servicio de la tienda se sustituye por un objeto de prueba para
-evitar modificar los datos almacenados.
-
 ## Documentación técnica
 
-Los comentarios JSDoc describen responsabilidades y funcionamiento
-del código documentado.
+Los comentarios JSDoc describen las responsabilidades y el funcionamiento de los componentes, servicios y métodos principales.
 
-Generar la documentación:
+Para generar la documentación:
 
 ```powershell
 npm run docs
 ```
 
-Generarla y abrir un servidor local en el puerto 8090:
+Para generarla y abrir un servidor local en el puerto 8090:
 
 ```powershell
 npm run docs -- --serve --host 127.0.0.1 --port 8090
 ```
 
-Abrir http://127.0.0.1:8090.
+Abre http://127.0.0.1:8090.
 
-La salida se guarda en `documentation`.
+La salida se guarda en `documentation/`. El archivo `tsconfig.doc.json` selecciona los archivos TypeScript de `src` y excluye las pruebas y la documentación generada.
 
-`tsconfig.doc.json` selecciona los archivos TypeScript de `src`
-y excluye las pruebas y la documentación generada.
-
-La documentación debe regenerarse después de modificar el código,
-sus comentarios o este README.
+Regenera Compodoc después de modificar el código, sus comentarios o este README.
 
 ## Organización del código
 
 | Ubicación | Contenido |
-|---|---|
+| --- | --- |
 | `src/app/pages` | Páginas y formularios. |
 | `src/app/shared` | Componentes y directivas reutilizables. |
-| `src/app/core` | Servicios compartidos y guards. |
+| `src/app/core` | Servicios compartidos y guards de navegación. |
 | `src/app/models` | Interfaces de datos. |
 | `src/app/data` | Definiciones de categorías y datos del proyecto. |
 | `src/app/mock` | Servicios y validaciones de la simulación. |
 | `api/server.cjs` | JSON Server y confirmación de compras. |
 | `data/db.json` | Datos persistentes de la API. |
 
-`ProductosApiService` realiza las solicitudes HTTP del CRUD.
+`ProductosApiService` envía las solicitudes HTTP del catálogo. `TiendaService` conecta las vistas con la API y con los datos simulados.
 
-`TiendaService` conecta las vistas con la API y con los servicios
-de la simulación.
+`CatalogoComponent` distingue entre carga, error y búsqueda sin resultados. Si la consulta falla, el cliente puede reintentar desde la misma página.
+
+Los guards de `acceso.guard.ts` aplican los permisos de navegación según la sesión y el rol. El servidor `api/server.cjs` gestiona la confirmación de compras simuladas y la actualización del inventario.
 
 ## Verificaciones realizadas
 
@@ -324,5 +288,7 @@ de la simulación.
 - Construcción de las imágenes del frontend y de la API.
 - Ejecución de ambos servicios con Docker Compose.
 - Persistencia de un producto al eliminar y recrear los contenedores.
-- Ejecución satisfactoria de las cuatro pruebas unitarias.
+- Compilación de producción con `npm run build`.
+- Ejecución satisfactoria de las seis pruebas unitarias.
+- Comprobación del aviso de búsqueda sin resultados, del mensaje de error al detener la API y de la recuperación mediante el botón de reintento.
 - Generación de Compodoc excluyendo su propia carpeta de salida.

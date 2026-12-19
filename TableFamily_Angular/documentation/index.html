@@ -106,11 +106,8 @@
 
 <h1>TableFamily — Desarrollo Full Stack II</h1>
 <p>Proyecto académico desarrollado para el curso DSY2202.</p>
-<p>TableFamily simula una tienda de juegos de mesa con dos roles:
-cliente y administrador.</p>
-<p>La aplicación utiliza Angular, una API REST con JSON Server y
-ejecución local mediante Docker Compose. La autenticación y los
-pagos son simulados.</p>
+<p>TableFamily simula una tienda de juegos de mesa con dos roles: cliente y administrador.</p>
+<p>La aplicación utiliza Angular, una API REST con JSON Server y ejecución local mediante Docker Compose. La autenticación y los pagos son simulados.</p>
 <h2>Tecnologías</h2>
 <ul>
 <li>Angular 21.</li>
@@ -129,6 +126,7 @@ pagos son simulados.</p>
 <li>Catálogo organizado por categorías.</li>
 <li>Transición animada al ingresar a una categoría desde Inicio.</li>
 <li>Búsqueda y detalle de juegos.</li>
+<li>Indicador de carga y opción de reintentar cuando falla la consulta del catálogo.</li>
 <li>Inicio de sesión, registro y recuperación simulada.</li>
 <li>Modificación del perfil.</li>
 <li>Carrito con cantidades, descuentos y totales.</li>
@@ -175,8 +173,7 @@ pagos son simulados.</p>
 <h3>Detener y eliminar los contenedores</h3>
 <b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">docker compose down</code></pre></div><h3>Volver a iniciarlos con las imágenes existentes</h3>
 <b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">docker compose up -d</code></pre></div><h3>Consultar registros</h3>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">docker compose logs --tail=100 api web</code></pre></div><p>Cuando se modifica el código o la configuración incluida en las
-imágenes, se reconstruyen mediante:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">docker compose logs --tail=100 api web</code></pre></div><p>Cuando se modifica el código o la configuración incluida en las imágenes, se reconstruyen mediante:</p>
 <b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">docker compose up -d --build</code></pre></div><h2>Organización de Docker</h2>
 <table class="table table-bordered compodoc-table">
 <thead>
@@ -192,8 +189,7 @@ imágenes, se reconstruyen mediante:</p>
 <tr><td><code>.dockerignore</code></td><td>Excluye archivos innecesarios de la construcción.</td></tr>
 </tbody>
 </table>
-<p>La tienda se inicia después de que la API supera su comprobación
-de disponibilidad.</p>
+<p>La tienda se inicia después de que la API supera su comprobación de disponibilidad.</p>
 <h2>Cuentas de demostración</h2>
 <table class="table table-bordered compodoc-table">
 <thead>
@@ -204,14 +200,9 @@ de disponibilidad.</p>
 <tr><td>Administrador</td><td>admin</td><td>Admin123</td></tr>
 </tbody>
 </table>
-<p>Las opciones del encabezado y el acceso a las rutas dependen del rol.</p>
-<p>Los controles de sesión y permisos corresponden a una simulación
-académica en el navegador; la API de JSON Server no implementa
-autenticación real.</p>
+<p>Las opciones del encabezado y el acceso a las rutas dependen del rol. La sesión y los permisos se simulan en el navegador para esta demostración académica.</p>
 <h2>API REST de productos</h2>
-<p>La entidad principal del CRUD es el producto.</p>
-<p>Las siguientes rutas corresponden a la API en
-<code>http://localhost:3000</code>:</p>
+<p>La entidad principal del CRUD es el producto. Estas rutas corresponden a la API en <code>http://localhost:3000</code>.</p>
 <table class="table table-bordered compodoc-table">
 <thead>
 <tr><th>Método</th><th>Ruta</th><th>Operación</th></tr>
@@ -225,79 +216,58 @@ autenticación real.</p>
 <tr><td>POST</td><td><code>/compras-simuladas</code></td><td>Confirmar una compra simulada.</td></tr>
 </tbody>
 </table>
-<p>Angular utiliza el prefijo <code>/api</code>. Durante el desarrollo, el proxy
-de Angular reenvía esas solicitudes. En Docker, Nginx realiza
-ese reenvío hacia el servicio <code>api</code>.</p>
-<p>Retirar un producto cambia su estado de publicación mediante PUT.
-Eliminarlo ejecuta DELETE y lo quita definitivamente del inventario.</p>
+<p>Angular utiliza el prefijo <code>/api</code>. Durante el desarrollo, el proxy de Angular reenvía esas solicitudes. En Docker, Nginx realiza ese reenvío hacia el servicio <code>api</code>.</p>
+<p>Retirar un producto cambia su estado de publicación mediante <code>PUT</code>. Eliminarlo ejecuta <code>DELETE</code> y lo quita definitivamente del inventario.</p>
 <h2>Persistencia</h2>
 <h3>Datos de la API</h3>
-<p>El archivo <code>data/db.json</code> guarda:</p>
-<ul>
-<li>Productos y stock.</li>
-<li>Confirmaciones de compras simuladas.</li>
-</ul>
-<p>Docker Compose conecta la carpeta local <code>data</code> con <code>/app/data</code>
-dentro del contenedor de la API.</p>
-<p>Por ello, los cambios permanecen al ejecutar <code>docker compose down</code>
-y crear nuevamente los contenedores.</p>
+<p>El archivo <code>data/db.json</code> guarda los productos, el stock y las confirmaciones de compras simuladas.</p>
+<p>Docker Compose conecta la carpeta local <code>data</code> con <code>/app/data</code> dentro del contenedor de la API. Los cambios se conservan al ejecutar <code>docker compose down</code> y crear nuevamente los contenedores.</p>
 <h3>Datos del navegador</h3>
-<p>Las cuentas simuladas, las cantidades del carrito y la copia del
-historial utilizada por las vistas se conservan en el navegador.</p>
-<p>Se utilizan las claves:</p>
+<p>Las cuentas simuladas, las cantidades del carrito y la copia del historial utilizada por las vistas se conservan en el navegador.</p>
+<p>Se utilizan las siguientes claves:</p>
 <ul>
-<li><code>tablefamily.mock.v1</code> en localStorage.</li>
-<li><code>tablefamily.mock.sesion</code> en sessionStorage.</li>
+<li><code>tablefamily.mock.v1</code> en <code>localStorage</code>.</li>
+<li><code>tablefamily.mock.sesion</code> en <code>sessionStorage</code>.</li>
 </ul>
 <p>Estos datos dependen del navegador y del origen del sitio.</p>
 <h2>Confirmación de compra</h2>
-<p>La API comprueba las cantidades, la disponibilidad y los precios
-antes de confirmar una compra.</p>
-<p>El pedido y el descuento de stock se guardan en una misma escritura
-del archivo JSON.</p>
-<p>Cada confirmación tiene un identificador de solicitud. Repetir
-esa solicitud recupera el mismo pedido y evita descontar nuevamente
-el stock.</p>
-<p>Las líneas del pedido conservan los nombres y precios registrados
-al momento de la compra.</p>
+<p>La API comprueba las cantidades, la disponibilidad y los precios antes de confirmar una compra. El pedido y el descuento de stock se guardan en una misma escritura del archivo JSON.</p>
+<p>Cada confirmación tiene un identificador de solicitud. Repetir la misma solicitud recupera el pedido existente y evita descontar nuevamente el stock.</p>
+<p>Las líneas del pedido conservan los nombres y precios registrados al momento de la compra.</p>
 <h2>Desarrollo con npm</h2>
-<p>Entorno local comprobado: Node.js 22.24.0.</p>
-<p>Para utilizar los mismos puertos desde npm, detener primero
-los contenedores:</p>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">docker compose down</code></pre></div><p>Instalar las dependencias del proyecto:</p>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm ci</code></pre></div><p>En una terminal, iniciar la API:</p>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm run api</code></pre></div><p>En otra terminal, iniciar Angular con su proxy:</p>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm start -- --proxy-config proxy.conf.json</code></pre></div><p>Abrir <a href="http://localhost:4200">http://localhost:4200</a>.</p>
+<p>El entorno local se comprobó con Node.js 22.24.0.</p>
+<p>Para utilizar los mismos puertos desde npm, detén primero los contenedores:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">docker compose down</code></pre></div><p>Instala las dependencias del proyecto:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm ci</code></pre></div><p>En una terminal, inicia la API:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm run api</code></pre></div><p>En otra terminal, inicia Angular con su proxy:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm start -- --proxy-config proxy.conf.json</code></pre></div><p>Abre <a href="http://localhost:4200">http://localhost:4200</a>.</p>
 <h2>Compilación de producción</h2>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm run build</code></pre></div><p>La aplicación compilada se genera en:</p>
-<p><code>dist/tablefamily/browser</code></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm run build</code></pre></div><p>La aplicación compilada se genera en <code>dist/tablefamily/browser</code>.</p>
 <h2>Pruebas unitarias</h2>
-<p>Las pruebas utilizan Jasmine y Karma.</p>
-<p>Archivo:</p>
-<p><code>src/app/pages/acceso/acceso.component.spec.ts</code></p>
-<p>Se comprueban cuatro comportamientos del formulario de registro:</p>
+<p>TableFamily tiene seis pruebas unitarias con Jasmine y Karma.</p>
+<p>En <code>src/app/pages/acceso/acceso.component.spec.ts</code> se comprueban cuatro comportamientos del formulario de registro:</p>
 <ol>
 <li>Reglas y límites de longitud de la contraseña.</li>
 <li>Coincidencia y actualización de las contraseñas.</li>
 <li>Edad mínima de 13 años y rechazo de fechas inexistentes.</li>
 <li>Limpieza del formulario y bloqueo del registro vacío.</li>
 </ol>
-<p>Ejecutar una vez:</p>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm run test:ci</code></pre></div><p>Ejecutar durante el desarrollo:</p>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm test</code></pre></div><p>Se requiere Google Chrome instalado para estas ejecuciones locales.</p>
-<p>El servicio de la tienda se sustituye por un objeto de prueba para
-evitar modificar los datos almacenados.</p>
-<h2>Documentación técnica</h2>
-<p>Los comentarios JSDoc describen responsabilidades y funcionamiento
-del código documentado.</p>
-<p>Generar la documentación:</p>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm run docs</code></pre></div><p>Generarla y abrir un servidor local en el puerto 8090:</p>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm run docs -- --serve --host 127.0.0.1 --port 8090</code></pre></div><p>Abrir <a href="http://127.0.0.1:8090">http://127.0.0.1:8090</a>.</p>
-<p>La salida se guarda en <code>documentation</code>.</p>
-<p><code>tsconfig.doc.json</code> selecciona los archivos TypeScript de <code>src</code>
-y excluye las pruebas y la documentación generada.</p>
-<p>La documentación debe regenerarse después de modificar el código,
-sus comentarios o este README.</p>
+<p>En <code>src/app/core/productos-api.service.spec.ts</code> se comprueban dos operaciones del servicio de productos:</p>
+<ol start="5">
+<li>Consulta del inventario mediante <code>GET</code> y lectura de la respuesta.</li>
+<li>Actualización del stock mediante <code>PUT</code>, con comprobación de la ruta y los datos enviados.</li>
+</ol>
+<p>Las pruebas de registro sustituyen el servicio de la tienda por un objeto de prueba. Las pruebas HTTP simulan las respuestas de la API de productos. La suite local requiere Google Chrome y puede ejecutarse con Docker apagado.</p>
+<p>Para ejecutar la suite una vez:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm run test:ci</code></pre></div><p>El resultado verificado fue <code>TOTAL: 6 SUCCESS</code>.</p>
+<p>Para ejecutar las pruebas durante el desarrollo:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm test</code></pre></div><h2>Documentación técnica</h2>
+<p>Los comentarios JSDoc describen las responsabilidades y el funcionamiento de los componentes, servicios y métodos principales.</p>
+<p>Para generar la documentación:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm run docs</code></pre></div><p>Para generarla y abrir un servidor local en el puerto 8090:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm run docs -- --serve --host 127.0.0.1 --port 8090</code></pre></div><p>Abre <a href="http://127.0.0.1:8090">http://127.0.0.1:8090</a>.</p>
+<p>La salida se guarda en <code>documentation/</code>. El archivo <code>tsconfig.doc.json</code> selecciona los archivos TypeScript de <code>src</code> y excluye las pruebas y la documentación generada.</p>
+<p>Regenera Compodoc después de modificar el código, sus comentarios o este README.</p>
 <h2>Organización del código</h2>
 <table class="table table-bordered compodoc-table">
 <thead>
@@ -306,7 +276,7 @@ sus comentarios o este README.</p>
 <tbody>
 <tr><td><code>src/app/pages</code></td><td>Páginas y formularios.</td></tr>
 <tr><td><code>src/app/shared</code></td><td>Componentes y directivas reutilizables.</td></tr>
-<tr><td><code>src/app/core</code></td><td>Servicios compartidos y guards.</td></tr>
+<tr><td><code>src/app/core</code></td><td>Servicios compartidos y guards de navegación.</td></tr>
 <tr><td><code>src/app/models</code></td><td>Interfaces de datos.</td></tr>
 <tr><td><code>src/app/data</code></td><td>Definiciones de categorías y datos del proyecto.</td></tr>
 <tr><td><code>src/app/mock</code></td><td>Servicios y validaciones de la simulación.</td></tr>
@@ -314,9 +284,9 @@ sus comentarios o este README.</p>
 <tr><td><code>data/db.json</code></td><td>Datos persistentes de la API.</td></tr>
 </tbody>
 </table>
-<p><code>ProductosApiService</code> realiza las solicitudes HTTP del CRUD.</p>
-<p><code>TiendaService</code> conecta las vistas con la API y con los servicios
-de la simulación.</p>
+<p><code>ProductosApiService</code> envía las solicitudes HTTP del catálogo. <code>TiendaService</code> conecta las vistas con la API y con los datos simulados.</p>
+<p><code>CatalogoComponent</code> distingue entre carga, error y búsqueda sin resultados. Si la consulta falla, el cliente puede reintentar desde la misma página.</p>
+<p>Los guards de <code>acceso.guard.ts</code> aplican los permisos de navegación según la sesión y el rol. El servidor <code>api/server.cjs</code> gestiona la confirmación de compras simuladas y la actualización del inventario.</p>
 <h2>Verificaciones realizadas</h2>
 <ul>
 <li>Creación, consulta, edición y eliminación de productos desde Angular.</li>
@@ -324,7 +294,9 @@ de la simulación.</p>
 <li>Construcción de las imágenes del frontend y de la API.</li>
 <li>Ejecución de ambos servicios con Docker Compose.</li>
 <li>Persistencia de un producto al eliminar y recrear los contenedores.</li>
-<li>Ejecución satisfactoria de las cuatro pruebas unitarias.</li>
+<li>Compilación de producción con <code>npm run build</code>.</li>
+<li>Ejecución satisfactoria de las seis pruebas unitarias.</li>
+<li>Comprobación del aviso de búsqueda sin resultados, del mensaje de error al detener la API y de la recuperación mediante el botón de reintento.</li>
 <li>Generación de Compodoc excluyendo su propia carpeta de salida.</li>
 </ul>
 

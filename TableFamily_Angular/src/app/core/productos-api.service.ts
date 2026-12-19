@@ -22,6 +22,7 @@
      * El proxy de desarrollo y posteriormente NGINX
      * dirigirán estas solicitudes hacia JSON Server.
      */
+    /** Cliente HTTP que envía las solicitudes al recurso de productos. */
     private readonly url = '/api/productos';
 
     /**
